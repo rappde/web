@@ -13,7 +13,7 @@ const OG_IMAGE = `${SITE_URL}/og-mosh-unit.jpg`
 /** same id on EN and DE so both pages point at one SoftwareApplication */
 const APP_ID = `${SITE_URL}/mosh_unit#software`
 /** upload date of the demo clips */
-const MEDIA_DATE = '2026-07-12'
+const MEDIA_DATE = '2026-07-12T00:00:00+02:00' // no exact time known, midnight like the article dates
 const abs = (path: string) => `${SITE_URL}${path}`
 
 /** Head for /mosh_unit. The clips get VideoObjects because only the active

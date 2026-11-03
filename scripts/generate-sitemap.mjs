@@ -19,6 +19,8 @@ const pages = [
   { loc: '/tools', source: 'src/pages/Tools.tsx', en: '/tools' },
   { loc: '/mosh_unit', source: 'src/content/mosh-unit.ts', en: '/mosh_unit', de: '/de/mosh_unit' },
   { loc: '/de/mosh_unit', source: 'src/content/mosh-unit.ts', en: '/mosh_unit', de: '/de/mosh_unit' },
+  { loc: '/photo_unit', source: 'src/content/home.ts', en: '/photo_unit', de: '/de/photo_unit' },
+  { loc: '/de/photo_unit', source: 'src/content/home.ts', en: '/photo_unit', de: '/de/photo_unit' },
   // EN only
   { loc: '/datamoshing', source: 'src/content/datamoshing.ts', en: '/datamoshing' },
   { loc: '/how-to-datamosh', source: 'src/content/datamoshing.ts', en: '/how-to-datamosh' },

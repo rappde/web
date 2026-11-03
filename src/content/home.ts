@@ -32,6 +32,8 @@ export interface HomeWork {
   gallery?: { src: string; alt: string; caption?: string; full?: boolean; poster?: string }[]
   /** statt Bild: Video ohne Ton, `poster` bis zum Abspielen */
   video?: { src: string; poster: string; label: string }
+  /** eigene Unterseite des Werks, Link unter dem Text */
+  page?: { href: string; label: string }
   /** Platzhalter, solange ein Bild fehlt */
   placeholder?: string
 }
@@ -97,6 +99,7 @@ export const home: Record<Lang, HomeContent> = {
         label: 'PHOTO UNIT',
         title: 'PHOTO UNIT',
         year: '2026',
+        page: { href: '/photo_unit', label: 'More on PHOTO UNIT' },
         desc: [
           P('I built a photo booth into a wine crate. Press the button, and a few seconds later your photo comes out of a label printer on thermal paper.'),
           P('Inside is a ThinkPad, plus a few 3D-printed parts. You can switch between different looks, and a QR code lets you download your photo straight to your phone. One label roll lasts for around 300 photos, so a whole evening.'),
@@ -309,6 +312,7 @@ export const home: Record<Lang, HomeContent> = {
         label: 'PHOTO UNIT',
         title: 'PHOTO UNIT',
         year: '2026',
+        page: { href: '/de/photo_unit', label: 'Mehr zur PHOTO UNIT' },
         desc: [
           P('Ich habe eine Fotobox in eine Weinkiste gebaut. Du drückst den Knopf, und ein paar Sekunden später kommt dein Foto auf Thermopapier aus dem Etikettendrucker.'),
           P('Drin steckt ein ThinkPad, dazu ein paar 3D-gedruckte Teile. Du kannst zwischen verschiedenen Looks wählen, und über einen QR-Code lädst du dein Foto direkt aufs Handy. Eine Etikettenrolle reicht für rund 300 Fotos, also für einen ganzen Abend.'),

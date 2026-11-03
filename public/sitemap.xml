@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://rappde.com/tools</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/tools"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/tools"/>
   </url>
@@ -36,26 +36,40 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/mosh_unit"/>
   </url>
   <url>
+    <loc>https://rappde.com/photo_unit</loc>
+    <lastmod>2026-10-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
+  </url>
+  <url>
+    <loc>https://rappde.com/de/photo_unit</loc>
+    <lastmod>2026-10-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
+  </url>
+  <url>
     <loc>https://rappde.com/datamoshing</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/datamoshing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/datamoshing"/>
   </url>
   <url>
     <loc>https://rappde.com/how-to-datamosh</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/how-to-datamosh"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/how-to-datamosh"/>
   </url>
   <url>
     <loc>https://rappde.com/datamoshing-tools</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/datamoshing-tools"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/datamoshing-tools"/>
   </url>
   <url>
     <loc>https://rappde.com/manifest</loc>
-    <lastmod>2026-10-17</lastmod>
+    <lastmod>2026-11-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/manifest"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/manifest"/>
   </url>

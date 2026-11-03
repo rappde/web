@@ -8,7 +8,7 @@ import { SiteFooter, keepScroll } from '@/components/Shell'
 /* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
-function Rich({ text }: { text: string }) {
+export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g)
   return (
     <>
@@ -181,6 +181,11 @@ function WorkPanel({ work, start }: { work: HomeWork; start: boolean }) {
                 {d.audio && <audio className="desc" src={d.audio} controls preload="none" aria-label={d.lead} />}
               </Fragment>
             ))}
+            {work.page && (
+              <p className="desc">
+                <Link to={work.page.href}>{work.page.label} →</Link>
+              </p>
+            )}
           </div>
           {work.image && (
             <div className="workMedia">

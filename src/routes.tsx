@@ -10,6 +10,7 @@ import Impressum from './pages/Impressum'
 import Datenschutz from './pages/Datenschutz'
 import Tools from './pages/Tools'
 import Manifest from './pages/Manifest'
+import PhotoUnit from './pages/PhotoUnit'
 import NotFound from './pages/NotFound'
 
 // EN at "/", DE at "/de"
@@ -26,6 +27,8 @@ export const routes: RouteRecord[] = [
       { path: '/tools', element: <Tools />, entry: 'src/pages/Tools.tsx' },
       { path: '/mosh_unit', element: <MoshUnit lang="en" />, entry: 'src/pages/MoshUnit.tsx' },
       { path: '/de/mosh_unit', element: <MoshUnit lang="de" />, entry: 'src/pages/MoshUnit.tsx' },
+      { path: '/photo_unit', element: <PhotoUnit lang="en" />, entry: 'src/pages/PhotoUnit.tsx' },
+      { path: '/de/photo_unit', element: <PhotoUnit lang="de" />, entry: 'src/pages/PhotoUnit.tsx' },
       // datamoshing articles, English only
       { path: '/datamoshing', element: <Datamoshing />, entry: 'src/pages/Datamoshing.tsx' },
       { path: '/how-to-datamosh', element: <HowToDatamosh />, entry: 'src/pages/HowToDatamosh.tsx' },
