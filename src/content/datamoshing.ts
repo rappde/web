@@ -92,9 +92,9 @@ const datamoshing: GeoPageContent = {
   path: '/datamoshing',
   headline: 'What is datamoshing?',
   meta: {
-    title: 'What is datamoshing? Datamosh effect explained, with FFmpeg',
+    title: 'What is datamoshing? Effects, frames and tools',
     description:
-      'Datamoshing is a video glitch that breaks a clip’s compression so motion bleeds across frames. How the datamosh effect works and how to do it with FFmpeg.',
+      'Learn how datamoshing bends video compression, what I-frames and P-frames do, and which tools create the effect. Includes a practical tutorial link.',
     ogTitle: 'What is datamoshing?',
     ogDescription:
       'A plain, fact-first guide to datamoshing: I-frame removal, P-frame duplication, AVI byte manipulation, and the tools that do it.',

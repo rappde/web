@@ -3,14 +3,14 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rappde.com/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
   </url>
   <url>
     <loc>https://rappde.com/de</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-10-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
@@ -52,5 +52,11 @@
     <lastmod>2026-10-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/datamoshing-tools"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/datamoshing-tools"/>
+  </url>
+  <url>
+    <loc>https://rappde.com/manifest</loc>
+    <lastmod>2026-10-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/manifest"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/manifest"/>
   </url>
 </urlset>

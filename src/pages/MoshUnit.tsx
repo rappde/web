@@ -103,6 +103,7 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
             <div className="actions">
               <Buy>{c.hero.ctaPrimary}</Buy>
               <Link to="/datamoshing">{de ? 'Was ist Datamoshing?' : 'What is datamoshing?'}</Link>
+              <Link to="/how-to-datamosh">{de ? 'Anleitung: Datamoshing' : 'How to datamosh'}</Link>
             </div>
             <p className="meta">{c.hero.facts.join(' · ')}</p>
           </div>

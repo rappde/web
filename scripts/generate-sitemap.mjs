@@ -23,6 +23,7 @@ const pages = [
   { loc: '/datamoshing', source: 'src/content/datamoshing.ts', en: '/datamoshing' },
   { loc: '/how-to-datamosh', source: 'src/content/datamoshing.ts', en: '/how-to-datamosh' },
   { loc: '/datamoshing-tools', source: 'src/content/datamoshing.ts', en: '/datamoshing-tools' },
+  { loc: '/manifest', source: 'src/pages/Manifest.tsx', en: '/manifest' },
 ]
 
 function lastmod(file) {

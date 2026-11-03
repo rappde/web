@@ -3,6 +3,11 @@ import { Head } from 'vite-react-ssg'
 import { Link } from 'react-router-dom'
 import { SiteFooter, keepScroll } from '@/components/Shell'
 import { ITCH_URL } from '@/content/mosh-unit'
+import { SITE_URL } from '@/components/Seo'
+
+const TOOLS_URL = `${SITE_URL}/tools`
+const TOOLS_DESC = 'Self-built tools by Demien Rapp. Datamosh, compression, displacement and painting utilities.'
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 
 interface BrowserTool {
   id: string
@@ -167,11 +172,19 @@ export default function Tools() {
       <Head>
         <html lang="en" />
         <title>Tools. Demien Rapp</title>
-        <meta
-          name="description"
-          content="Self-built tools by Demien Rapp. Datamosh, compression, displacement and painting utilities."
-        />
-        <link rel="canonical" href="https://rappde.com/tools" />
+        <meta name="description" content={TOOLS_DESC} />
+        <link rel="canonical" href={TOOLS_URL} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Demien Rapp" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content="Tools. Demien Rapp" />
+        <meta property="og:description" content={TOOLS_DESC} />
+        <meta property="og:url" content={TOOLS_URL} />
+        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <a className="skip" href="#viewer">
