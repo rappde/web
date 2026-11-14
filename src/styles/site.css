@@ -541,3 +541,57 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 /* PHOTO UNIT page: photos below the text, column width */
 .photoUnit figure{margin-top:var(--line);max-width:70ch}
 .photoUnit img{display:block;width:100%;height:auto}
+
+/* PHOTO UNIT Landingpage (QR-Ziel der Fotobox): eigene Welt wie der Bildschirm der Box,
+   dunkel, Monospace, ohne Taskbar. */
+/* Body-Rand und Hintergrund der Seite übernehmen, sonst bleibt ein heller Rahmen */
+html:has(.pu),body:has(.pu){background:#0e0e0e}
+body:has(.pu){padding:0;-webkit-font-smoothing:auto}
+.pu{--pu-bg:#0e0e0e;--pu-fg:#f2f0ea;--pu-dim:#9a9893;
+  min-height:100vh;background:var(--pu-bg);color:var(--pu-fg);
+  font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:16px;line-height:1.5}
+.pu a{color:inherit}
+.pu main{max-width:720px;margin:0 auto;padding:0 20px}
+.pu h2{font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:var(--pu-dim);font-weight:700;
+  margin:56px 0 16px;padding-bottom:8px;border-bottom:2px solid #333}
+
+.puTicker{background:var(--pu-fg);color:var(--pu-bg);overflow:hidden;white-space:nowrap;font-weight:700;
+  letter-spacing:.12em;font-size:14px;padding:8px 0}
+.puTicker div{display:inline-block;animation:puRun 22s linear infinite}
+.puTicker span{padding-right:32px}
+@keyframes puRun{to{transform:translateX(-50%)}}
+
+.puHero{padding:48px 0 8px;text-align:center}
+.puKicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pu-dim);margin:0}
+.pu h1{font-size:clamp(28px,9.5vw,84px);line-height:1.05;letter-spacing:.02em;margin:16px 0 20px;font-weight:700;white-space:nowrap}
+.pu h1 span{display:inline-block;animation:puWave 2.4s ease-in-out infinite}
+@keyframes puWave{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.15em)}}
+.puLede{font-size:20px;line-height:1.45;margin:0 auto;max-width:34ch}
+.puLater{font-size:13px;color:var(--pu-dim);margin:16px 0 0}
+
+.puCta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.puBtn{display:inline-flex;align-items:center;gap:.5em;padding:14px 22px;font-weight:700;font-size:17px;
+  letter-spacing:.06em;text-decoration:none;background:var(--pu-fg);color:var(--pu-bg) !important;border:2px solid var(--pu-fg)}
+.puBtn:hover,.puBtn:focus-visible{background:var(--pu-bg);color:var(--pu-fg) !important}
+.puGhost{background:transparent;color:var(--pu-fg) !important}
+.puGhost:hover,.puGhost:focus-visible{background:var(--pu-fg);color:var(--pu-bg) !important}
+
+.puGallery{display:grid;gap:12px;margin-top:48px}
+.puGallery figure{margin:0}
+.puGallery img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.1)}
+
+.puSteps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:20px}
+.puSteps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;column-gap:12px}
+.puSteps li::before{content:counter(s);grid-row:span 2;font-size:40px;line-height:1;font-weight:700}
+.puSteps strong{text-transform:uppercase;letter-spacing:.08em}
+.puSteps span{color:#cfccc5}
+.puGood{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.puGood li::before{content:"♥ ";color:var(--pu-dim)}
+
+.puAgain{text-align:center;margin:72px 0 24px}
+.puFoot{display:block;max-width:720px;margin:0 auto;border:0;padding:40px 20px 48px;font-size:13px;color:var(--pu-dim);text-align:center}
+.puFoot p{margin:4px 0}
+
+@media (prefers-reduced-motion:reduce){
+  .pu h1 span,.puTicker div{animation:none}
+}
