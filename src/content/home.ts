@@ -76,6 +76,24 @@ export const home: Record<Lang, HomeContent> = {
     surprise: 'Eisbär',
     works: [
       {
+        id: 'open-ground',
+        label: 'Open Ground',
+        title: 'Open Ground',
+        year: '2026',
+        desc: [
+          P('Identical objects drift across a vibrating plate. Each one carries a marker. A camera above tracks them and gives every piece one of three colors.'),
+          P('When two of them touch, rock, paper, scissors decides which color wins. It goes on until only one color is left. Then the next round starts.'),
+          P('On the plate, nothing changes. The groups and the competition only exist in the camera\'s picture. What you see here is the prototype, a bigger version is in the works.'),
+          P('[Watch it on YouTube](https://youtu.be/hjxPlF3Sn0M)'),
+        ],
+        gallery: [
+          { src: '/images/open-ground.jpg', alt: 'Open Ground: a dark tray with small marker-topped objects on a table, a webcam on a thin aluminium pole above it, and a wall-mounted screen showing the objects framed in red, blue and green.' },
+          { src: '/images/open-ground-monitor.jpg', alt: 'The screen up close: each marker framed in red, blue or green with its number underneath.' },
+          { src: '/images/open-ground-objekte.jpg', alt: 'Small white plates on nail legs, each topped with a black-and-white marker, bunched together on the grey vibrating plate.' },
+          { src: '/images/open-ground-kamera.jpg', alt: 'The webcam on its bent aluminium pole, looking down at the plate.' },
+        ],
+      },
+      {
         id: 'mine',
         label: 'mine',
         title: 'mine',
@@ -104,12 +122,15 @@ export const home: Record<Lang, HomeContent> = {
           P('I built a photo booth into a wine crate. Press the button, and a few seconds later your photo comes out of a label printer on thermal paper.'),
           P('Inside is a ThinkPad, plus a few 3D-printed parts. You can switch between different looks, and a QR code lets you download your photo straight to your phone. One label roll lasts for around 300 photos, so a whole evening.'),
           P('I kept everything as simple as possible: plug it in and it runs.'),
+          P('At Nachtyard in Düsseldorf in November 2026 it printed around 300 photos in one evening.'),
           { big: true, text: 'Want PHOTO UNIT at your event? I am very happy to lend it out. [Write me](mailto:demien.rp@gmail.com).' },
         ],
         gallery: [
           { src: '/images/photo-unit.jpg', alt: 'PHOTO UNIT: a black wooden crate with an upright screen in a white frame, showing a live dithered image under the words PHOTO UNIT and PRESS THE BUTTON, a round white button below.' },
           { src: '/images/photo-unit-prints.jpg', alt: 'A dozen dithered black-and-white prints scattered on a metal table, each with made by rappde.com underneath.' },
           { src: '/images/photo-unit-button.jpg', alt: 'Close-up of the crate front: the screen reads PRESS THE BUTTON with arrows pointing down to the round white button.' },
+          { src: '/images/photo-unit-nachtyard.jpg', alt: 'PHOTO UNIT at Nachtyard in Düsseldorf: the crate on a stand under a softbox, the screen reads FOTOBOX and PRESS THE BUTTON.' },
+          { src: '/images/photo-unit-nachtyard-print.jpg', alt: 'A guest at Nachtyard photographs a fresh thermal print with the Nachtyard logo on it.' },
         ],
       },
       {
@@ -289,6 +310,24 @@ export const home: Record<Lang, HomeContent> = {
     surprise: 'Eisbär',
     works: [
       {
+        id: 'open-ground',
+        label: 'Open Ground',
+        title: 'Open Ground',
+        year: '2026',
+        desc: [
+          P('Baugleiche Objekte wandern über eine vibrierende Platte. Jedes trägt einen Marker. Von oben schaut eine Kamera zu und gibt jedem Teil eine von drei Farben.'),
+          P('Stoßen zwei zusammen, entscheidet Schere, Stein, Papier, welche Farbe sich durchsetzt. Das geht so lange, bis nur noch eine übrig ist. Dann beginnt die nächste Runde.'),
+          P('Auf der Platte ändert sich dabei nichts. Gruppen und Konkurrenz gibt es nur im Bild der Kamera. Was du hier siehst, ist der Prototyp, eine größere Fassung ist in Arbeit.'),
+          P('[Auf YouTube ansehen](https://youtu.be/hjxPlF3Sn0M)'),
+        ],
+        gallery: [
+          { src: '/images/open-ground.jpg', alt: 'Open Ground: eine dunkle Wanne mit kleinen Objekten mit Markern auf einem Tisch, darüber eine Webcam an einem dünnen Aluminiumrohr, an der Wand ein Bildschirm, auf dem die Objekte rot, blau und grün eingerahmt sind.' },
+          { src: '/images/open-ground-monitor.jpg', alt: 'Der Bildschirm von nahem: jeder Marker rot, blau oder grün eingerahmt, darunter seine Nummer.' },
+          { src: '/images/open-ground-objekte.jpg', alt: 'Kleine weiße Plättchen auf Nagelbeinen, jedes mit einem schwarz-weißen Marker, dicht beieinander auf der grauen vibrierenden Platte.' },
+          { src: '/images/open-ground-kamera.jpg', alt: 'Die Webcam an ihrem gebogenen Aluminiumrohr, mit Blick nach unten auf die Platte.' },
+        ],
+      },
+      {
         id: 'mine',
         label: 'mine',
         title: 'mine',
@@ -317,12 +356,15 @@ export const home: Record<Lang, HomeContent> = {
           P('Ich habe eine Fotobox in eine Weinkiste gebaut. Du drückst den Knopf, und ein paar Sekunden später kommt dein Foto auf Thermopapier aus dem Etikettendrucker.'),
           P('Drin steckt ein ThinkPad, dazu ein paar 3D-gedruckte Teile. Du kannst zwischen verschiedenen Looks wählen, und über einen QR-Code lädst du dein Foto direkt aufs Handy. Eine Etikettenrolle reicht für rund 300 Fotos, also für einen ganzen Abend.'),
           P('Alles ist so einfach wie möglich gebaut: einstecken, läuft.'),
+          P('Beim Nachtyard in Düsseldorf im November 2026 hat sie an einem Abend rund 300 Fotos gedruckt.'),
           { big: true, text: 'Du willst die PHOTO UNIT auf deinem Event? Ich verleihe sie sehr gerne. [Schreib mir](mailto:demien.rp@gmail.com).' },
         ],
         gallery: [
           { src: '/images/photo-unit.jpg', alt: 'PHOTO UNIT: eine schwarze Holzkiste mit hochkant stehendem Bildschirm in weißem Rahmen, darauf ein gedithertes Livebild unter den Worten PHOTO UNIT und PRESS THE BUTTON, darunter ein runder weißer Knopf.' },
           { src: '/images/photo-unit-prints.jpg', alt: 'Ein Dutzend geditherte Schwarz-Weiß-Drucke auf einem Metalltisch, unter jedem steht made by rappde.com.' },
           { src: '/images/photo-unit-button.jpg', alt: 'Nahaufnahme der Kistenfront: auf dem Bildschirm steht PRESS THE BUTTON, Pfeile zeigen auf den runden weißen Knopf.' },
+          { src: '/images/photo-unit-nachtyard.jpg', alt: 'PHOTO UNIT beim Nachtyard in Düsseldorf: die Kiste auf einem Stativ unter einer Softbox, auf dem Bildschirm steht FOTOBOX und PRESS THE BUTTON.' },
+          { src: '/images/photo-unit-nachtyard-print.jpg', alt: 'Ein Gast beim Nachtyard fotografiert einen frischen Thermodruck mit dem Nachtyard-Logo.' },
         ],
       },
       {
