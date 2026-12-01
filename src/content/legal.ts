@@ -58,7 +58,7 @@ export const impressum: LegalDoc = {
 
 export const datenschutz: LegalDoc = {
   title: 'Datenschutzerklärung',
-  updated: 'Stand: September 2026',
+  updated: 'Stand: Dezember 2026',
   backLabel: 'Zurück zur Startseite',
   backHref: '/',
   blocks: [
@@ -69,7 +69,7 @@ export const datenschutz: LegalDoc = {
     {
       heading: 'Keine Cookies, kein Tracking',
       paragraphs: [
-        'Diese Website setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und bindet keine externen Schriftarten, Karten oder Social-Media-Widgets ein. Die verwendete Schriftart wird vom eigenen Server geladen. Verlinkungen zu YouTube, GitHub, LinkedIn, Instagram und itch.io sind reine Textlinks. Es werden erst Daten an diese Anbieter übertragen, wenn Sie den Link anklicken. Danach gilt die Datenschutzerklärung des jeweiligen Anbieters.',
+        'Diese Website setzt keine Cookies, nutzt keine Analyse- oder Trackingdienste und bindet keine externen Schriftarten oder Social-Media-Widgets ein. Die verwendete Schriftart wird vom eigenen Server geladen. Verlinkungen zu YouTube, GitHub, LinkedIn, Instagram und itch.io sind reine Textlinks. Es werden erst Daten an diese Anbieter übertragen, wenn Sie den Link anklicken. Danach gilt die Datenschutzerklärung des jeweiligen Anbieters.',
       ],
     },
     {
@@ -84,6 +84,12 @@ export const datenschutz: LegalDoc = {
       heading: 'Eingebettete Videos (YouTube)',
       paragraphs: [
         'Videos sind nicht automatisch eingebunden. Erst wenn ein Vorschaubild aktiv angeklickt wird, wird der YouTube-Player im erweiterten Datenschutzmodus über youtube-nocookie.com geladen. Dabei werden Daten an Google Ireland Limited übertragen. Bis zu diesem Klick findet keine Verbindung zu YouTube statt.',
+      ],
+    },
+    {
+      heading: 'Eingebettete Karte (Google Maps)',
+      paragraphs: [
+        'Auf der Seite Ausstellung (rappde.com/ausstellung) ist die Karte nicht automatisch eingebunden. Erst wenn Sie auf „Karte laden“ klicken, wird sie von Google Maps (Google Ireland Limited) geladen. Dabei werden Daten wie Ihre IP-Adresse an Google übertragen, auch eine Übermittlung in die USA ist möglich. Bis zu diesem Klick findet keine Verbindung zu Google statt. Rechtsgrundlage ist Ihre Einwilligung durch den Klick, Art. 6 Abs. 1 lit. a DSGVO.',
       ],
     },
     {

@@ -40,6 +40,9 @@ const jobs = [
   ['x_block-2.jpg', 'x-block-2', 1600],
 ]
 
+// FRAGMENTE poster: portrait, capped at 1200 px height (848 px wide)
+jobs.push(['fragmente-plakat.webp', 'fragmente-plakat', 848])
+
 for (const [src, base, maxWidth, { crop, rotate } = {}] of jobs) {
   const input = join(masters, src)
 
@@ -61,3 +64,11 @@ await sharp(join(masters, 'mine.jpg'))
   .jpeg({ quality: 84, mozjpeg: true, progressive: true })
   .toFile(join(root, 'public', 'og-image.jpg'))
 console.log('og-image: mine.jpg → public/og-image.jpg (1200×630)')
+
+// FRAGMENTE share card: bottom of the poster (title, place, date), 1200×630
+await sharp(join(masters, 'fragmente-plakat.webp'))
+  .extract({ left: 0, top: 1250, width: 1414, height: 742 })
+  .resize(1200, 630, { fit: 'cover' })
+  .jpeg({ quality: 84, mozjpeg: true, progressive: true })
+  .toFile(join(root, 'public', 'fragmente-og.jpg'))
+console.log('fragmente-og: fragmente-plakat.webp → public/fragmente-og.jpg (1200×630)')

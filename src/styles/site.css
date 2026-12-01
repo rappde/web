@@ -595,3 +595,57 @@ body:has(.pu){padding:0;-webkit-font-smoothing:auto}
 @media (prefers-reduced-motion:reduce){
   .pu h1 span,.puTicker div{animation:none}
 }
+
+/* FRAGMENTE-Leiste (ExhibitionBar), klebt oben auf allen Seiten ausser /ausstellung.
+   Wie eine .winbar: Linie darunter, kein schwarzer Balken. 47px = 20 Zeile + 2×12 + 3 Linie.
+   Negative Margins heben den Body-Rand auf, damit sie randlos oben sitzt. */
+.exBar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:var(--gap);
+  margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap);
+  padding:12px var(--gap);
+  background:var(--paper);border-bottom:3px solid var(--ink);
+  font-size:14px;line-height:20px;letter-spacing:.1em;text-transform:uppercase;
+}
+.exBar a{flex:1;min-width:0;color:var(--ink);text-decoration:none}
+.exBar a:hover,.exBar a:focus-visible{text-decoration:underline}
+.exBar button{font:inherit;font-size:20px;background:none;border:0;color:var(--ink);cursor:pointer;padding:12px;margin:-12px -12px -12px 0}
+body:has(.pu) .exBar{margin:0}
+/* Bestehende Sticky-/Vollbild-Layouts um die Leistenhoehe verschieben */
+@media (min-width:768px){ body:has(.exBar) .taskbar{top:calc(var(--gap) + 47px)} }
+@media (min-width:1024px){
+  body:has(.exBar) .home .screen,
+  body:has(.exBar) .tools .layout{height:calc(100dvh - var(--gap) * 2 - 47px)}
+}
+
+/* Ausstellungsseite */
+.exHero{display:grid;grid-template-columns:2fr 3fr;gap:calc(var(--gap) * 2);align-items:start}
+@media (max-width:767px){ .exHero{grid-template-columns:1fr;gap:var(--line)} }
+.exHero h1{margin-top:-6px}
+.exHero .lede{margin-top:calc(var(--line) / 2)}
+.exPoster{margin:0;position:relative}
+.exPoster img{display:block;width:100%;height:auto}
+.exPoster canvas:not([hidden]){position:absolute;inset:0;width:100%;height:100%;display:block}
+.actions button{
+  font:inherit;font-size:16px;cursor:pointer;
+  border:3px solid var(--ink);background:var(--paper);color:var(--ink);
+  padding:8px 14px;
+}
+.actions button:hover,.actions button:focus-visible{background:var(--ink);color:var(--paper)}
+.exHero .actions{gap:12px}
+.exHero .row{grid-template-columns:80px 1fr;gap:0 12px}
+.exHero .row .meta{margin-top:4px}
+.exHero .row p + p{margin-top:0}
+.exStatus{align-self:center;font-size:16px;order:9}
+.exInvite{margin-top:calc(var(--line) / 2)}
+/* Handy: Infos zuerst, Plakat darunter, keine Taskbar (Titel verlinkt zur Startseite) */
+@media (max-width:767px){
+  body:has(.exHero) .taskbar{display:none}
+  .exHero .exPoster{order:1}
+  .exHero .actions{gap:8px}
+  .exHero .actions a,.exHero .actions button{font-size:14px;padding:6px 10px}
+}
+.exArtists{margin-top:var(--line)}
+.exArtists li + li{margin-top:calc(var(--line) / 2)}
+.exMap{margin-top:var(--line);aspect-ratio:4/3;max-width:70ch}
+.exMap iframe{width:100%;height:100%;border:0;display:block}

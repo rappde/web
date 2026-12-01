@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import type { RouteRecord } from 'vite-react-ssg'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary'
+import { ExhibitionBar } from './components/ExhibitionBar'
 import Home from './pages/Home'
 import MoshUnit from './pages/MoshUnit'
 import Datamoshing from './pages/Datamoshing'
@@ -11,6 +12,7 @@ import Datenschutz from './pages/Datenschutz'
 import Tools from './pages/Tools'
 import Manifest from './pages/Manifest'
 import PhotoUnit from './pages/PhotoUnit'
+import Ausstellung from './pages/Ausstellung'
 import NotFound from './pages/NotFound'
 
 // EN at "/", DE at "/de"
@@ -19,7 +21,12 @@ import NotFound from './pages/NotFound'
 // (mostly stale loader JSON after a deploy, see RouteErrorBoundary)
 export const routes: RouteRecord[] = [
   {
-    element: <Outlet />,
+    element: (
+      <>
+        <ExhibitionBar />
+        <Outlet />
+      </>
+    ),
     errorElement: <RouteErrorBoundary />,
     children: [
       { path: '/', element: <Home />, entry: 'src/pages/Home.tsx' },
@@ -35,6 +42,7 @@ export const routes: RouteRecord[] = [
       { path: '/datamoshing-tools', element: <DatamoshingTools />, entry: 'src/pages/DatamoshingTools.tsx' },
       { path: '/impressum', element: <Impressum />, entry: 'src/pages/Impressum.tsx' },
       { path: '/datenschutz', element: <Datenschutz />, entry: 'src/pages/Datenschutz.tsx' },
+      { path: '/ausstellung', element: <Ausstellung />, entry: 'src/pages/Ausstellung.tsx' },
       { path: '/manifest', element: <Manifest />, entry: 'src/pages/Manifest.tsx' },
       { path: '*', element: <NotFound /> },
     ],
