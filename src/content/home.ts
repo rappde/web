@@ -75,6 +75,21 @@ export const home: Record<Lang, HomeContent> = {
     worksLabel: 'Works',
     surprise: 'Eisbär',
     works: [
+      // Ausstellung, steht vorn bis nach dem 20.12.2026, danach wieder entfernen
+      {
+        id: 'fragmente',
+        label: 'FRAGMENTE',
+        title: 'FRAGMENTE',
+        year: '2026',
+        desc: [
+          { big: true, text: 'Exhibition with Christina Witthaus, Demien Rapp and Laura Maréchal. You are warmly invited.' },
+          P('Saturday 19 and Sunday 20 December 2026, 12 to 8 pm each day. 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf. Free entry, no registration needed.'),
+        ],
+        gallery: [
+          { src: '/images/fragmente-plakat.jpg', alt: 'Poster of the exhibition FRAGMENTE: photos of mushrooms and bracket fungi in white, grey and violet, torn and smeared like a glitch. Names Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
+        ],
+        page: { href: '/ausstellung', label: 'All about the exhibition (German)' },
+      },
       {
         id: 'open-ground',
         label: 'Open Ground',
@@ -309,6 +324,21 @@ export const home: Record<Lang, HomeContent> = {
     worksLabel: 'Arbeiten',
     surprise: 'Eisbär',
     works: [
+      // Ausstellung, steht vorn bis nach dem 20.12.2026, danach wieder entfernen
+      {
+        id: 'fragmente',
+        label: 'FRAGMENTE',
+        title: 'FRAGMENTE',
+        year: '2026',
+        desc: [
+          { big: true, text: 'Ausstellung mit Christina Witthaus, Demien Rapp und Laura Maréchal. Wir laden euch herzlich ein.' },
+          P('Samstag 19. und Sonntag 20. Dezember 2026, jeweils 12–20 Uhr. 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf. Eintritt frei, keine Anmeldung nötig.'),
+        ],
+        gallery: [
+          { src: '/images/fragmente-plakat.jpg', alt: 'Plakat der Ausstellung FRAGMENTE: Aufnahmen von Pilzen und Baumpilzen in Weiß, Grau und Violett, glitchartig zerrissen und verschmiert. Namen Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
+        ],
+        page: { href: '/ausstellung', label: 'Alles zur Ausstellung' },
+      },
       {
         id: 'open-ground',
         label: 'Open Ground',
