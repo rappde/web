@@ -1,7 +1,8 @@
 /* The start page is one film that fills the window. A click or tap brings the
-   next picture, and it behaves like a broken video stream: blocks of the new
+   next work, and it behaves like a broken video stream: blocks of the new
    picture break through from the spot that was touched, the rest of the old one
-   gets pushed away in blocks. Moving the pointer smears the picture as well.
+   gets pushed away in blocks. Moving the pointer smears the picture a little,
+   it heals by itself. Pictures of the same work change with a plain cut.
    Nothing moves unless the visitor does (videos aside).
    Returns null without WebGL, the page is then a normal document. */
 
@@ -21,11 +22,11 @@ export interface Scene {
 }
 
 const BLOCK = 16 // macroblock in CSS px, like in MPEG
-const REACH = 0.22 // radius of the pointer, share of the shorter side
-const PUSH = 60 // max. shift per frame in CSS px
+const REACH = 0.15 // radius of the pointer, share of the shorter side
+const PUSH = 40 // max. shift per frame in CSS px
 const CROP = 1.35 // how much a picture may be enlarged beyond "contain"
-const CUT_MS = 700
-const KEEP = 3 // pictures kept on the GPU on either side
+const CUT_MS = 550
+const HEAL_MS = 900 // a smear is gone after this
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 
@@ -75,7 +76,7 @@ void main(){
   vec3 c=old(p-floor(mv+.5)).rgb;
   float luck=hash(b+rnd);
   if(luck<.05*step(abs(side),band))c=src;
-  if(luck>1.-fall*min(1.,speed/block)*.12)c=n;
+  if(luck>1.-fall*min(1.,speed/block)*.02)c=n;
   gl_FragColor=vec4(c,hurt);
 }`
 
@@ -152,6 +153,7 @@ export function startFilm(
   }
 
   const frames: Frame[] = scenes.flatMap((s, scene) => s.shots.map((shot, i) => ({ ...shot, scene, titled: i === 0 })))
+  const starts = frames.flatMap((f, i) => (f.titled ? [i] : []))
   const pics = new Map<number, Pic>()
   const titles = new Map<number, { tex: WebGLTexture; h: number }>()
   const states = [0, 1].map(() => ({ tex: texture(gl.NEAREST), fbo: gl.createFramebuffer()! }))
@@ -167,6 +169,8 @@ export function startFilm(
   let jump: { from: number; to: number; t0: number } | null = null
   let fresh = true
   let raf = 0
+  let last = 0
+  let sore = 0 // time until which a smear is still healing
   let ptr: { x: number; y: number } | null = null
   let push = { x: 0, y: 0, dx: 0, dy: 0 }
 
@@ -316,7 +320,7 @@ export function startFilm(
     bind(0, from.tex, 'S')
     const max = PUSH * dpr
     const clamp = (v: number) => Math.max(-max, Math.min(max, v))
-    const band = 0.2
+    const band = 0.13
     gl.uniform2f(step.at('R'), W, H)
     gl.uniform1f(step.at('block'), Math.round(BLOCK * dpr))
     gl.uniform1f(step.at('grain'), Math.round(4 * dpr))
@@ -325,7 +329,7 @@ export function startFilm(
     gl.uniform1f(step.at('heal'), heal)
     gl.uniform1f(step.at('seed'), (b * 17.3) % 97)
     gl.uniform1f(step.at('rnd'), Math.random() * 100)
-    gl.uniform1f(step.at('force'), 22 * dpr)
+    gl.uniform1f(step.at('force'), 13 * dpr)
     gl.uniform2f(step.at('origin'), origin.x * dpr, origin.y * dpr)
     gl.uniform1f(step.at('reach'), Math.min(W, H) * REACH)
     gl.uniform4f(step.at('ptr'), push.x, push.y, clamp(push.dx), clamp(push.dy))
@@ -343,12 +347,16 @@ export function startFilm(
   const tick = (now: number) => {
     raf = 0
     if (!W) return
-    const total = frames.length
-    const near = [want, want + 1, want - 1, want + 2].map((k) => (k + total) % total)
+    const dt = Math.min(100, now - last)
+    last = now
+    if (push.dx || push.dy) sore = now + HEAL_MS + 100
+    // the neighbouring works are ready before they are asked for
+    const here = frames[want].scene
+    const ahead = starts[(here + 1) % starts.length]
+    const near = [want, ahead, starts[(here + starts.length - 1) % starts.length]]
     near.forEach(pic)
     for (const k of [...pics.keys()]) {
-      const far = Math.abs(k - want)
-      if (Math.min(far, total - far) > KEEP && k !== cur && k !== jump?.to) drop(k)
+      if (!near.includes(k) && frames[k].scene !== here && k !== cur && k !== jump?.to) drop(k)
     }
     if (cur < 0) {
       if (!pic(want).ready) return // a loaded picture wakes the loop again
@@ -357,22 +365,25 @@ export function startFilm(
     if (want !== (jump ? jump.to : cur) && pic(want).ready) {
       // clicked on before the last cut was through: go on from there
       if (jump) cur = jump.to
-      jump = { from: cur, to: want, t0: now }
+      if (frames[want].scene === frames[cur].scene) {
+        cur = want
+        jump = null
+        fresh = true
+      } else jump = { from: cur, to: want, t0: now }
     }
     if (jump && now - jump.t0 >= CUT_MS) {
       cur = jump.to
       jump = null
       fresh = true
     }
-    // at rest the next picture is ready to leak in under the pointer
-    const after = (cur + 1) % total
+    // at rest the next work is ready to leak in under the pointer
     const a = cur
-    const b = jump ? jump.to : pic(after).ready ? after : cur
+    const b = jump ? jump.to : pic(ahead).ready ? ahead : cur
     const part = jump ? Math.max(0.001, (now - jump.t0) / CUT_MS) : 0
     const rolling = [...pics.keys()].map((k) => roll(k, k === a || (!!jump && k === b))).some(Boolean)
-    draw(a, b, part, fresh ? 2 : jump ? 0.03 : 0)
+    draw(a, b, part, fresh ? 2 : jump ? 0.04 : dt / HEAL_MS)
     fresh = false
-    if (jump || rolling) wake()
+    if (jump || rolling || now < sore) wake()
   }
   const wake = () => {
     if (!raf && !dead) raf = requestAnimationFrame(tick)

@@ -425,7 +425,14 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .filmNav{position:fixed;z-index:3;right:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));background:var(--paper)}
 .filmNav button{font:inherit;font-size:20px;line-height:28px;padding:10px 16px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .filmNav button:hover,.filmNav button:focus-visible{background:var(--ink);color:var(--paper)}
-.filmNav span{padding:0 4px;font-size:16px}
+/* the other pictures of a work */
+.thumbs{position:fixed;z-index:3;left:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));display:flex;background:var(--paper)}
+.thumbs button{
+  width:68px;height:48px;padding:3px;border:0;
+  font:inherit;font-size:16px;background:var(--paper);color:var(--ink);cursor:pointer;
+}
+.thumbs button[aria-pressed="true"],.thumbs button:focus-visible{background:var(--ink);color:var(--paper)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-height:760px) and (min-width:1024px){
   .filmIndex a{font-size:17px;line-height:22px}
   .say{font-size:18px;line-height:26px}
@@ -480,9 +487,16 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
 }
 .live .scene.first .say{visibility:visible;pointer-events:auto;transition:visibility 0s .25s}
 .live .intro.first .say{transition:none}
+@media (max-width:1023px){
+  .thumbs{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px);max-width:calc(100% - var(--gap) * 2)}
+  .thumbs button{flex:0 1 68px;min-width:0}
+  .live .filmProbe{height:calc(100% - 122px)}
+  .live .say{max-height:calc(100dvh - 122px - 72px)}
+}
 @media (max-width:767px){
-  .filmNav .nextWork{display:none} /* swiping up does it */
-  .say{padding:12px 14px 14px;font-size:18px;line-height:26px}
+  .say{padding:12px 14px 14px;font-size:18px;line-height:25px}
+  .filmNav button,.filmIndex > button{font-size:18px;padding-inline:11px}
+  .filmNav{white-space:nowrap}
   .say p.big{font-size:20px;line-height:28px}
   .say p + p{margin-top:12px}
   .live .say{margin-right:var(--gap)}
