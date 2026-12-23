@@ -496,6 +496,14 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
   .say audio{height:40px;margin:6px 0 10px}
 }
 
+/* looking at the pictures: nothing lies on them */
+.viewing .filmIndex{display:none}
+@media (min-width:1024px){
+  .thumbs button{width:96px;height:66px}
+  .live .filmProbe{height:calc(100% - 82px)}
+  .live .say{max-height:calc(100dvh - 82px - 84px)}
+}
+
 /* phone held sideways: everything at the bottom in one row, smaller text */
 @media (max-width:1023px) and (max-height:500px){
   .thumbs{left:calc(var(--gap) + 116px);bottom:max(12px,env(safe-area-inset-bottom))}

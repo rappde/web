@@ -8,7 +8,8 @@ import { SiteFooter } from '@/components/Shell'
 
 /* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts.
    One film that fills the window: a click or tap anywhere brings the next
-   work with title and text. Its other pictures wait in a strip at the bottom.
+   work with title and text. Its pictures wait in a strip at the bottom: once
+   one is picked, the same click goes through them and ends back at the text.
    Without JS or WebGL and with reduced motion it stays a plain document. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
@@ -88,6 +89,11 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const upcoming = (c.works[c.works.findIndex((w) => w.id === now.id) + 1] ?? { label: 'Demien Rapp' }).label
   const at = useRef(0)
   const picked = useRef<number | null>(null) // picture chosen by click, stays after hovering
+  const [viewing, setViewing] = useState(false) // same as picked !== null, for the layout
+  const pick = useCallback((i: number | null) => {
+    picked.current = i
+    setViewing(i !== null)
+  }, [])
 
   const go = useCallback(
     (i: number, from?: { x: number; y: number }) => {
@@ -110,19 +116,32 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
     (d: 1 | -1, from?: { x: number; y: number }) => {
       const starts = frames.flatMap((f, i) => (f.n ? [] : [i]))
       const n = starts.filter((s) => s <= at.current).length - 1
-      picked.current = null
+      pick(null)
       go(starts[(n + d + starts.length) % starts.length], from)
     },
-    [frames, go],
+    [frames, go, pick],
+  )
+
+  /* While looking at pictures: the next one, past either end back to the text. */
+  const goPic = useCallback(
+    (d: 1 | -1) => {
+      const { n, of } = frames[at.current]
+      const to = (n + d) % of
+      pick(to ? at.current + d : null)
+      go(at.current - n + to)
+    },
+    [frames, go, pick],
   )
 
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
     const el = root.current!
     const linked = () => Math.max(0, frames.findIndex((f) => f.id === location.hash.slice(1)))
+    const step = (d: 1 | -1, from?: { x: number; y: number }) => (picked.current === null ? goWork(d, from) : goPic(d))
     const run = () => {
       film.current?.stop()
       film.current = null
+      pick(null)
       at.current = linked()
       setPos(at.current)
       // set directly, the film measures the page in its final layout
@@ -146,8 +165,8 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       down = null
       const spot = { x: e.clientX, y: e.clientY }
       const far = Math.abs(dx) > Math.abs(dy) ? dx : dy
-      if (Math.abs(far) < 10) goWork(1, spot)
-      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) goWork(far < 0 ? 1 : -1, spot)
+      if (Math.abs(far) < 10) step(1, spot)
+      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) step(far < 0 ? 1 : -1, spot)
     }
     const onCancel = () => (down = null)
     let rest = 0
@@ -158,18 +177,24 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX
       if (e.timeStamp < rest || Math.abs(d) < 4) return
       rest = e.timeStamp + WHEEL_REST
-      goWork(d > 0 ? 1 : -1, { x: e.clientX, y: e.clientY })
+      step(d > 0 ? 1 : -1, { x: e.clientX, y: e.clientY })
     }
     const onKey = (e: KeyboardEvent) => {
       if (!film.current || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('audio')) return
-      if (e.key === 'Escape') setList(false)
-      if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) goWork(1)
-      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) goWork(-1)
+      if (e.key === 'Escape') {
+        setList(false)
+        if (picked.current !== null) {
+          pick(null)
+          go(at.current - frames[at.current].n)
+        }
+      }
+      if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) step(1)
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) step(-1)
       else return
       e.preventDefault()
     }
     const onHash = () => {
-      picked.current = null
+      pick(null)
       if (film.current) go(linked())
     }
 
@@ -211,12 +236,12 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       // browsers allow only a few canvases at a time, give this one back
       cv.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext()
     }
-  }, [scenes, frames, go, goWork])
+  }, [scenes, frames, go, goWork, goPic, pick])
 
   const cls = (id: string, extra = '') => `scene${extra}${live && now.id === id ? (now.n ? ' on' : ' on first') : ''}`
 
   return (
-    <div className={live ? 'film live' : 'film'} ref={root}>
+    <div className={`film${live ? ' live' : ''}${viewing ? ' viewing' : ''}`} ref={root}>
       <Seo c={c} />
       <a className="skip" href={`#${c.works[0].id}`}>
         {c.skip}
@@ -245,7 +270,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
         </ul>
       </nav>
 
-      {/* Hovering shows a picture, a click keeps it. */}
+      {/* Hovering shows a picture, a click opens it for looking through them. */}
       {live && pos > 0 && (
         <div
           className="thumbs"
@@ -260,7 +285,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
               aria-pressed={now.n === n}
               onPointerEnter={(e) => e.pointerType === 'mouse' && go(first + n)}
               onClick={() => {
-                picked.current = first + n
+                pick(n ? first + n : null)
                 go(first + n)
               }}
             >
@@ -270,10 +295,21 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
         </div>
       )}
       <div className="filmNav">
-        <button type="button" onClick={() => goWork(-1)} aria-label={c.back}>←</button>
-        <button type="button" onClick={() => goWork(1)} aria-label={`${c.next}: ${upcoming}`}>
-          {pos ? upcoming : c.begin} →
-        </button>
+        {viewing ? (
+          <>
+            <button type="button" onClick={() => goPic(-1)} aria-label={c.backPicture}>←</button>
+            <button type="button" onClick={() => goPic(1)} aria-label={c.nextPicture}>
+              {now.n} / {now.of - 1} →
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" onClick={() => goWork(-1)} aria-label={c.back}>←</button>
+            <button type="button" onClick={() => goWork(1)} aria-label={`${c.next}: ${upcoming}`}>
+              {pos ? upcoming : c.begin} →
+            </button>
+          </>
+        )}
       </div>
       <p className="vh" aria-live="polite">{live && now.n > 0 ? now.alt : ''}</p>
 

@@ -54,6 +54,8 @@ export interface HomeContent {
   close: string
   next: string
   back: string
+  nextPicture: string
+  backPicture: string
   /** the next button on the opening picture */
   begin: string
   surprise: string
@@ -102,6 +104,8 @@ export const home: Record<Lang, HomeContent> = {
     close: 'Close',
     next: 'Next',
     back: 'Back',
+    nextPicture: 'Next picture',
+    backPicture: 'Previous picture',
     begin: 'Click the picture',
     surprise: 'Eisbär',
     works: [
@@ -354,6 +358,8 @@ export const home: Record<Lang, HomeContent> = {
     close: 'Schließen',
     next: 'Weiter',
     back: 'Zurück',
+    nextPicture: 'Nächstes Bild',
+    backPicture: 'Voriges Bild',
     begin: 'Klick ins Bild',
     surprise: 'Eisbär',
     works: [

@@ -300,12 +300,12 @@ export function startFilm(
     const p = pics.get(i)!
     const contain = Math.min(W / p.w, H / p.h)
     const cover = Math.max(W / p.w, H / p.h)
-    // upright pictures on a wide screen are shown whole once the title is gone
-    const whole = W > H && !frames[i].titled && cover > contain * CROP
-    const s = whole ? contain : Math.min(cover, contain * CROP)
+    // without a title the picture is there to be looked at: whole, above the buttons
+    const whole = !frames[i].titled
+    const s = whole ? Math.min(W / p.w, floor / p.h) : Math.min(cover, contain * CROP)
     const w = p.w * s
     const h = p.h * s
-    gl.uniform4f(step.at(`fit${name}`), (W - w) / 2, (H - h) * (W < H ? 0.4 : 0.5), w, h)
+    gl.uniform4f(step.at(`fit${name}`), (W - w) / 2, whole ? (floor - h) / 2 : (H - h) * (W < H ? 0.4 : 0.5), w, h)
     const f = frames[i]
     const t = title(f.scene) // bound even if off, a sampler needs a texture
     gl.useProgram(step.p)
