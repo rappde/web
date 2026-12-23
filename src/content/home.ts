@@ -51,15 +51,16 @@ export interface HomeContent {
   qrAlt: string
   profilesLabel: string
   worksLabel: string
-  /** line under the start picture */
-  stageHint: { mouse: string; touch: string }
   close: string
   next: string
+  back: string
+  /** the next button on the opening picture */
+  begin: string
   surprise: string
   works: HomeWork[]
 }
 
-/** Landscape picture per work for the start picture, same in both languages. */
+/** Title picture per work in the film, same in both languages. */
 export const STAGE: Record<string, string> = {
   'open-ground': '/images/open-ground-objekte.jpg',
   fragmente: '/images/fragmente-plakat.jpg',
@@ -77,7 +78,7 @@ export const STAGE: Record<string, string> = {
   'uncut-2026': '/images/uncut-2026-installation.jpg',
 }
 
-/** Work the start picture begins with. */
+/** Work whose picture opens the film. */
 export const STAGE_START = 'mine'
 
 const P = (text: string): HomePara => ({ text })
@@ -98,12 +99,10 @@ export const home: Record<Lang, HomeContent> = {
     qrAlt: 'QR code linking to a portrait of Demien Rapp',
     profilesLabel: 'Profiles elsewhere',
     worksLabel: 'Works',
-    stageHint: {
-      mouse: 'Move through the picture. A click opens the work.',
-      touch: 'Swipe across the picture. Tap to open.',
-    },
     close: 'Close',
     next: 'Next',
+    back: 'Back',
+    begin: 'Click the picture',
     surprise: 'Eisbär',
     works: [
       {
@@ -352,12 +351,10 @@ export const home: Record<Lang, HomeContent> = {
     qrAlt: 'QR-Code, der zu einem Porträt von Demien Rapp führt',
     profilesLabel: 'Profile',
     worksLabel: 'Arbeiten',
-    stageHint: {
-      mouse: 'Fahr durch das Bild. Ein Klick öffnet die Arbeit.',
-      touch: 'Wisch quer durchs Bild. Tippen öffnet.',
-    },
     close: 'Schließen',
     next: 'Weiter',
+    back: 'Zurück',
+    begin: 'Klick ins Bild',
     surprise: 'Eisbär',
     works: [
       {

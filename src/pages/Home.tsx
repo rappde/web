@@ -1,12 +1,15 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo } from '@/components/Seo'
 import type { Lang } from '@/content/types'
-import { home, STAGE, STAGE_START, type HomeContent, type HomeWork, type HomePara } from '@/content/home'
-import { MoshStage } from '@/components/MoshStage'
-import { SiteFooter, keepScroll } from '@/components/Shell'
+import { home, STAGE, STAGE_START, type HomeWork, type HomePara } from '@/content/home'
+import { startFilm, type Film, type Scene, type Shot } from '@/components/moshFilm'
+import { SiteFooter } from '@/components/Shell'
 
-/* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts. */
+/* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts.
+   One film that fills the window: a click or tap anywhere brings the next
+   picture. The first picture of a work carries title and text.
+   Without JS or WebGL and with reduced motion it stays a plain document. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
 export function Rich({ text }: { text: string }) {
@@ -40,287 +43,237 @@ function Para({ p }: { p: HomePara }) {
   )
 }
 
+type Media = { src: string; alt: string; caption?: string; poster?: string }
 
-/* Id of the open work. The panels themselves switch via :target. */
-function useHash() {
-  const [hash, setHash] = useState('')
-  useEffect(() => {
-    const read = () => setHash(location.hash.slice(1))
-    read()
-    window.addEventListener('hashchange', read)
-    return () => window.removeEventListener('hashchange', read)
-  }, [])
-  return hash
+/* All pictures and videos of a work, whichever field they are in. */
+function mediaOf(w: HomeWork): Media[] {
+  if (w.gallery) return w.gallery
+  if (w.video) return [{ src: w.video.src, poster: w.video.poster, alt: w.video.label }]
+  return w.image ? [w.image] : []
 }
 
-/* Closes the open work without jumping to the top: a fragment that matches
-   nothing clears :target, then the address gets cleaned up. */
-function closeWork() {
-  location.hash = '_'
-  history.replaceState(history.state, '', location.pathname)
+/* Title picture first, then everything there is to see. */
+function shotsOf(w: HomeWork): Shot[] {
+  return [
+    { src: STAGE[w.id], alt: '' },
+    ...mediaOf(w).map((m) => (m.poster ? { src: m.poster, video: m.src, alt: m.alt } : { src: m.src, alt: m.alt })),
+  ]
 }
 
-/* A second click on the open work closes it. */
-function toggleWork(e: MouseEvent, id: string) {
-  if (location.hash.slice(1) !== id) return
-  e.preventDefault()
-  e.stopPropagation()
-  closeWork()
-}
-
-/* Der QR steht mittig in seiner Spalte, seine Breite folgt der Texthoehe.
-   Sein Abstand zum rechten Rand wird --qrEdge, daran enden die Werke. */
-function useQrEdge(intro: RefObject<HTMLDivElement>, qr: RefObject<HTMLAnchorElement>) {
-  useEffect(() => {
-    const box = intro.current
-    const code = qr.current
-    if (!box || !code) return
-    const measure = () => {
-      const q = code.getBoundingClientRect()
-      // am Handy ist der QR ausgeblendet, Breite 0
-      const edge = q.width ? box.getBoundingClientRect().right - q.right : 0
-      box.parentElement!.style.setProperty('--qrEdge', `${edge}px`)
-    }
-    const ro = new ResizeObserver(measure)
-    ro.observe(box)
-    return () => ro.disconnect()
-  }, [intro, qr])
-}
-
-/* Startet stumm, sobald das Video zur Haelfte sichtbar ist, und pausiert
-   ausserhalb. Bei "reduzierte Bewegung" nur per Klick, dann immer mit
-   Controls. */
-function AutoVideo({ video, controls = true }: { video: NonNullable<HomeWork['video']>; controls?: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null)
-  const [still, setStill] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setStill(true)
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) el.play().catch(() => {})
-        else el.pause()
-      },
-      { threshold: 0.5 },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <video
-      ref={ref}
-      src={video.src}
-      poster={video.poster}
-      muted
-      loop
-      playsInline
-      controls={controls || still}
-      preload="metadata"
-      aria-label={video.label}
-    />
-  )
-}
-
-/** Bild oder, mit `poster`, Video ohne Ton. */
-function GalleryMedia({ g, controls, lazy }: { g: NonNullable<HomeWork['gallery']>[number]; controls?: boolean; lazy?: boolean }) {
-  return g.poster ? (
-    <AutoVideo key={g.src} video={{ src: g.src, poster: g.poster, label: g.alt }} controls={controls} />
-  ) : (
-    <img src={g.src} alt={g.alt} loading={lazy ? 'lazy' : undefined} />
-  )
-}
-
-/* Hauptbild neben dem Text. Am Handy sind die weiteren Bilder ausgeblendet,
-   ein Tipp aufs Bild zeigt das naechste. Ein Video hat dann keine Controls,
-   sonst faengt es den Tipp ab. */
-function MainImage({ images }: { images: NonNullable<HomeWork['gallery']> }) {
-  const [i, setI] = useState(0)
-  const next = () => {
-    if (matchMedia('(max-width:767px)').matches) setI((i + 1) % images.length)
-  }
-  return (
-    <figure className="workMain" onClick={images.length > 1 ? next : undefined}>
-      <GalleryMedia g={images[i]} controls={images.length === 1} />
-      {images.length > 1 && <figcaption className="count">{i + 1}/{images.length}</figcaption>}
-    </figure>
-  )
-}
-
-function WorkPanel({ work, next, open, c }: { work: HomeWork; next: HomeWork; open: boolean; c: HomeContent }) {
-  const hasMain = !!work.gallery && !work.gallery[0].full
-  const more = hasMain ? work.gallery!.slice(1) : work.gallery
-  const cls = ['win', 'panel', work.gallery && 'wide', work.gallery && !hasMain && 'stack']
-    .filter(Boolean)
-    .join(' ')
-  return (
-    <article className={cls} id={work.id}>
-      {/* phone only: the works are a list, a tap unfolds one */}
-      <a className="workLine" href={`#${work.id}`} aria-current={open || undefined} onClick={(e) => toggleWork(e, work.id)}>
-        <span>{work.label}</span> <span className="workYear">{work.year}</span>
-      </a>
-      <div className="winbody">
-        <div className="workRow">
-          <div className="workText">
-            <h3 className="workTitle">
-              {work.title} <span className="workYear">{work.year}</span>
-            </h3>
-            {work.desc.map((d, i) => (
-              <Fragment key={i}>
-                <p className={d.big ? 'desc big' : 'desc'}>
-                  <Para p={d} />
-                </p>
-                {d.audio && <audio className="desc" src={d.audio} controls preload="none" aria-label={d.lead} />}
-              </Fragment>
-            ))}
-            {work.page && (
-              <p className="desc">
-                <Link to={work.page.href}>{work.page.label} →</Link>
-              </p>
-            )}
-          </div>
-          {work.image && (
-            <div className="workMedia">
-              <img src={work.image.src} alt={work.image.alt} loading="lazy" />
-            </div>
-          )}
-          {work.video && (
-            <div className="workMedia">
-              <AutoVideo video={work.video} />
-            </div>
-          )}
-          {hasMain && <MainImage images={work.gallery!} />}
-          {work.placeholder && (
-            <div className="workMedia">
-              <span>{work.placeholder}</span>
-            </div>
-          )}
-        </div>
-        {more && more.length > 0 && (
-          <div className={hasMain ? 'gallery more' : 'gallery'}>
-            {more.map((g) => (
-              <figure className={g.full ? 'full' : undefined} key={g.src}>
-                <GalleryMedia g={g} lazy />
-                {g.caption && <figcaption>{g.caption}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        )}
-        <p className="workNav">
-          <button type="button" onClick={closeWork}>
-            {c.close}
-          </button>
-          <a href={`#${next.id}`}>
-            {c.next}: {next.label} →
-          </a>
-        </p>
-      </div>
-    </article>
-  )
-}
-
-/* On the phone the browser may jump to the unfolded work. */
-function keepOnDesktop(e: MouseEvent) {
-  if (!matchMedia('(max-width:767px)').matches) keepScroll(e)
-}
+const SWIPE = 50 // px
+const WHEEL_REST = 700 // ms, one turn of the wheel is one step on every device
 
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const c = home[lang]
+  const root = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const probe = useRef<HTMLDivElement>(null)
+  const [live, setLive] = useState(false)
+  const film = useRef<Film | null>(null)
+  const [pos, setPos] = useState(0)
+  const [list, setList] = useState(false) // phone: works list unfolded
 
-  const hash = useHash()
-  const [want, setWant] = useState<string | null>(null)
-  const stage = useMemo(() => c.works.map((w) => ({ id: w.id, title: w.title, year: w.year, src: STAGE[w.id] })), [c])
-  const intro = useRef<HTMLDivElement>(null)
-  const qr = useRef<HTMLAnchorElement>(null)
-  useQrEdge(intro, qr)
+  const scenes = useMemo<Scene[]>(
+    () => [
+      { id: 'intro', title: 'Demien Rapp', shots: [{ src: STAGE[STAGE_START], alt: '' }] },
+      ...c.works.map((w) => ({ id: w.id, title: w.title, year: w.year, shots: shotsOf(w) })),
+    ],
+    [c],
+  )
+
+  /* Every picture of the film in order, with its work and its place in it. */
+  const frames = useMemo(() => scenes.flatMap((s) => s.shots.map((shot, n) => ({ id: s.id, n, of: s.shots.length, alt: shot.alt }))), [scenes])
+  const now = frames[pos]
+  const at = useRef(0)
+
+  const go = useCallback(
+    (i: number, from?: { x: number; y: number }) => {
+      const to = (i + frames.length) % frames.length
+      if (to === at.current) return
+      at.current = to
+      setPos(to)
+      setList(false)
+      film.current?.go(to, from)
+      const { id } = frames[to]
+      // sound goes on through the pictures of its own work, not beyond
+      root.current?.querySelectorAll<HTMLAudioElement>(`.scene:not([data-scene="${id}"]) audio`).forEach((a) => a.pause())
+      history.replaceState(history.state, '', id === 'intro' ? location.pathname : `#${id}`)
+    },
+    [frames],
+  )
+
+  useEffect(() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const el = root.current!
+    const linked = () => Math.max(0, frames.findIndex((f) => f.id === decodeURIComponent(location.hash.slice(1))))
+    const run = () => {
+      film.current?.stop()
+      film.current = null
+      at.current = linked()
+      setPos(at.current)
+      // set directly, the film measures the page in its final layout
+      el.classList.toggle('live', !still.matches)
+      if (!still.matches) film.current = startFilm(el, canvas.current!, probe.current!, scenes, at.current)
+      el.classList.toggle('live', !!film.current)
+      setLive(!!film.current)
+    }
+
+    const busy = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('a,button,audio,.filmIndex')
+    let down: { x: number; y: number } | null = null
+    const onDown = (e: PointerEvent) => {
+      down = e.button === 0 && e.isPrimary && !busy(e.target) ? { x: e.clientX, y: e.clientY } : null
+    }
+    const onUp = (e: PointerEvent) => {
+      if (!down || !film.current) return
+      const dx = e.clientX - down.x
+      const dy = e.clientY - down.y
+      down = null
+      const spot = { x: e.clientX, y: e.clientY }
+      const far = Math.abs(dx) > Math.abs(dy) ? dx : dy
+      if (Math.abs(far) < 10) go(at.current + 1, spot)
+      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) go(at.current + (far < 0 ? 1 : -1), spot)
+    }
+    const onCancel = () => (down = null)
+    let rest = 0
+    const onWheel = (e: WheelEvent) => {
+      if (!film.current || e.ctrlKey || (e.target as Element).closest('.filmIndex')) return
+      const text = (e.target as Element).closest('.say')
+      if (text && text.scrollHeight > text.clientHeight + 1) return
+      const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX
+      if (e.timeStamp < rest || Math.abs(d) < 4) return
+      rest = e.timeStamp + WHEEL_REST
+      go(at.current + (d > 0 ? 1 : -1), { x: e.clientX, y: e.clientY })
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (!film.current || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('audio')) return
+      if (e.key === 'Escape') setList(false)
+      const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]
+      if (!d) return
+      e.preventDefault()
+      go(at.current + d)
+    }
+    const onHash = () => film.current && go(linked())
+
+    run()
+    still.addEventListener('change', run)
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onCancel)
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('hashchange', onHash)
+    return () => {
+      still.removeEventListener('change', run)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('hashchange', onHash)
+      film.current?.stop()
+      film.current = null
+    }
+  }, [scenes, frames, go])
+
+  const cls = (id: string, extra = '') => `scene${extra}${live && now.id === id ? (now.n ? ' on' : ' on first') : ''}`
 
   return (
-    <div className="home">
+    <div className={live ? 'film live' : 'film'} ref={root}>
       <Seo c={c} />
-      <a className="skip" href="#viewer">
+      <a className="skip" href={`#${c.works[0].id}`}>
         {c.skip}
       </a>
+      <canvas className="filmCanvas" ref={canvas} aria-hidden="true" />
+      <div className="filmProbe" ref={probe} aria-hidden="true" />
 
-      {/* Desktop: .screen ist eine Bildschirmhoehe, der Footer liegt darunter */}
-      <div className="screen">
-      {/* QR-Code rechts, so hoch wie Text und Links zusammen */}
-      <div className="intro" ref={intro}>
-        <h1>
-          <button type="button" onClick={closeWork}>
-            Demien Rapp
-          </button>
-        </h1>
-
-        <div className="introText">
-          {c.intro.map((p, i) => (
-            <p key={i}>{p}</p>
+      <nav className={list ? 'filmIndex open' : 'filmIndex'} aria-label={c.worksLabel}>
+        <button type="button" aria-expanded={list} onClick={() => setList(!list)}>
+          {list ? c.close : c.worksLabel}
+        </button>
+        <ul onClick={() => setList(false)}>
+          {c.works.map((w) => (
+            <li key={w.id}>
+              <a href={`#${w.id}`} aria-current={(live && now.id === w.id) || undefined}>
+                {w.label}
+              </a>
+            </li>
           ))}
-          <p>
-            {c.contact.text} <Link to="/manifest">{c.contact.link}</Link>.
-          </p>
+          <li className="apart"><Link to="/tools">Tools</Link></li>
+          <li><Link to="/datamoshing">Datamoshing</Link></li>
+          <li className="apart"><Link to="/impressum">Impressum</Link></li>
+          <li><Link to="/datenschutz">{lang === 'de' ? 'Datenschutz' : 'Privacy'}</Link></li>
+          {/* kein Router-Link, /eisbaer ist statisch (public/eisbaer.html) */}
+          <li><a href="/eisbaer">{c.surprise}</a></li>
+        </ul>
+      </nav>
 
-          <nav aria-label={c.profilesLabel}>
-            <ul className="socials">
+      <div className="filmNav">
+        <button type="button" onClick={() => go(at.current - 1)} aria-label={c.back}>←</button>
+        {now.of > 1 && <span>{now.n + 1}/{now.of}</span>}
+        <button type="button" onClick={() => go(at.current + 1)}>{pos ? c.next : c.begin} →</button>
+      </div>
+      <p className="vh" aria-live="polite">{live && now.n > 0 ? now.alt : ''}</p>
+
+      <main>
+        <section className={cls('intro', ' intro')} data-scene="intro">
+          <img className="introPic" src={STAGE[STAGE_START]} alt="" />
+          <h1 className="sceneTitle">Demien Rapp</h1>
+          <div className="say">
+            {c.intro.map((p, i) => (
+              <p key={i}><span>{p}</span></p>
+            ))}
+            <p>
+              <span>
+                {c.contact.text} <Link to="/manifest">{c.contact.link}</Link>.
+              </span>
+            </p>
+            <ul className="socials" aria-label={c.profilesLabel}>
               <li><a href="https://github.com/rappde" target="_blank" rel="me noopener">GitHub</a></li>
               <li><a href="https://www.youtube.com/@demienrapp" target="_blank" rel="me noopener">YouTube</a></li>
               <li><a href="https://www.linkedin.com/in/demien-rapp-983b8a1ab/" target="_blank" rel="me noopener">LinkedIn</a></li>
               <li><a href="https://www.instagram.com/rappde_" target="_blank" rel="me noopener">Instagram</a></li>
               <li><a href="mailto:demien.rp@gmail.com">Mail</a></li>
             </ul>
-          </nav>
-        </div>
-
-        <div className="qrCell">
-          <a className="qr" ref={qr} href="/images/demien-portrait.jpg" target="_blank" rel="noopener" aria-label={c.qrLabel}>
-            <img src="/images/qr-code.png" alt={c.qrAlt} loading="lazy" />
-          </a>
-        </div>
-      </div>
-
-      <div className="layout">
-        <nav className="win taskbar" aria-label={c.worksLabel} onClick={keepScroll}>
-          <h2 className="vh">{c.worksLabel}</h2>
-          <div className="winbody">
-            <ul>
-              {c.works.map((w) => (
-                <li key={w.id}>
-                  <a
-                    href={`#${w.id}`}
-                    aria-current={hash === w.id || undefined}
-                    onClick={(e) => toggleWork(e, w.id)}
-                    onPointerEnter={() => setWant(w.id)}
-                    onFocus={() => setWant(w.id)}
-                  >
-                    {w.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="foot">
-              <li><Link to="/tools">Tools</Link></li>
-              <li><Link to="/datamoshing">Datamoshing</Link></li>
-            </ul>
+            <a className="qr" href="/images/demien-portrait.jpg" target="_blank" rel="noopener" aria-label={c.qrLabel}>
+              <img src="/images/qr-code.png" alt={c.qrAlt} />
+            </a>
           </div>
-        </nav>
+        </section>
 
-        <div className="viewer" id="viewer" onClick={keepOnDesktop}>
-          <MoshStage
-            works={stage}
-            start={stage.findIndex((w) => w.id === STAGE_START)}
-            want={want}
-            hint={c.stageHint}
-          />
-          {c.works.map((w, i) => (
-            <WorkPanel work={w} next={c.works[(i + 1) % c.works.length]} open={hash === w.id} c={c} key={w.id} />
-          ))}
-          {/* phone: no taskbar there */}
-          <Link className="workLine" to="/tools">Tools</Link>
-          <Link className="workLine" to="/datamoshing">Datamoshing</Link>
-        </div>
-      </div>
-
-      </div>
+        {c.works.map((w) => (
+          <article className={cls(w.id)} id={w.id} data-scene={w.id} key={w.id}>
+            <h2 className="sceneTitle">
+              {w.title} <span className="workYear">{w.year}</span>
+            </h2>
+            <div className="say">
+              {w.desc.map((d, i) => (
+                <Fragment key={i}>
+                  <p className={d.big ? 'big' : undefined}>
+                    <span><Para p={d} /></span>
+                  </p>
+                  {d.audio && <audio src={d.audio} controls preload="none" aria-label={d.lead} />}
+                </Fragment>
+              ))}
+              {w.page && (
+                <p>
+                  <span><Link to={w.page.href}>{w.page.label} →</Link></span>
+                </p>
+              )}
+            </div>
+            <div className="shots">
+              {mediaOf(w).map((m) => (
+                <figure key={m.src}>
+                  {m.poster ? (
+                    <video src={m.src} poster={m.poster} muted loop playsInline controls preload="none" aria-label={m.alt} />
+                  ) : (
+                    <img src={m.src} alt={m.alt} loading="lazy" />
+                  )}
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))}
+      </main>
 
       <SiteFooter lang={lang}>
         {/* kein Router-Link, /eisbaer ist statisch (public/eisbaer.html) */}
