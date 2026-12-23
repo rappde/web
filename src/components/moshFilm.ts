@@ -24,7 +24,7 @@ const BLOCK = 16 // macroblock in CSS px, like in MPEG
 const REACH = 0.22 // radius of the pointer, share of the shorter side
 const PUSH = 60 // max. shift per frame in CSS px
 const CROP = 1.35 // how much a picture may be enlarged beyond "contain"
-const CUT_MS = 900
+const CUT_MS = 700
 const KEEP = 3 // pictures kept on the GPU on either side
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
@@ -241,7 +241,7 @@ export function startFilm(
     font(25)
     const small = year ? g.measureText(year).width / 100 + 0.12 : 0
     const text_ = root.querySelector(`[data-scene="${scenes[s].id}"] .say`)
-    const room = floor - (text_?.clientHeight ?? 0) * dpr - pad
+    const room = floor - (text_?.getBoundingClientRect().bottom ?? 0) * dpr - pad
     const size = Math.min((W - pad * 3) / (wide + small), H * 0.34, Math.max(room, 48 * dpr) / 1.06)
     c.width = W
     c.height = Math.ceil(size * 1.06)

@@ -394,64 +394,63 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 @media (max-width:767px){ .onlyMobile{display:inline} }
 
 /* Start page: a film that fills the window (moshFilm.ts). Text lies on the
-   picture as strips of paper, line by line. */
+   picture as one solid sheet of paper. */
 .film .workYear{font-size:.25em}
 .filmCanvas,.filmProbe,.filmNav{display:none}
 .film{isolation:isolate}
 .scene{position:relative}
 .sceneTitle{font-size:clamp(48px,12vw,180px);line-height:1.05;overflow-wrap:anywhere}
 
-.say{max-width:46ch}
-.say p > span{
-  background:var(--paper);padding:3px 8px;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-}
-.say p{padding-left:8px;line-height:28px}
-.say p.big{font-size:28px;line-height:38px}
-.say a{color:inherit;text-underline-offset:2px}
+.say{max-width:580px;background:var(--paper);padding:18px 22px 20px;font-size:22px;line-height:32px;-webkit-font-smoothing:auto}
+.say p + p{margin-top:16px}
+.say p.big{font-size:26px;line-height:36px}
+.say a{color:inherit;text-underline-offset:4px}
 .say a:hover,.say a:focus-visible{background:var(--ink);color:var(--paper)}
-.say audio{display:block;width:100%;margin-top:12px}
-.film .socials{gap:0;margin-top:var(--line)}
-.film .socials a{background:var(--paper);padding:10px 8px}
-.film .socials a:hover,.film .socials a:focus-visible{background:var(--ink)}
+.say audio{display:block;width:100%;margin:10px 0 16px}
+.film .socials{gap:0 20px;margin-top:10px;font-size:20px}
 .film .qr{position:static;transform:none;width:132px;height:132px;margin-top:var(--line)}
 
-.filmIndex{position:fixed;z-index:3;top:var(--gap);right:var(--gap);text-align:right}
-.filmIndex ul{list-style:none;padding:0}
+.filmIndex{position:fixed;z-index:3;top:var(--gap);right:var(--gap)}
+.filmIndex ul{list-style:none;margin:0;padding:10px 0;background:var(--paper)}
 .filmIndex a,.filmIndex button{
-  display:inline-block;padding:0 8px;
-  font:inherit;font-size:18px;line-height:24px;
+  display:block;padding:0 16px;
+  font:inherit;font-size:20px;line-height:27px;
   background:var(--paper);color:var(--ink);text-decoration:none;border:0;cursor:pointer;
 }
 .filmIndex a:hover,.filmIndex a:focus-visible,.filmIndex a[aria-current],
 .filmIndex button:hover,.filmIndex button:focus-visible{background:var(--ink);color:var(--paper)}
-.filmIndex .apart{margin-top:var(--line)}
+.filmIndex .apart{margin-top:10px}
+.filmIndex .small a{font-size:15px;line-height:20px}
 .filmIndex button{display:none}
-.filmNav{position:fixed;z-index:3;right:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));line-height:24px;background:var(--paper)}
-.filmNav button{font:inherit;line-height:24px;padding:8px 12px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+.filmNav{position:fixed;z-index:3;right:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));background:var(--paper)}
+.filmNav button{font:inherit;font-size:20px;line-height:28px;padding:10px 16px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .filmNav button:hover,.filmNav button:focus-visible{background:var(--ink);color:var(--paper)}
 .filmNav span{padding:0 4px;font-size:16px}
-@media (max-height:640px) and (min-width:1024px){ .filmIndex a{font-size:16px;line-height:20px} }
+@media (max-height:760px) and (min-width:1024px){
+  .filmIndex a{font-size:17px;line-height:22px}
+  .say{font-size:18px;line-height:26px}
+  .say p.big{font-size:20px;line-height:28px}
+  .say p + p{margin-top:12px}
+}
 /* phone and tablet: the list folds up from the bottom, in reach of the thumb */
 @media (max-width:1023px){
-  .filmIndex{top:auto;right:auto;left:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));z-index:4;text-align:left}
-  .filmIndex button{display:inline-block;font-size:20px;padding:8px 12px}
+  .filmIndex{top:auto;right:auto;left:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));z-index:4}
+  .filmIndex button{display:inline-block;padding:10px 16px;line-height:28px}
   .filmIndex ul{display:none}
   .filmIndex.open{display:flex;flex-direction:column-reverse;align-items:flex-start}
-  .filmIndex.open ul{display:block;background:var(--paper);padding:12px 12px 12px 4px;max-height:calc(100svh - 90px);overflow:auto}
-  .filmIndex a{font-size:20px;line-height:32px}
+  .filmIndex.open ul{display:block;max-height:calc(100svh - 90px);overflow:auto}
+  .filmIndex a{line-height:32px}
+  .filmIndex .small a{line-height:28px}
   .film:not(.live) .filmIndex{display:none}
 }
 
 /* Opening, also the first thing seen before the script runs */
 .intro{min-height:calc(100svh - var(--gap))}
 .introPic{position:absolute;inset:calc(var(--gap) * -1);width:calc(100% + var(--gap) * 2);max-width:none;height:100svh;object-fit:cover;z-index:-1}
-.intro .say{padding-top:0}
 .intro .sceneTitle{position:absolute;left:calc(var(--gap) * -1);bottom:0;background:var(--paper);padding:0 12px;white-space:nowrap}
 @media (max-width:767px){
   .film .qr{display:none} /* nobody scans the phone with the phone */
-  .film .socials{font-size:16px}
-  .film .socials a{padding:10px 6px}
+  .film .socials{gap:0;justify-content:space-between;font-size:15px} /* all five in one line */
 }
 
 /* plain document: no JS, no WebGL, reduced motion */
@@ -476,23 +475,18 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
 .live .scene.on{visibility:visible}
 /* the text arrives once the picture has broken through */
 .live .say{
-  visibility:hidden;margin:0;
-  padding:var(--gap) 0 0 var(--gap);
-  max-height:calc(100dvh - 64px - 72px);overflow:auto;scrollbar-width:none;
+  visibility:hidden;margin:var(--gap) 0 0 var(--gap);
+  max-height:calc(100dvh - 64px - 84px);overflow:auto;touch-action:pan-y;
 }
-.live .scene.first .say{visibility:visible;transition:visibility 0s .4s}
-.live .say :is(p > span,a,audio){pointer-events:auto}
+.live .scene.first .say{visibility:visible;pointer-events:auto;transition:visibility 0s .25s}
+.live .intro.first .say{transition:none}
 @media (max-width:767px){
-  .live .say{padding-right:var(--gap)}
-  .live .say p{font-size:17px;line-height:23px}
-  .live .say p.big{font-size:20px;line-height:28px}
-  .live .say p + p{margin-top:14px}
-  .live .say audio{height:40px}
-}
-@media (max-height:700px) and (min-width:768px){
-  .live .say p{font-size:17px;line-height:23px}
-  .live .say p.big{font-size:20px;line-height:28px}
-  .live .say p + p{margin-top:12px}
+  .filmNav .nextWork{display:none} /* swiping up does it */
+  .say{padding:12px 14px 14px;font-size:18px;line-height:26px}
+  .say p.big{font-size:20px;line-height:28px}
+  .say p + p{margin-top:12px}
+  .live .say{margin-right:var(--gap)}
+  .say audio{height:40px;margin:6px 0 10px}
 }
 
 /* PHOTO UNIT page: photos below the text, column width */

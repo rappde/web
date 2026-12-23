@@ -53,6 +53,7 @@ export interface HomeContent {
   worksLabel: string
   close: string
   next: string
+  nextWork: string
   back: string
   /** the next button on the opening picture */
   begin: string
@@ -101,6 +102,7 @@ export const home: Record<Lang, HomeContent> = {
     worksLabel: 'Works',
     close: 'Close',
     next: 'Next',
+    nextWork: 'Next work',
     back: 'Back',
     begin: 'Click the picture',
     surprise: 'Eisbär',
@@ -353,6 +355,7 @@ export const home: Record<Lang, HomeContent> = {
     worksLabel: 'Arbeiten',
     close: 'Schließen',
     next: 'Weiter',
+    nextWork: 'Nächste Arbeit',
     back: 'Zurück',
     begin: 'Klick ins Bild',
     surprise: 'Eisbär',

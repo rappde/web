@@ -61,7 +61,7 @@ function shotsOf(w: HomeWork): Shot[] {
 }
 
 const SWIPE = 50 // px
-const WHEEL_REST = 700 // ms, one turn of the wheel is one step on every device
+const WHEEL_REST = 500 // ms, one turn of the wheel is one step on every device
 
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const c = home[lang]
@@ -84,6 +84,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
   /* Every picture of the film in order, with its work and its place in it. */
   const frames = useMemo(() => scenes.flatMap((s) => s.shots.map((shot, n) => ({ id: s.id, n, of: s.shots.length, alt: shot.alt }))), [scenes])
   const now = frames[pos]
+  const upcoming = (c.works[c.works.findIndex((w) => w.id === now.id) + 1] ?? { label: 'Demien Rapp' }).label
   const at = useRef(0)
 
   const go = useCallback(
@@ -102,6 +103,17 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
     [frames],
   )
 
+  /* First picture of the next or previous work. Going back from the middle of
+     a work leads to its own beginning first. */
+  const goWork = useCallback(
+    (d: 1 | -1, from?: { x: number; y: number }) => {
+      const starts = frames.flatMap((f, i) => (f.n ? [] : [i]))
+      const i = at.current
+      go(d > 0 ? (starts.find((s) => s > i) ?? 0) : ([...starts].reverse().find((s) => s < i) ?? starts[starts.length - 1]), from)
+    },
+    [frames, go],
+  )
+
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
     const el = root.current!
@@ -118,10 +130,12 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       setLive(!!film.current)
     }
 
-    const busy = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('a,button,audio,.filmIndex')
+    // with a mouse the text can be selected, a finger goes on from there too
+    const busy = (e: PointerEvent) =>
+      !!(e.target as Element).closest?.(`a,button,audio,.filmIndex,.filmNav${e.pointerType === 'touch' ? '' : ',.say'}`)
     let down: { x: number; y: number } | null = null
     const onDown = (e: PointerEvent) => {
-      down = e.button === 0 && e.isPrimary && !busy(e.target) ? { x: e.clientX, y: e.clientY } : null
+      down = e.button === 0 && e.isPrimary && !busy(e) ? { x: e.clientX, y: e.clientY } : null
     }
     const onUp = (e: PointerEvent) => {
       if (!down || !film.current) return
@@ -129,9 +143,13 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       const dy = e.clientY - down.y
       down = null
       const spot = { x: e.clientX, y: e.clientY }
-      const far = Math.abs(dx) > Math.abs(dy) ? dx : dy
+      const across = Math.abs(dx) > Math.abs(dy)
+      const far = across ? dx : dy
       if (Math.abs(far) < 10) go(at.current + 1, spot)
-      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) go(at.current + (far < 0 ? 1 : -1), spot)
+      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) {
+        if (across) go(at.current + (far < 0 ? 1 : -1), spot)
+        else goWork(far < 0 ? 1 : -1, spot)
+      }
     }
     const onCancel = () => (down = null)
     let rest = 0
@@ -147,10 +165,13 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
     const onKey = (e: KeyboardEvent) => {
       if (!film.current || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.('audio')) return
       if (e.key === 'Escape') setList(false)
-      const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]
-      if (!d) return
+      // sideways through the pictures, up and down through the works
+      if (e.key === 'ArrowRight') go(at.current + 1)
+      else if (e.key === 'ArrowLeft') go(at.current - 1)
+      else if (e.key === 'ArrowDown' || e.key === 'PageDown') goWork(1)
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') goWork(-1)
+      else return
       e.preventDefault()
-      go(at.current + d)
     }
     const onHash = () => film.current && go(linked())
 
@@ -173,7 +194,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       film.current?.stop()
       film.current = null
     }
-  }, [scenes, frames, go])
+  }, [scenes, frames, go, goWork])
 
   const cls = (id: string, extra = '') => `scene${extra}${live && now.id === id ? (now.n ? ' on' : ' on first') : ''}`
 
@@ -200,14 +221,19 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
           ))}
           <li className="apart"><Link to="/tools">Tools</Link></li>
           <li><Link to="/datamoshing">Datamoshing</Link></li>
-          <li className="apart"><Link to="/impressum">Impressum</Link></li>
-          <li><Link to="/datenschutz">{lang === 'de' ? 'Datenschutz' : 'Privacy'}</Link></li>
+          <li className="apart small"><Link to="/impressum">Impressum</Link></li>
+          <li className="small"><Link to="/datenschutz">{lang === 'de' ? 'Datenschutz' : 'Privacy'}</Link></li>
           {/* kein Router-Link, /eisbaer ist statisch (public/eisbaer.html) */}
-          <li><a href="/eisbaer">{c.surprise}</a></li>
+          <li className="small"><a href="/eisbaer">{c.surprise}</a></li>
         </ul>
       </nav>
 
       <div className="filmNav">
+        {pos > 0 && (
+          <button type="button" className="nextWork" onClick={() => goWork(1)}>
+            {c.nextWork}: {upcoming} ↓
+          </button>
+        )}
         <button type="button" onClick={() => go(at.current - 1)} aria-label={c.back}>←</button>
         {now.of > 1 && <span>{now.n + 1}/{now.of}</span>}
         <button type="button" onClick={() => go(at.current + 1)}>{pos ? c.next : c.begin} →</button>
