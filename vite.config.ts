@@ -19,7 +19,8 @@ export default defineConfig({
     assetsInlineLimit: 2048,
   },
   ssgOptions: {
-    script: 'async',
+    // not 'async': a cached script would run before #root exists, leaving the page dead
+    script: 'defer',
     formatting: 'minify',
   },
 })

@@ -119,7 +119,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
   useEffect(() => {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
     const el = root.current!
-    const linked = () => Math.max(0, frames.findIndex((f) => f.id === decodeURIComponent(location.hash.slice(1))))
+    const linked = () => Math.max(0, frames.findIndex((f) => f.id === location.hash.slice(1)))
     const run = () => {
       film.current?.stop()
       film.current = null
@@ -173,6 +173,20 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       if (film.current) go(linked())
     }
 
+    // the graphics card may drop the canvas: plain page until it is back
+    const cv = canvas.current!
+    const onLost = (e: Event) => {
+      e.preventDefault()
+      film.current?.stop()
+      film.current = null
+      setLive(false)
+    }
+    // without this Chrome swallows the first tap after a fast swipe
+    const onTouchMove = (e: TouchEvent) => e.cancelable && e.preventDefault()
+    cv.addEventListener('touchmove', onTouchMove, { passive: false })
+    cv.addEventListener('webglcontextlost', onLost)
+    cv.addEventListener('webglcontextrestored', run)
+
     run()
     still.addEventListener('change', run)
     window.addEventListener('pointerdown', onDown)
@@ -191,6 +205,11 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       window.removeEventListener('hashchange', onHash)
       film.current?.stop()
       film.current = null
+      cv.removeEventListener('touchmove', onTouchMove)
+      cv.removeEventListener('webglcontextlost', onLost)
+      cv.removeEventListener('webglcontextrestored', run)
+      // browsers allow only a few canvases at a time, give this one back
+      cv.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext()
     }
   }, [scenes, frames, go, goWork])
 
@@ -202,7 +221,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       <a className="skip" href={`#${c.works[0].id}`}>
         {c.skip}
       </a>
-      <canvas className="filmCanvas" ref={canvas} aria-hidden="true" />
+      <canvas key={lang} className="filmCanvas" ref={canvas} aria-hidden="true" />
       <div className="filmProbe" ref={probe} aria-hidden="true" />
 
       <nav className={list ? 'filmIndex open' : 'filmIndex'} aria-label={c.worksLabel}>

@@ -190,7 +190,14 @@ export function startFilm(
           made.ready = true
           wake()
         })
-        .catch(() => {})
+        .catch(() => {
+          // a missing picture becomes black instead of blocking the film
+          if (dead || pics.get(i) !== made) return
+          gl.bindTexture(gl.TEXTURE_2D, made.tex)
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]))
+          made.ready = true
+          wake()
+        })
     }
     return p
   }
