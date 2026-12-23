@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
 type Lang = 'en' | 'de'
@@ -68,18 +68,6 @@ export function SmartLink({
       {children}
     </a>
   )
-}
-
-/* Ankerklick ohne Springen: Hash setzen (fuer :target), Scrollposition halten. */
-export function keepScroll(e: MouseEvent) {
-  const link = (e.target as HTMLElement).closest('a[href^="#"]')
-  if (!link) return
-  e.preventDefault()
-  const y = window.scrollY
-  location.hash = link.getAttribute('href') as string
-  window.scrollTo(0, y)
-  // Manche Browser springen erst nach dem naechsten Frame zum Anker.
-  requestAnimationFrame(() => window.scrollTo(0, y))
 }
 
 function Group({ group, here }: { group: NavGroup; here: string }) {

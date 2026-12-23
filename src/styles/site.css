@@ -114,35 +114,12 @@ img,video{max-width:100%}
 .taskbar .foot ul{margin-bottom:0}
 
 
-/* Rechtes Fenster: Panels */
-.panel{display:none}
-/* Riesiger scroll-margin: der Browser klemmt den Ankersprung auf 0, die
-   Seite bleibt oben. */
-.tools .panel{scroll-margin-top:100vh}
-.panel:target{display:flex}
-/* .start ist der Zustand beim Laden. :not(:target) verhindert, dass es sich
-   selbst ausblendet, wenn genau dieses Panel angewaehlt wird. */
-.panel.start{display:flex}
-.viewer:has(.panel:target) .panel.start:not(:target){display:none}
-
 .meta{
   font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;
   margin-top:var(--line);
 }
 .desc{margin-top:calc(var(--line) / 2);max-width:70ch}
 .hint{margin-top:var(--line);font-size:16px;max-width:70ch}
-
-.frame{aspect-ratio:16/10;display:block}
-.frame iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}
-.shot{display:block;width:100%;height:auto}
-/* Platzhalter, solange ein Bild fehlt. */
-.shotph{
-  aspect-ratio:3/2;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  background:var(--ink);color:var(--paper);
-  padding:var(--gap);font-size:28px;
-}
-@media (max-width:767px){ .shotph{font-size:20px} }
 
 .actions{display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:var(--line)}
 .actions a{
@@ -235,46 +212,59 @@ footer{
 .qr img{width:100%;height:100%;object-fit:contain;display:block}
 
 
-/* Tools */
-
-/* .gone schiebt den Info-Block raus, das Tool waechst nach. */
-.banner{overflow:hidden;max-height:480px;transition:max-height .7s ease,opacity .5s ease,transform .7s ease}
-.banner.gone{max-height:0;opacity:0;transform:translateY(24px)}
-@media (prefers-reduced-motion:reduce){ .banner{transition:none} }
-
-/* Breite = Videohoehe (max. 55vh, 16:10) plus Knopfspalte, damit die
-   Knoepfe am Video kleben. */
-.moshWrap{width:min(100%, calc(55dvh * 1.6 + 180px + var(--gap)));margin-inline:auto}
-.moshStage{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:var(--gap);align-items:start}
-.moshStage .effects{flex-direction:column;align-items:stretch;margin-top:0}
-.moshStage .effects button{text-align:left}
-@media (max-width:767px){
-  .moshStage{grid-template-columns:1fr}
-  .moshStage .effects{flex-direction:row}
+/* Tools: four rows, then one tool as large as the window. The bar at the bottom
+   has its own row, so it never covers a tool. */
+.tools{--barH:52px}
+.toolStart,.toolPanel{position:fixed;inset:0 0 calc(var(--barH) + env(safe-area-inset-bottom)) 0}
+.toolStart{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;overflow:auto}
+.toolStart li{flex:1;min-height:80px;display:flex;border-bottom:3px solid var(--ink)}
+.toolStart a{
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--gap);
+  padding:0 var(--gap);
+  font-size:min(10.4vw,17dvh);line-height:1;white-space:nowrap;
+  color:var(--ink);text-decoration:none;
 }
+.toolStart span{font-size:20px;line-height:var(--line)}
+.toolStart a:hover,.toolStart a:focus-visible,.toolStart a:active{background:var(--ink);color:var(--paper)}
+.tools:has(.toolPanel:target) .toolStart{display:none}
+/* the embedded tools are always white and have no margin of their own */
+.toolPanel{display:none;background:#fff;padding-right:14px}
+.toolPanel:target{display:block}
+.toolPanel iframe{display:block;width:100%;height:100%;border:0;background:var(--paper)}
 
-/* Desktop: Tool fuellt den Bildschirm, Footer erst nach dem Scrollen. */
-@media (min-width:1024px){
-  .tools .layout{height:calc(100dvh - var(--gap) * 2);align-items:stretch}
-  .tools .win{max-height:100%;min-height:0}
-  .tools .taskbar{overflow:auto}
+.toolMosh{background:var(--stage);padding:0}
+.toolMosh video{width:100%;height:100%;display:block;object-fit:contain}
+.toolMosh .say{position:absolute;left:var(--gap);top:var(--gap);max-width:440px;font-size:20px;line-height:28px}
+.toolMosh .actions{gap:12px}
+.toolMosh .actions a{text-decoration:none}
+.toolEffects{position:absolute;right:var(--gap);bottom:var(--gap);display:flex;background:var(--paper)}
 
-  .tools .viewer{min-height:0;display:flex;flex-direction:column}
-  .tools .panel{flex:1;min-height:0}
-  .tools .panel .winbody{min-height:0;overflow:auto}
-
-  .tools .frame{flex:1;min-height:120px;aspect-ratio:auto}
-  /* Video etwas kleiner: hoechstens gut die Haelfte der Bildschirmhoehe. */
-
-  /* Halbiert die Hoehe der Feature-Liste. */
-  .tools .feat{columns:2;column-gap:var(--gap)}
-  .tools .feat li{break-inside:avoid}
-
-  /* Enger, damit der Text in die Resthoehe passt. */
-  .tools .meta,.tools .desc,.tools .price,.tools .feat{margin-top:calc(var(--line) / 2)}
-  .tools .actions{margin-top:var(--line);margin-bottom:var(--line)}
-
-  .tools footer{margin-top:calc(var(--line) * 2)}
+.toolBar{
+  position:fixed;left:0;right:0;bottom:0;
+  display:flex;align-items:stretch;
+  min-height:var(--barH);padding-bottom:env(safe-area-inset-bottom);
+  background:var(--paper);
+}
+.tools:has(.toolPanel:target) .toolBar{border-top:3px solid var(--ink)}
+.toolTabs{flex:1;display:flex;min-width:0;overflow-x:auto;scrollbar-width:none}
+.toolBar :is(a,button),.toolEffects button{
+  display:flex;align-items:center;flex:none;
+  padding:0 16px;border:0;
+  font:inherit;font-size:18px;white-space:nowrap;
+  background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer;
+}
+.toolEffects button{height:44px}
+.toolBar :is(a,button):is(:hover,:focus-visible,[aria-current]),
+.toolEffects button:is(:hover,:focus-visible,[aria-pressed="true"]){background:var(--ink);color:var(--paper)}
+@media (max-width:767px){
+  .toolBar .wideOnly{display:none}
+  .toolStart span{display:none}
+  .toolPanel:not(.toolMosh){padding:0 10px}
+  /* clip on top, buttons, then the text */
+  .toolMosh{overflow:auto;background:var(--paper)}
+  .toolMosh video{height:auto;aspect-ratio:16/9;background:var(--stage)}
+  .toolEffects{position:static;overflow-x:auto;border-bottom:3px solid var(--ink)}
+  .toolMosh .say{position:static;max-width:none;font-size:18px;line-height:26px}
 }
 
 

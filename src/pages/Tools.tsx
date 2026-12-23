@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Head } from 'vite-react-ssg'
 import { Link } from 'react-router-dom'
-import { SiteFooter, keepScroll } from '@/components/Shell'
 import { ITCH_URL } from '@/content/mosh-unit'
 import { SITE_URL } from '@/components/Seo'
+
+/* Four rows to pick from, then the tool fills the window. A narrow bar at the
+   bottom switches between them. Panels switch via :target. */
 
 const TOOLS_URL = `${SITE_URL}/tools`
 const TOOLS_DESC = 'Self-built tools by Demien Rapp. Datamosh, compression, displacement and painting utilities.'
@@ -49,30 +51,6 @@ const EFFECTS = [
   { name: 'Melt / Transition', file: 'moshunit-melt-transition-datamosh-demo' },
 ]
 
-/* Info-Block unter dem Tool, klappt nach ein paar Sekunden weg. Bleibt bei
-   Hover oder Fokus, kommt beim erneuten Anwaehlen zurueck. */
-const BANNER_MS = 6000
-let bannerTimer: ReturnType<typeof setTimeout> | undefined
-
-function armBanner() {
-  clearTimeout(bannerTimer)
-  document.querySelectorAll<HTMLElement>('.banner.auto').forEach((b) => {
-    b.classList.remove('gone')
-    b.inert = false
-  })
-  const banner = location.hash ? document.getElementById(location.hash.slice(1))?.querySelector<HTMLElement>('.banner.auto') : null
-  if (!banner) return
-  const hide = () => {
-    if (banner.matches(':hover') || banner.contains(document.activeElement)) {
-      bannerTimer = setTimeout(hide, 2000)
-      return
-    }
-    banner.classList.add('gone')
-    banner.inert = true
-  }
-  bannerTimer = setTimeout(hide, BANNER_MS)
-}
-
 /* Nur ein video-Element, der Klick tauscht die Quelle (fuenf wuerden fuenf
    Dateien laden). Kein Autoplay bei prefers-reduced-motion. */
 function MoshDemo() {
@@ -103,69 +81,59 @@ function MoshDemo() {
   }
 
   return (
-    <div className="moshStage">
-      <div className="demo">
-        <video
-          ref={video}
-          muted
-          loop
-          playsInline
-          controls
-          preload="metadata"
-          poster={`/mosh/${active.file}.jpg`}
-          src={`/mosh/${active.file}.mp4`}
-          aria-label="MOSH_UNIT effect demo"
-          hidden={state === 'missing'}
-          onError={() => setState('missing')}
-          onLoadedMetadata={() => setState('ready')}
-        />
-        {state !== 'ready' && (
-          <p className="demoHold">{state === 'missing' ? 'Clip not uploaded yet' : 'Loading'}</p>
-        )}
-      </div>
-
-      <div className="effects" role="group" aria-label="Effects">
+    <>
+      <video
+        ref={video}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={`/mosh/${active.file}.jpg`}
+        src={`/mosh/${active.file}.mp4`}
+        aria-label={`MOSH_UNIT effect demo: ${active.name}`}
+        hidden={state === 'missing'}
+        onError={() => setState('missing')}
+        onLoadedMetadata={() => setState('ready')}
+      />
+      {state !== 'ready' && <p className="demoHold">{state === 'missing' ? 'Clip not uploaded yet' : 'Loading'}</p>}
+      <div className="toolEffects" role="group" aria-label="Effects">
         {EFFECTS.map((fx) => (
           <button key={fx.file} type="button" aria-pressed={fx === active} onClick={() => pick(fx)}>
             {fx.name}
           </button>
         ))}
       </div>
-    </div>
+    </>
   )
 }
 
+const ALL = [
+  ...BROWSER_TOOLS.map(({ id, name }) => ({ id, name, what: 'Browser' })),
+  { id: 'mosh-unit', name: 'MOSH_UNIT', what: 'Windows' },
+]
+
 export default function Tools() {
+  const [open, setOpen] = useState('')
+  const [canFill, setCanFill] = useState(false) // iPhones have no fullscreen for pages
+
   /* src erst beim Anwaehlen setzen: sonst laden alle versteckten iframes
      sofort, und ohne Klick geht keine IP an github.io (kein Consent noetig). */
   useEffect(() => {
-    const openTool = () => {
-      if (!location.hash) return
-      const panel = document.getElementById(location.hash.slice(1))
-      const frame = panel?.querySelector<HTMLIFrameElement>('iframe[data-src]')
+    setCanFill(!!document.fullscreenEnabled)
+    const onHash = () => {
+      const id = location.hash.slice(1)
+      setOpen(ALL.some((t) => t.id === id) ? id : '')
+      const frame = document.getElementById(id)?.querySelector<HTMLIFrameElement>('iframe[data-src]')
       if (!frame) return
       frame.src = frame.dataset.src as string
       frame.removeAttribute('data-src')
     }
-    const onHash = () => {
-      openTool()
-      armBanner()
-    }
     window.addEventListener('hashchange', onHash)
     onHash()
-    // beim Laden mit #tool nicht zum Panel springen
-    if (location.hash) requestAnimationFrame(() => window.scrollTo(0, 0))
-    return () => {
-      window.removeEventListener('hashchange', onHash)
-      clearTimeout(bannerTimer)
-    }
+    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  /* zweiter Klick auf dasselbe Tool feuert kein hashchange */
-  const onTaskbar = (e: MouseEvent) => {
-    keepScroll(e)
-    armBanner()
-  }
+  const tool = BROWSER_TOOLS.find((t) => t.id === open)
 
   return (
     <div className="tools">
@@ -187,119 +155,82 @@ export default function Tools() {
         <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
-      <a className="skip" href="#viewer">
-        Skip to content
-      </a>
+      <h1 className="vh">Tools</h1>
 
-      <div className="layout">
-        {/* Linkes Fenster */}
-        <nav className="win taskbar" aria-label="Tools" onClick={onTaskbar}>
-          <h1 className="winbar">Tools</h1>
-          <div className="winbody">
-            <p className="kind">Browser tools</p>
-            <ul>
-              {BROWSER_TOOLS.map((t) => (
-                <li key={t.id}>
-                  <a href={`#${t.id}`}>{t.name}</a>
-                </li>
-              ))}
-            </ul>
-
-            <p className="kind">Desktop tools</p>
-            <ul>
-              <li>
-                <a href="#mosh-unit">MOSH_UNIT</a>
-              </li>
-            </ul>
-
-            <p className="foot">
-              <Link to="/">Back to works</Link>
-            </p>
-          </div>
-        </nav>
-
-        {/* Rechtes Fenster */}
-        <div className="viewer" id="viewer">
-          <article className="win panel start">
-            <h2 className="vh">Self-built tools</h2>
-            <div className="winbody">
-              <p className="desc">
-                Pick a tool on the left. It starts right here in this window. The button underneath opens it in its
-                own tab.
-              </p>
-              <p className="hint">MOSH_UNIT is a desktop program and comes as a download instead.</p>
-            </div>
-          </article>
-
-          {BROWSER_TOOLS.map((t) => (
-            <article className="win panel" id={t.id} key={t.id}>
-              <h2 className="vh">{t.name}</h2>
-              <div className="winbody">
-                <div className="frame">
-                  <iframe
-                    title={t.name}
-                    data-src={t.url}
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
-                    allow={t.camera ? 'camera; fullscreen' : 'fullscreen'}
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="banner auto">
-                  <div className="actions">
-                    <a href={t.url} target="_blank" rel="noopener">
-                      Open in its own tab
-                    </a>
-                    <a href={t.source} target="_blank" rel="noopener">
-                      Source on GitHub
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </article>
+      <main>
+        <ul className="toolStart">
+          {ALL.map((t) => (
+            <li key={t.id}>
+              <a href={`#${t.id}`}>
+                {t.name} <span>{t.what}</span>
+              </a>
+            </li>
           ))}
+        </ul>
 
-          {/* Desktop-Programm, kein iframe. Kauf ueber itch.io (nur ein Link). */}
-          <article className="win panel" id="mosh-unit">
-            <h2 className="vh">MOSH_UNIT</h2>
-            <div className="winbody">
-              <div className="moshWrap">
-              <MoshDemo />
+        {BROWSER_TOOLS.map((t) => (
+          <section className="toolPanel" id={t.id} key={t.id} aria-label={t.name}>
+            <iframe
+              title={t.name}
+              data-src={t.url}
+              sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
+              allow={t.camera ? 'camera; fullscreen' : 'fullscreen'}
+              referrerPolicy="no-referrer"
+            />
+          </section>
+        ))}
 
-              <div className="banner">
-                <p className="meta">Desktop tool, Windows 10/11 64-bit</p>
-                <p className="desc">
-                  Break videos. Create something new. Draw glitch effects straight onto your video and watch it come
-                  apart.
-                </p>
-
-                <ul className="feat">
-                  <li>Real datamoshing. Bends the compressed video stream instead of laying a filter on top.</li>
-                  <li>Draw effects straight onto the timeline, no keyframes.</li>
-                  <li>Stack and reorder several effects.</li>
-                  <li>MP4 export with the audio still in sync.</li>
-                  <li>Runs offline. FFmpeg is bundled, nothing to install.</li>
-                </ul>
-
-                {/* TODO: Preis pruefen, wenn Early Access endet (gleich wie auf itch.io) */}
-                <p className="price">
-                  7.99 USD, one-time. Early access price, 9.99 USD later. Sold and handled by itch.io.
-                </p>
-
-                <div className="actions">
-                  <a className="buy" href={ITCH_URL} target="_blank" rel="noopener">
-                    Buy on itch.io
-                  </a>
-                  <Link to="/mosh_unit">Product page</Link>
-                  <Link to="/datamoshing">What is datamoshing</Link>
-                </div>
-              </div>
-              </div>
+        {/* Desktop-Programm, kein iframe. Kauf ueber itch.io (nur ein Link). */}
+        <section className="toolPanel toolMosh" id="mosh-unit" aria-label="MOSH_UNIT">
+          <MoshDemo />
+          <div className="say">
+            <p>
+              Break videos. Create something new. Draw glitch effects straight onto your video and watch it come apart.
+            </p>
+            <p>
+              Real datamoshing: it bends the compressed video stream instead of laying a filter on top. Stack effects,
+              export MP4 with the audio still in sync. Runs offline on Windows 10/11 64-bit, nothing to install.
+            </p>
+            {/* TODO: Preis pruefen, wenn Early Access endet (gleich wie auf itch.io) */}
+            <p>7.99 USD, one-time. Early access price, 9.99 USD later. Sold and handled by itch.io.</p>
+            <div className="actions">
+              <a className="buy" href={ITCH_URL} target="_blank" rel="noopener">
+                Buy on itch.io
+              </a>
+              <Link to="/mosh_unit">Product page</Link>
             </div>
-          </article>
-        </div>
-      </div>
+          </div>
+        </section>
+      </main>
 
-      <SiteFooter />
+      <nav className="toolBar" aria-label="Tools">
+        {open ? <a href="#">← Tools</a> : <Link to="/">← Works</Link>}
+        <div className="toolTabs">
+          {open &&
+            ALL.map((t) => (
+              <a key={t.id} href={`#${t.id}`} aria-current={t.id === open || undefined}>
+                {t.name}
+              </a>
+            ))}
+        </div>
+        {tool && canFill && (
+          <button
+            type="button"
+            className="wideOnly"
+            onClick={() => document.getElementById(open)?.requestFullscreen().catch(() => {})}
+          >
+            Fullscreen
+          </button>
+        )}
+        {tool && (
+          <a className="wideOnly" href={tool.source} target="_blank" rel="noopener">
+            GitHub
+          </a>
+        )}
+        {!open && <Link to="/datamoshing">Datamoshing</Link>}
+        {!open && <Link to="/impressum">Impressum</Link>}
+        {!open && <Link className="wideOnly" to="/datenschutz">Privacy</Link>}
+      </nav>
     </div>
   )
 }
