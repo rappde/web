@@ -6,7 +6,6 @@
   --ink:#000;
   --paper:#fff;
   --link:#00e;
-  --soft:#ddd;
   /* Videoflaechen bleiben in beiden Modi schwarz, sonst weisse Balken ums Video. */
   --stage:#000;
   --onstage:#fff;
@@ -19,7 +18,6 @@
     --ink:#fff;
     --paper:#000;
     --link:#8ab4ff;
-    --soft:#333;
     color-scheme:dark;
   }
 }
@@ -106,7 +104,7 @@ img,video{max-width:100%}
 .taskbar ul{list-style:none;padding:0;margin:0 0 var(--line)}
 .taskbar li a{display:block;padding:6px 8px;margin:0 -8px;text-decoration:none;color:var(--ink)}
 .taskbar li a:hover,.taskbar li a:focus-visible,
-.taskbar li a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.taskbar li a[aria-current]{background:var(--ink);color:var(--paper)}
 .kind{
   font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;
   margin:0 0 4px;
@@ -295,6 +293,14 @@ footer{
 
 /* Tools unten in der Taskbar, gleiche Groesse wie die Werke (.foot hat 16px) */
 .home .taskbar .foot{font-size:inherit;margin-bottom:0}
+/* all works fit next to the start picture without a scrollbar */
+@media (min-width:1024px){
+  .home .taskbar li a{padding-block:4px}
+  @media (max-height:880px){ .home .taskbar li a{padding-block:0} }
+  @media (max-height:760px){ .home .taskbar{font-size:18px;line-height:22px} }
+  /* room for the inverted line, overflow:auto would cut it off */
+  .home .taskbar{padding-left:8px;margin-left:-8px}
+}
 
 /* Socials */
 /* padding gibt jedem Link ca. 44px Hoehe (Touch-Target). */
@@ -327,13 +333,13 @@ footer{
   .home .workRow{flex:1;min-height:0;align-items:center}
   .home .workText{max-height:100%;overflow:auto}
 
-  /* Ein Galerie-Panel darf den Bildschirm verlaengern, auch als Startpanel ohne Anker. */
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .screen{height:auto}
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .layout{flex:none}
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .win{max-height:none}
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .panel .winbody{overflow:visible}
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .workText{max-height:none;overflow:visible}
-  .home:is(:has(.panel.wide:target),:not(:has(.panel:target)):has(.panel.wide.start)) .workRow{flex:none}
+  /* Ein Galerie-Panel darf den Bildschirm verlaengern. */
+  .home:has(.panel.wide:target) .screen{height:auto}
+  .home:has(.panel.wide:target) .layout{flex:none}
+  .home:has(.panel.wide:target) .win{max-height:none}
+  .home:has(.panel.wide:target) .panel .winbody{overflow:visible}
+  .home:has(.panel.wide:target) .workText{max-height:none;overflow:visible}
+  .home:has(.panel.wide:target) .workRow{flex:none}
 
   .home footer{margin-top:calc(var(--line) * 2)}
 }
@@ -494,33 +500,71 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 }
 
 
-/* Startseite am Handy: Werke als Wisch-Reihe, kein Snap. */
-.swipebar,.onlyMobile{display:none}
+.onlyMobile{display:none}
+@media (max-width:767px){ .onlyMobile{display:inline} }
 
+/* Start picture (MoshStage). Canvas on top of the plain picture. */
+.home h1 button,.workNav button{all:unset;cursor:pointer}
+.home h1 button:focus-visible,.workNav button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.stage{display:flex;flex-direction:column;min-height:0;flex:1}
+.stagePic{
+  position:relative;display:block;overflow:hidden;
+  flex:1;min-height:0;
+  color:var(--ink);text-decoration:none;
+  touch-action:pan-y;                  /* swipe across moshes, up and down scrolls */
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.stagePic:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.stagePic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stagePic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stagePic canvas[hidden]{display:none}
+.stageLabel{position:absolute;left:0;bottom:0;background:var(--paper);font-size:clamp(36px,6vw,72px);line-height:1.2;padding-right:18px}
+.stageHint{font-size:16px;line-height:var(--line);margin-top:calc(var(--line) / 4)}
+.forTouch{display:none}
+@media (hover:none){ .forMouse{display:none} .forTouch{display:inline} }
+.stage + .panel{margin-top:0}
+
+/* Close and next, last line of an open work */
+.workNav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--gap);margin-top:var(--line)}
+.workNav a,.workNav button{color:var(--ink);text-decoration:underline;text-underline-offset:2px;padding:10px 0}
+
+.workLine{display:none}
+
+@media (min-width:768px){
+  .home .viewer:has(.panel:target) .stage{display:none}
+  .home h1{font-size:72px;line-height:calc(var(--line) * 3)}
+  .home .panel.wide .workRow{grid-template-columns:1fr 1fr}
+}
+@media (min-width:768px) and (max-width:1023px){ .stagePic{flex:none;aspect-ratio:4/3} }
+
+/* Phone: picture on top, below it all works as a list that unfolds in place. */
 @media (max-width:767px){
   /* Den eigenen QR-Code kann man mit dem eigenen Handy nicht scannen. */
   .home .qrCell{display:none}
-  .home .intro h1{font-size:40px;line-height:calc(var(--line) * 2)}
+  .home .intro h1{font-size:14.5vw;line-height:1.1}
   /* Alle fuenf Kontakt-Links in eine Zeile. */
   .home .socials{gap:0 14px;font-size:16px}
-  .onlyMobile{display:inline}
-
-  /* Keine Taskbar: die Werke wischt man, Tools steht im Footer. */
   .home .taskbar{display:none}
 
-  .home .viewer{
-    display:flex;gap:var(--gap);align-items:flex-start;
-    overflow-x:auto;overflow-y:hidden;
-    margin:0 calc(var(--gap) * -1);padding:0 var(--gap) var(--line);
-    scrollbar-width:none;
+  .stage{margin:0 calc(var(--gap) * -1) var(--line)}
+  .stagePic{flex:none;aspect-ratio:1;--labelX:12} /* title in line with the text column */
+  .stageLabel{padding-left:var(--gap)}
+  .stageHint{padding:0 var(--gap)}
+
+  .home .panel{display:block;scroll-margin-top:0}
+  .workLine{
+    display:flex;justify-content:space-between;align-items:baseline;gap:var(--gap);
+    margin:0 calc(var(--gap) * -1);padding:9px var(--gap);
+    font-size:28px;line-height:30px;
+    color:var(--ink);text-decoration:none;
   }
-  .home .viewer::-webkit-scrollbar{display:none}
+  .workLine[aria-current],.workLine:active{background:var(--ink);color:var(--paper)}
+  .home .panel .winbody{display:none}
+  .home .panel:target .winbody{display:flex;padding:var(--gap) 0 var(--line)}
+  /* the line above already carries title and year */
+  .home .workTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-  /* !important: am Handy sind alle Werke gleichzeitig da, das
-     Umschalten per :target gilt nur am Desktop. */
-  .home .viewer > .panel{display:flex !important;flex:0 0 80%}
-
-  .home .panel .winbody{display:flex;flex-direction:column}
   .home .workMedia{order:-1}
   .home .gallery{order:-1;margin:0 0 var(--gap)}
   /* Am Handy nur das Hauptbild, Tipp zeigt das naechste. */
@@ -530,12 +574,6 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
   .home .count{display:block;font-size:14px;line-height:16px;margin-top:6px}
   .home .gallery figcaption{display:none}
   .home .workRow{gap:calc(var(--line) / 2)}
-  .home .workTitle{font-size:28px;margin-bottom:calc(var(--line) / 4)}
-  .home .desc{font-size:16px;line-height:22px}
-
-  /* Duenne Linie unter der Galerie, der schwarze Balken laeuft beim Wischen mit. */
-  .home .swipebar{display:block;height:3px;background:var(--soft);margin:0 0 calc(var(--line) * 2);overflow:hidden}
-  .home .swipebar span{display:block;height:100%;width:20%;background:var(--ink)}
 }
 
 /* PHOTO UNIT page: photos below the text, column width */
@@ -596,28 +634,6 @@ body:has(.pu){padding:0;-webkit-font-smoothing:auto}
   .pu h1 span,.puTicker div{animation:none}
 }
 
-/* FRAGMENTE-Leiste (ExhibitionBar), klebt oben auf allen Seiten ausser /ausstellung.
-   Wie eine .winbar: Linie darunter, kein schwarzer Balken. 47px = 20 Zeile + 2×12 + 3 Linie.
-   Negative Margins heben den Body-Rand auf, damit sie randlos oben sitzt. */
-.exBar{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;gap:var(--gap);
-  margin:calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap);
-  padding:12px var(--gap);
-  background:var(--paper);border-bottom:3px solid var(--ink);
-  font-size:14px;line-height:20px;letter-spacing:.1em;text-transform:uppercase;
-}
-.exBar a{flex:1;min-width:0;color:var(--ink);text-decoration:none}
-.exBar a:hover,.exBar a:focus-visible{text-decoration:underline}
-.exBar button{font:inherit;font-size:20px;background:none;border:0;color:var(--ink);cursor:pointer;padding:12px;margin:-12px -12px -12px 0}
-body:has(.pu) .exBar{margin:0}
-/* Bestehende Sticky-/Vollbild-Layouts um die Leistenhoehe verschieben */
-@media (min-width:768px){ body:has(.exBar) .taskbar{top:calc(var(--gap) + 47px)} }
-@media (min-width:1024px){
-  body:has(.exBar) .home .screen,
-  body:has(.exBar) .tools .layout{height:calc(100dvh - var(--gap) * 2 - 47px)}
-}
-
 /* Ausstellungsseite */
 .exHero{display:grid;grid-template-columns:2fr 3fr;gap:calc(var(--gap) * 2);align-items:start}
 @media (max-width:767px){ .exHero{grid-template-columns:1fr;gap:var(--line)} }
@@ -632,22 +648,15 @@ body:has(.pu) .exBar{margin:0}
   padding:8px 14px;
 }
 .actions button:hover,.actions button:focus-visible{background:var(--ink);color:var(--paper)}
-.exHero .actions{gap:12px}
 .exHero .row{grid-template-columns:80px 1fr;gap:0 12px}
 .exHero .row .meta{margin-top:4px}
 .exHero .row p + p{margin-top:0}
-.exStatus{align-self:center;font-size:16px;order:9}
-.exInvite{margin-top:calc(var(--line) / 2)}
 /* Handy: Infos zuerst, Plakat darunter, keine Taskbar (Titel verlinkt zur Startseite) */
 @media (max-width:767px){
   body:has(.exHero) .taskbar{display:none}
   .exHero .exPoster{order:1}
-  .exHero .actions{gap:8px}
-  .exHero .actions a,.exHero .actions button{font-size:14px;padding:6px 10px}
 }
 .exArtists{margin-top:var(--line)}
 .exArtists li + li{margin-top:calc(var(--line) / 2)}
-.exMap{margin-top:var(--line);aspect-ratio:4/3;max-width:70ch}
-.exMap iframe{width:100%;height:100%;border:0;display:block}
 /* FRAGMENTE auf der Startseite: Text oben buendig mit dem Plakat */
 #fragmente .workText{align-self:start}

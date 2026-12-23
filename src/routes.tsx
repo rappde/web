@@ -1,7 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import type { RouteRecord } from 'vite-react-ssg'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary'
-import { ExhibitionBar } from './components/ExhibitionBar'
 import Home from './pages/Home'
 import MoshUnit from './pages/MoshUnit'
 import Datamoshing from './pages/Datamoshing'
@@ -21,12 +20,7 @@ import NotFound from './pages/NotFound'
 // (mostly stale loader JSON after a deploy, see RouteErrorBoundary)
 export const routes: RouteRecord[] = [
   {
-    element: (
-      <>
-        <ExhibitionBar />
-        <Outlet />
-      </>
-    ),
+    element: <Outlet />,
     errorElement: <RouteErrorBoundary />,
     children: [
       { path: '/', element: <Home />, entry: 'src/pages/Home.tsx' },

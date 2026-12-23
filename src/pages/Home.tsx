@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useRef, useState, type RefObject } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo } from '@/components/Seo'
 import type { Lang } from '@/content/types'
-import { home, type HomeWork, type HomePara } from '@/content/home'
+import { home, STAGE, STAGE_START, type HomeContent, type HomeWork, type HomePara } from '@/content/home'
+import { MoshStage } from '@/components/MoshStage'
 import { SiteFooter, keepScroll } from '@/components/Shell'
 
 /* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts. */
@@ -40,44 +41,31 @@ function Para({ p }: { p: HomePara }) {
 }
 
 
-/* Nur Handy: bewegt die Fortschrittsleiste unter der Wisch-Reihe mit und
-   rollt bei Links wie /#gefuehle zur passenden Karte. */
-const MOBILE = '(max-width: 767px)'
-
-function useSwipeGallery(ref: RefObject<HTMLDivElement>, bar: RefObject<HTMLSpanElement>) {
+/* Id of the open work. The panels themselves switch via :target. */
+function useHash() {
+  const [hash, setHash] = useState('')
   useEffect(() => {
-    const viewer = ref.current
-    if (!viewer || !matchMedia(MOBILE).matches) return
+    const read = () => setHash(location.hash.slice(1))
+    read()
+    window.addEventListener('hashchange', read)
+    return () => window.removeEventListener('hashchange', read)
+  }, [])
+  return hash
+}
 
-    if (location.hash) {
-      const card = document.getElementById(location.hash.slice(1))
-      // padding abziehen, sonst klebt die Karte am Bildschirmrand
-      if (card) viewer.scrollLeft = card.offsetLeft - viewer.offsetLeft - parseFloat(getComputedStyle(viewer).paddingLeft)
-    }
+/* Closes the open work without jumping to the top: a fragment that matches
+   nothing clears :target, then the address gets cleaned up. */
+function closeWork() {
+  location.hash = '_'
+  history.replaceState(history.state, '', location.pathname)
+}
 
-    let frame = 0
-    const move = () => {
-      const thumb = bar.current
-      if (!thumb) return
-      const visible = viewer.clientWidth / viewer.scrollWidth
-      const max = viewer.scrollWidth - viewer.clientWidth
-      const progress = max > 0 ? viewer.scrollLeft / max : 0
-      thumb.style.width = `${visible * 100}%`
-      thumb.style.transform = `translateX(${progress * (1 / visible - 1) * 100}%)`
-    }
-    const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(move)
-    }
-    viewer.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    move()
-    return () => {
-      viewer.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      cancelAnimationFrame(frame)
-    }
-  }, [ref, bar])
+/* A second click on the open work closes it. */
+function toggleWork(e: MouseEvent, id: string) {
+  if (location.hash.slice(1) !== id) return
+  e.preventDefault()
+  e.stopPropagation()
+  closeWork()
 }
 
 /* Der QR steht mittig in seiner Spalte, seine Breite folgt der Texthoehe.
@@ -159,14 +147,18 @@ function MainImage({ images }: { images: NonNullable<HomeWork['gallery']> }) {
   )
 }
 
-function WorkPanel({ work, start }: { work: HomeWork; start: boolean }) {
+function WorkPanel({ work, next, open, c }: { work: HomeWork; next: HomeWork; open: boolean; c: HomeContent }) {
   const hasMain = !!work.gallery && !work.gallery[0].full
   const more = hasMain ? work.gallery!.slice(1) : work.gallery
-  const cls = ['win', 'panel', start && 'start', work.gallery && 'wide', work.gallery && !hasMain && 'stack']
+  const cls = ['win', 'panel', work.gallery && 'wide', work.gallery && !hasMain && 'stack']
     .filter(Boolean)
     .join(' ')
   return (
     <article className={cls} id={work.id}>
+      {/* phone only: the works are a list, a tap unfolds one */}
+      <a className="workLine" href={`#${work.id}`} aria-current={open || undefined} onClick={(e) => toggleWork(e, work.id)}>
+        <span>{work.label}</span> <span className="workYear">{work.year}</span>
+      </a>
       <div className="winbody">
         <div className="workRow">
           <div className="workText">
@@ -214,17 +206,30 @@ function WorkPanel({ work, start }: { work: HomeWork; start: boolean }) {
             ))}
           </div>
         )}
+        <p className="workNav">
+          <button type="button" onClick={closeWork}>
+            {c.close}
+          </button>
+          <a href={`#${next.id}`}>
+            {c.next}: {next.label} →
+          </a>
+        </p>
       </div>
     </article>
   )
 }
 
+/* On the phone the browser may jump to the unfolded work. */
+function keepOnDesktop(e: MouseEvent) {
+  if (!matchMedia('(max-width:767px)').matches) keepScroll(e)
+}
+
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const c = home[lang]
 
-  const viewer = useRef<HTMLDivElement>(null)
-  const bar = useRef<HTMLSpanElement>(null)
-  useSwipeGallery(viewer, bar)
+  const hash = useHash()
+  const [want, setWant] = useState<string | null>(null)
+  const stage = useMemo(() => c.works.map((w) => ({ id: w.id, title: w.title, year: w.year, src: STAGE[w.id] })), [c])
   const intro = useRef<HTMLDivElement>(null)
   const qr = useRef<HTMLAnchorElement>(null)
   useQrEdge(intro, qr)
@@ -240,7 +245,11 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       <div className="screen">
       {/* QR-Code rechts, so hoch wie Text und Links zusammen */}
       <div className="intro" ref={intro}>
-        <h1>Demien Rapp</h1>
+        <h1>
+          <button type="button" onClick={closeWork}>
+            Demien Rapp
+          </button>
+        </h1>
 
         <div className="introText">
           {c.intro.map((p, i) => (
@@ -257,8 +266,6 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
               <li><a href="https://www.linkedin.com/in/demien-rapp-983b8a1ab/" target="_blank" rel="me noopener">LinkedIn</a></li>
               <li><a href="https://www.instagram.com/rappde_" target="_blank" rel="me noopener">Instagram</a></li>
               <li><a href="mailto:demien.rp@gmail.com">Mail</a></li>
-              {/* am Handy gibt es keine Taskbar */}
-              <li className="onlyMobile"><Link to="/datamoshing">Datamoshing</Link></li>
             </ul>
           </nav>
         </div>
@@ -277,7 +284,15 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
             <ul>
               {c.works.map((w) => (
                 <li key={w.id}>
-                  <a href={`#${w.id}`}>{w.label}</a>
+                  <a
+                    href={`#${w.id}`}
+                    aria-current={hash === w.id || undefined}
+                    onClick={(e) => toggleWork(e, w.id)}
+                    onPointerEnter={() => setWant(w.id)}
+                    onFocus={() => setWant(w.id)}
+                  >
+                    {w.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -289,16 +304,19 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
           </div>
         </nav>
 
-        <div className="viewer" id="viewer" ref={viewer}>
+        <div className="viewer" id="viewer" onClick={keepOnDesktop}>
+          <MoshStage
+            works={stage}
+            start={stage.findIndex((w) => w.id === STAGE_START)}
+            want={want}
+            hint={c.stageHint}
+          />
           {c.works.map((w, i) => (
-            <WorkPanel work={w} start={i === 0} key={w.id} />
+            <WorkPanel work={w} next={c.works[(i + 1) % c.works.length]} open={hash === w.id} c={c} key={w.id} />
           ))}
-        </div>
-
-        {/* Nur am Handy: duenne Linie, der schwarze Teil zeigt, wo man in der
-            Reihe gerade ist. */}
-        <div className="swipebar" aria-hidden="true">
-          <span ref={bar} />
+          {/* phone: no taskbar there */}
+          <Link className="workLine" to="/tools">Tools</Link>
+          <Link className="workLine" to="/datamoshing">Datamoshing</Link>
         </div>
       </div>
 

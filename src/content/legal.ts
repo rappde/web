@@ -87,12 +87,6 @@ export const datenschutz: LegalDoc = {
       ],
     },
     {
-      heading: 'Eingebettete Karte (Google Maps)',
-      paragraphs: [
-        'Auf der Seite Ausstellung (rappde.com/ausstellung) ist die Karte nicht automatisch eingebunden. Erst wenn Sie auf „Karte laden“ klicken, wird sie von Google Maps (Google Ireland Limited) geladen. Dabei werden Daten wie Ihre IP-Adresse an Google übertragen, auch eine Übermittlung in die USA ist möglich. Bis zu diesem Klick findet keine Verbindung zu Google statt. Rechtsgrundlage ist Ihre Einwilligung durch den Klick, Art. 6 Abs. 1 lit. a DSGVO.',
-      ],
-    },
-    {
       heading: 'Server-Logfiles',
       paragraphs: [
         'Beim Aufruf der Website übermittelt Ihr Browser technisch notwendige Daten, die der Hoster in Logfiles speichert:',

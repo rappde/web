@@ -1,29 +1,20 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef } from 'react'
 import { Head } from 'vite-react-ssg'
 import { Link } from 'react-router-dom'
 import { Shell } from '@/components/Shell'
 import { SITE_URL, personRef } from '@/components/Seo'
 
 /* /ausstellung: FRAGMENTE, 19. und 20.12.2026 im 3KOMMA1. Nur Deutsch.
-   Nach der Ausstellung kann die Seite bleiben, die Leiste (ExhibitionBar)
-   verschwindet von selbst. */
+   Rueckblick, die Einladung (Route, Kalender, Karte, Fragen) ist raus. */
 
 const PAGE_URL = `${SITE_URL}/ausstellung`
 const POSTER = '/images/fragmente-plakat.jpg'
 const OG = '/fragmente-og.jpg'
-const MAIL = 'demien.rp@gmail.com'
 const ADDRESS = '3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf'
-const STREET = 'Schinkelstraße 43, 40211 Düsseldorf'
-const DEST = encodeURIComponent(STREET)
-
-const ROUTE_GOOGLE = `https://www.google.com/maps/dir/?api=1&destination=${DEST}`
-const ROUTE_APPLE = `https://maps.apple.com/?daddr=${DEST}`
-// erst nach Klick als iframe geladen, frame-src in index.html erlaubt nur www.google.com
-const MAP_EMBED = `https://www.google.com/maps?q=${DEST}&output=embed`
 
 const TITLE = 'FRAGMENTE · Ausstellung in Düsseldorf, 19. und 20.12.2026'
 const DESC =
-  'FRAGMENTE: Ausstellung mit Christina Witthaus, Demien Rapp und Laura Maréchal. Samstag 19. und Sonntag 20. Dezember 2026, jeweils 12–20 Uhr, 3KOMMA1, Schinkelstraße 43, Düsseldorf. Eintritt frei.'
+  'FRAGMENTE: Ausstellung mit Christina Witthaus, Demien Rapp und Laura Maréchal. 19. und 20. Dezember 2026 im 3KOMMA1, Schinkelstraße 43, Düsseldorf.'
 
 const POSTER_ALT =
   'Plakat der Ausstellung FRAGMENTE: Aufnahmen von Pilzen und Baumpilzen in Weiß, Grau und Violett, glitchartig zerrissen und seitlich verschmiert. Oben die Namen Laura Maréchal, Demien Rapp, Christina Witthaus. Unten groß FRAGMENTE, darunter 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.'
@@ -32,31 +23,18 @@ const ARTISTS = [
   {
     name: 'Christina Witthaus',
     href: 'https://www.instagram.com/christina_witthaus_jewelry/',
-    text: 'zeigt Schmuck, der hier als eigenständige künstlerische Arbeit ausgestellt wird.',
+    text: 'zeigte Schmuck, der hier als eigenständige künstlerische Arbeit ausgestellt wurde.',
   },
   {
     name: 'Demien Rapp',
     href: 'https://www.instagram.com/rappde_',
-    text: 'zeigt technische Arbeiten, darunter zwei Röhrenfernseher, zwei kinetische Installationen und einige kleinere Stücke.',
+    text: 'zeigte technische Arbeiten, darunter zwei Röhrenfernseher, zwei kinetische Installationen und einige kleinere Stücke.',
   },
   {
     name: 'Laura Maréchal',
     href: 'https://www.instagram.com/studio.marechal/',
     text: 'stellt Stoffe her und beobachtet, wie sie sich mit der Zeit verändern.',
   },
-]
-
-const FAQ: [string, ReactNode][] = [
-  ['Kostet die Ausstellung Eintritt?', 'Nein, der Eintritt ist frei.'],
-  ['Muss ich mich anmelden?', 'Nein, eine Anmeldung ist nicht nötig. Kommt einfach vorbei.'],
-  ['Wann ist geöffnet?', 'Samstag, 19. Dezember, und Sonntag, 20. Dezember 2026, jeweils von 12 bis 20 Uhr.'],
-  ['Wo genau?', ADDRESS + '.'],
-  [
-    'Ich habe noch eine Frage.',
-    <>
-      Schreibt an <a href={`mailto:${MAIL}?subject=${encodeURIComponent('FRAGMENTE')}`}>{MAIL}</a>.
-    </>,
-  ],
 ]
 
 const eventLd = {
@@ -208,64 +186,6 @@ function GlitchPoster() {
   )
 }
 
-function CopyAddress() {
-  const [state, setState] = useState<'idle' | 'ok' | 'fail'>('idle')
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(ADDRESS)
-      setState('ok')
-    } catch {
-      // Fallback, wo die Clipboard-API fehlt oder gesperrt ist
-      const ta = document.createElement('textarea')
-      ta.value = ADDRESS
-      ta.setAttribute('readonly', '')
-      ta.className = 'vh'
-      document.body.appendChild(ta)
-      ta.select()
-      const ok = document.execCommand('copy')
-      ta.remove()
-      setState(ok ? 'ok' : 'fail')
-    }
-    setTimeout(() => setState('idle'), 3000)
-  }
-
-  return (
-    <>
-      <button type="button" onClick={copy}>
-        Adresse kopieren
-      </button>
-      <span className="exStatus" role="status">
-        {state === 'ok' && 'Adresse kopiert.'}
-        {state === 'fail' && 'Kopieren hat nicht geklappt, bitte Adresse oben markieren.'}
-      </span>
-    </>
-  )
-}
-
-function MapFacade() {
-  const [on, setOn] = useState(false)
-  if (on)
-    return (
-      <div className="exMap">
-        <iframe src={MAP_EMBED} title={`Karte: ${ADDRESS}`} />
-      </div>
-    )
-  return (
-    <>
-      <p className="hint">
-        Die Karte kommt von Google Maps und wird erst nach einem Klick geladen. Dabei werden Daten an Google
-        übertragen.
-      </p>
-      <div className="actions">
-        <button type="button" onClick={() => setOn(true)}>
-          Karte laden
-        </button>
-      </div>
-    </>
-  )
-}
-
 export default function Ausstellung() {
   return (
     <Shell
@@ -305,34 +225,15 @@ export default function Ausstellung() {
         <div>
           <h1>FRAGMENTE</h1>
           <p className="lede">Ausstellung mit Christina Witthaus, Demien Rapp und Laura Maréchal.</p>
-          <p className="exInvite">Wir laden euch herzlich ein, an einem der beiden Tage vorbeizukommen.</p>
-
           <div className="rows">
             <div className="row">
               <p className="meta">Wann</p>
-              <p>Samstag 19. und Sonntag 20. Dezember 2026, jeweils 12–20 Uhr</p>
+              <p>19. und 20. Dezember 2026</p>
             </div>
             <div className="row">
               <p className="meta">Wo</p>
               <p>{ADDRESS}</p>
             </div>
-            <div className="row">
-              <p className="meta">Eintritt</p>
-              <p>frei, keine Anmeldung nötig</p>
-            </div>
-          </div>
-
-          <div className="actions">
-            <CopyAddress />
-            <a href={ROUTE_GOOGLE} target="_blank" rel="noopener">
-              Route: Google Maps
-            </a>
-            <a href={ROUTE_APPLE} target="_blank" rel="noopener">
-              Route: Apple Karten
-            </a>
-            <a href="/fragmente.ics" download="fragmente.ics">
-              In Kalender eintragen
-            </a>
           </div>
         </div>
       </div>
@@ -340,9 +241,9 @@ export default function Ausstellung() {
       <section>
         <h2>Die Ausstellung</h2>
         <p>
-          In FRAGMENTE treffen Natur und Technik aufeinander. Einzelne Teile, Materialien und Spuren werden
-          zusammengesetzt, bis daraus etwas Neues entsteht, das mehr ist als die Summe seiner Bruchstücke. Uns
-          interessiert dabei vor allem der Prozess: wie Dinge entstehen, wie sie sich verändern und wie man sie
+          In FRAGMENTE trafen Natur und Technik aufeinander. Einzelne Teile, Materialien und Spuren wurden
+          zusammengesetzt, bis daraus etwas Neues entstand, das mehr war als die Summe seiner Bruchstücke. Uns
+          interessierte dabei vor allem der Prozess: wie Dinge entstehen, wie sie sich verändern und wie man sie
           anders betrachten kann.
         </p>
         <ul className="plain exArtists">
@@ -355,23 +256,6 @@ export default function Ausstellung() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section>
-        <h2>Karte</h2>
-        <MapFacade />
-      </section>
-
-      <section>
-        <h2>Fragen</h2>
-        <div className="faq">
-          {FAQ.map(([q, a]) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
-        </div>
       </section>
     </Shell>
   )

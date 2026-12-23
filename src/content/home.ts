@@ -51,9 +51,34 @@ export interface HomeContent {
   qrAlt: string
   profilesLabel: string
   worksLabel: string
+  /** line under the start picture */
+  stageHint: { mouse: string; touch: string }
+  close: string
+  next: string
   surprise: string
   works: HomeWork[]
 }
+
+/** Landscape picture per work for the start picture, same in both languages. */
+export const STAGE: Record<string, string> = {
+  'open-ground': '/images/open-ground-objekte.jpg',
+  fragmente: '/images/fragmente-plakat.jpg',
+  mine: '/images/mine.jpg',
+  'photo-unit': '/images/photo-unit.jpg',
+  'mosh-unit': '/mosh/moshunit-stacked-datamosh-demo.jpg',
+  gefuehle: '/images/gefuehle.jpg',
+  'glueck-exe': '/images/glueck-exe.jpg',
+  soundwalk: '/images/soundwalk-qr-7.jpg',
+  'ein-viertel': '/images/ein-viertel-collage.jpg',
+  'uncut-2025': '/images/uncut-2025.jpg',
+  'soiree-de-brioche': '/images/soiree-de-brioche.jpg',
+  'knisternder-bahnhof': '/images/knisternder-bahnhof.jpg',
+  x: '/images/x-block-2.jpg',
+  'uncut-2026': '/images/uncut-2026-installation.jpg',
+}
+
+/** Work the start picture begins with. */
+export const STAGE_START = 'mine'
 
 const P = (text: string): HomePara => ({ text })
 
@@ -73,23 +98,14 @@ export const home: Record<Lang, HomeContent> = {
     qrAlt: 'QR code linking to a portrait of Demien Rapp',
     profilesLabel: 'Profiles elsewhere',
     worksLabel: 'Works',
+    stageHint: {
+      mouse: 'Move through the picture. A click opens the work.',
+      touch: 'Swipe across the picture. Tap to open.',
+    },
+    close: 'Close',
+    next: 'Next',
     surprise: 'Eisbär',
     works: [
-      // Ausstellung, steht vorn bis nach dem 20.12.2026, danach wieder entfernen
-      {
-        id: 'fragmente',
-        label: 'FRAGMENTE',
-        title: 'FRAGMENTE',
-        year: '2026',
-        desc: [
-          { big: true, text: 'Exhibition with Christina Witthaus, Demien Rapp and Laura Maréchal. You are warmly invited.' },
-          P('Saturday 19 and Sunday 20 December 2026, 12 to 8 pm each day. 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf. Free entry, no registration needed.'),
-        ],
-        gallery: [
-          { src: '/images/fragmente-plakat.jpg', alt: 'Poster of the exhibition FRAGMENTE: photos of mushrooms and bracket fungi in white, grey and violet, torn and smeared like a glitch. Names Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
-        ],
-        page: { href: '/ausstellung', label: 'All about the exhibition (German)' },
-      },
       {
         id: 'open-ground',
         label: 'Open Ground',
@@ -107,6 +123,20 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/open-ground-objekte.jpg', alt: 'Small white plates on nail legs, each topped with a black-and-white marker, bunched together on the grey vibrating plate.' },
           { src: '/images/open-ground-kamera.jpg', alt: 'The webcam on its bent aluminium pole, looking down at the plate.' },
         ],
+      },
+      {
+        id: 'fragmente',
+        label: 'FRAGMENTE',
+        title: 'FRAGMENTE',
+        year: '2026',
+        desc: [
+          P('Exhibition with Christina Witthaus and Laura Maréchal. Nature meets technology: single parts, materials and traces, put together until something new comes out.'),
+          P('19 and 20 December 2026 at 3KOMMA1 in Düsseldorf.'),
+        ],
+        gallery: [
+          { src: '/images/fragmente-plakat.jpg', alt: 'Poster of the exhibition FRAGMENTE: photos of mushrooms and bracket fungi in white, grey and violet, torn and smeared like a glitch. Names Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
+        ],
+        page: { href: '/ausstellung', label: 'More on the exhibition (German)' },
       },
       {
         id: 'mine',
@@ -322,23 +352,14 @@ export const home: Record<Lang, HomeContent> = {
     qrAlt: 'QR-Code, der zu einem Porträt von Demien Rapp führt',
     profilesLabel: 'Profile',
     worksLabel: 'Arbeiten',
+    stageHint: {
+      mouse: 'Fahr durch das Bild. Ein Klick öffnet die Arbeit.',
+      touch: 'Wisch quer durchs Bild. Tippen öffnet.',
+    },
+    close: 'Schließen',
+    next: 'Weiter',
     surprise: 'Eisbär',
     works: [
-      // Ausstellung, steht vorn bis nach dem 20.12.2026, danach wieder entfernen
-      {
-        id: 'fragmente',
-        label: 'FRAGMENTE',
-        title: 'FRAGMENTE',
-        year: '2026',
-        desc: [
-          { big: true, text: 'Ausstellung mit Christina Witthaus, Demien Rapp und Laura Maréchal. Wir laden euch herzlich ein.' },
-          P('Samstag 19. und Sonntag 20. Dezember 2026, jeweils 12–20 Uhr. 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf. Eintritt frei, keine Anmeldung nötig.'),
-        ],
-        gallery: [
-          { src: '/images/fragmente-plakat.jpg', alt: 'Plakat der Ausstellung FRAGMENTE: Aufnahmen von Pilzen und Baumpilzen in Weiß, Grau und Violett, glitchartig zerrissen und verschmiert. Namen Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
-        ],
-        page: { href: '/ausstellung', label: 'Alles zur Ausstellung' },
-      },
       {
         id: 'open-ground',
         label: 'Open Ground',
@@ -356,6 +377,20 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/open-ground-objekte.jpg', alt: 'Kleine weiße Plättchen auf Nagelbeinen, jedes mit einem schwarz-weißen Marker, dicht beieinander auf der grauen vibrierenden Platte.' },
           { src: '/images/open-ground-kamera.jpg', alt: 'Die Webcam an ihrem gebogenen Aluminiumrohr, mit Blick nach unten auf die Platte.' },
         ],
+      },
+      {
+        id: 'fragmente',
+        label: 'FRAGMENTE',
+        title: 'FRAGMENTE',
+        year: '2026',
+        desc: [
+          P('Ausstellung mit Christina Witthaus und Laura Maréchal. Natur trifft auf Technik: einzelne Teile, Materialien und Spuren, zusammengesetzt, bis etwas Neues entsteht.'),
+          P('19. und 20. Dezember 2026 im 3KOMMA1 in Düsseldorf.'),
+        ],
+        gallery: [
+          { src: '/images/fragmente-plakat.jpg', alt: 'Plakat der Ausstellung FRAGMENTE: Aufnahmen von Pilzen und Baumpilzen in Weiß, Grau und Violett, glitchartig zerrissen und verschmiert. Namen Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
+        ],
+        page: { href: '/ausstellung', label: 'Mehr zur Ausstellung' },
       },
       {
         id: 'mine',
