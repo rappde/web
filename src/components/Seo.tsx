@@ -1,5 +1,5 @@
 import { Head } from 'vite-react-ssg'
-import type { HomeContent } from '@/content/home'
+import { STAGE, type HomeContent } from '@/content/home'
 
 export const SITE_URL = 'https://rappde.com'
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`
@@ -91,7 +91,7 @@ export function Seo({ c }: { c: HomeContent }) {
         description: w.desc[0].text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
         creator: personRef,
         url: `${url}#${w.id}`,
-        ...(w.image || w.gallery ? { image: `${SITE_URL}${(w.image ?? w.gallery![0]).src}` } : {}),
+        image: `${SITE_URL}${STAGE[w.id]}`,
       },
     })),
   }

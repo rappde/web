@@ -6,6 +6,8 @@ Contact: demien.rp@gmail.com. Open to commissions, exhibitions and collaboration
 
 ## Works
 
+- [Open Ground (2026)](https://rappde.com/#open-ground): Identical objects drift across a vibrating plate, each with a marker. A camera tracks them and gives every piece one of three colors; when two touch, rock, paper, scissors decides which color wins. Prototype, a bigger version is in the works.
+- [FRAGMENTE (2026)](https://rappde.com/ausstellung): Exhibition with Christina Witthaus and Laura Maréchal, 19 and 20 December 2026 at 3KOMMA1 in Düsseldorf. Nature meets technology.
 - [mine (2026)](https://rappde.com/#mine): A self-built walking robot that reacts to how close visitors are: the closer someone steps up, the faster it walks. It cannot move freely through the room, it is chained to a power socket. Won the Audience Award and the Jury Award at the 19th Gestaltungswettbewerb, Lernort Studio Düsseldorf.
 - [PHOTO UNIT (2026)](https://rappde.com/#photo-unit): Self-built photo booth in a wine crate. Press the button and the photo prints on thermal paper from a label printer. ThinkPad inside, a few 3D-printed parts, switchable looks, photo download via QR code, around 300 photos per label roll. Plug and play. Available to rent for events, contact demien.rp@gmail.com.
 - [gefühle (2025)](https://rappde.com/#gefuehle): Video installation, three stacked CRT TVs and an analogue video mixer; visitors turn potentiometers to mix a self-portrait into distorted edits of nature and city. Won the Audience Award at the 18th Gestaltungswettbewerb, Lernort Studio Düsseldorf. The title is written in lower case.
@@ -15,7 +17,8 @@ Contact: demien.rp@gmail.com. Open to commissions, exhibitions and collaboration
 - 2491 (2025): Short film against surveillance, submitted to the Uncut Award 2025, Filmwerkstatt Düsseldorf. Also in 2025: cameraman on the film project Last Slice, which won the Audience Award.
 - Soirée de Brioche (2024): Feature film; director of photography, camera, stills and part of the direction. Premiered at Metropol Kino Düsseldorf.
 - Knisternder Bahnhof (2024): Photo series at Düsseldorf main station, shot on a cheap camera he reinvented through circuit bending.
-- Uncut Award (2026): coming soon.
+- [X (2026)](https://rappde.com/#x): Short film with Destina Devrim Danacı, around 5 minutes, about not fitting in. Submitted to the Uncut Award 2026. On YouTube: https://youtu.be/SlDFwhz2Ot0
+- [Uncut Award (2026)](https://rappde.com/#uncut-2026): Festival of the Filmwerkstatt Düsseldorf, 10 October 2026, around 150 visitors. He co-organised it and built a video installation for the evening: a webcam picks out moving pixels and lays them as red artefacts over black-and-white videos.
 
 ## MOSH_UNIT (app for sale)
 

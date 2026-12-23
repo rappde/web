@@ -10,6 +10,7 @@ import { SiteFooter } from '@/components/Shell'
    One film that fills the window: a click or tap anywhere brings the next
    work with title and text. Its pictures wait in a strip at the bottom: once
    one is picked, the same click goes through them and ends back at the text.
+   A finger only smears the picture, there the arrow buttons lead on.
    Without JS or WebGL and with reduced motion it stays a plain document. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
@@ -61,7 +62,6 @@ function shotsOf(w: HomeWork): Shot[] {
   ]
 }
 
-const SWIPE = 50 // px
 const WHEEL_REST = 500 // ms, one turn of the wheel is one step on every device
 
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
@@ -151,9 +151,8 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       setLive(!!film.current)
     }
 
-    // with a mouse the text can be selected, a finger goes on from there too
     const busy = (e: PointerEvent) =>
-      !!(e.target as Element).closest?.(`a,button,audio,.filmIndex,.filmNav,.thumbs${e.pointerType === 'touch' ? '' : ',.say'}`)
+      e.pointerType === 'touch' || !!(e.target as Element).closest?.('a,button,audio,.filmIndex,.filmNav,.thumbs,.say')
     let down: { x: number; y: number } | null = null
     const onDown = (e: PointerEvent) => {
       down = e.button === 0 && e.isPrimary && !busy(e) ? { x: e.clientX, y: e.clientY } : null
@@ -163,10 +162,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       const dx = e.clientX - down.x
       const dy = e.clientY - down.y
       down = null
-      const spot = { x: e.clientX, y: e.clientY }
-      const far = Math.abs(dx) > Math.abs(dy) ? dx : dy
-      if (Math.abs(far) < 10) step(1, spot)
-      else if (e.pointerType === 'touch' && Math.abs(far) > SWIPE) step(far < 0 ? 1 : -1, spot)
+      if (Math.hypot(dx, dy) < 10) step(1, { x: e.clientX, y: e.clientY })
     }
     const onCancel = () => (down = null)
     let rest = 0
@@ -306,7 +302,15 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
           <>
             <button type="button" onClick={() => goWork(-1)} aria-label={c.back}>←</button>
             <button type="button" onClick={() => goWork(1)} aria-label={`${c.next}: ${upcoming}`}>
-              {pos ? upcoming : c.begin} →
+              {pos ? (
+                upcoming
+              ) : (
+                <>
+                  <span className="byMouse">{c.begin}</span>
+                  <span className="byTouch">{upcoming}</span>
+                </>
+              )}{' '}
+              →
             </button>
           </>
         )}
