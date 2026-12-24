@@ -38,6 +38,7 @@ const jobs = [
   ['uncut-2026_buehne.jpg', 'uncut-2026', 1600],
   ['uncut-2026_installation.jpg', 'uncut-2026-installation', 1600],
   ['x_block-2.jpg', 'x-block-2', 1600],
+  ['portrait_glitch.webp', 'demien-portrait-glitch', 2000], // opening picture on phones
 ]
 
 // FRAGMENTE poster: portrait, capped at 1200 px height (848 px wide)

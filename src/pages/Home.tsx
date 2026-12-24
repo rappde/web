@@ -341,7 +341,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       <main>
         <section className={cls('intro', ' intro')} data-scene="intro">
           <picture>
-            <source media={CALM} srcSet="/images/demien-portrait.jpg" />
+            <source media={CALM} srcSet="/images/demien-portrait-glitch.jpg" />
             <img className="introPic" src={STAGE[STAGE_START]} alt="" />
           </picture>
           <h1 className="sceneTitle">Demien Rapp</h1>
