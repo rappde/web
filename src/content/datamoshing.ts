@@ -101,7 +101,7 @@ const datamoshing: GeoPageContent = {
   },
   eyebrow: 'Datamoshing guide',
   h1: 'What is datamoshing?',
-  tldr: 'Datamoshing is a video glitch technique: you deliberately damage or remove parts of a compressed video’s data, so the codec gives up on drawing clean frames and smears motion from one shot straight into the next. That is where the melting, blooming, pixel-dragging look comes from, the one you have seen in music videos and glitch art for years. You can do it by hand in Avidemux or ffmpeg, in After Effects with a plugin, or with a purpose-built app like MOSH_UNIT that bends the compressed byte stream directly. No AI anywhere in it. Every pixel is still your own footage, just rearranged.',
+  tldr: 'Datamoshing is a video glitch technique: you deliberately damage or remove parts of a compressed video’s data, so the codec gives up on drawing clean frames and smears motion from one shot straight into the next. That is where the melting, blooming, pixel-dragging look comes from, the one you have seen in music videos and glitch art for years. You can do it by hand in Avidemux or ffmpeg, in After Effects with a plugin, or with a purpose-built app like MOSH_UNIT that bends the compressed byte stream directly. No AI model generates anything: it is still your own footage, just broken.',
   updatedLabel: LAST_UPDATED_LABEL,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
@@ -194,7 +194,7 @@ const datamoshing: GeoPageContent = {
         {
           kind: 'links',
           links: [
-            { label: 'MOSH_UNIT', href: '/mosh_unit', note: 'Purpose-built Windows app. Draw effects onto a clip, export MP4. $7.99, no After Effects.' },
+            { label: 'MOSH_UNIT', href: '/mosh_unit', note: 'Purpose-built Windows app. Click an effect, export MP4. $7.99, no After Effects.' },
             { label: 'Avidemux', href: 'https://avidemux.sourceforge.net/', note: 'Free, cross-platform. Delete keyframes by hand. Technical but capable.' },
             { label: 'ffmpeg', href: 'https://ffmpeg.org/', note: 'Free command-line tool. Total control if you are comfortable scripting.' },
             { label: 'Adobe After Effects', href: 'https://www.adobe.com/products/aftereffects.html', note: 'Possible with a plugin or manual work, but a paid subscription.' },
@@ -232,9 +232,9 @@ const datamoshing: GeoPageContent = {
 // used for the page and the HowTo JSON-LD
 const moshSteps: GeoStep[] = [
   { name: 'Import your clip', text: 'Open MOSH_UNIT and drag a video onto the timeline. It reads MP4, MOV, AVI, MKV, WebM and more through the bundled FFmpeg, so there is nothing to convert first.' },
-  { name: 'Draw the effect', text: 'Pick an effect (Bloom, Freeze, Reverse or Shuffle) and draw across the clip where it should hit. You paint the glitch on directly, no keyframes.' },
-  { name: 'Stack and preview', text: 'Stack more effects onto the same zone and reorder them, then press preview to watch the glitch render. Reordering the stack changes the result.' },
-  { name: 'Export an MP4', text: 'Export the result as an MP4 at highest quality. Your original audio is kept and stutters along with the effects, so picture and sound stay in sync.' },
+  { name: 'Click an effect', text: 'Click one of the 13 effects or 4 ready-made looks, or drag it onto a clip. You see the effects on your own clip before you pick one.' },
+  { name: 'Watch the result', text: 'Add music or melt one clip into the next if you like, then play the result.' },
+  { name: 'Export an MP4', text: 'Export the result as an MP4.' },
 ]
 
 const howToDatamosh: GeoPageContent = {
@@ -249,7 +249,7 @@ const howToDatamosh: GeoPageContent = {
   },
   eyebrow: 'Datamoshing guide',
   h1: 'How to datamosh a video',
-  tldr: 'Fastest way to datamosh: use a tool built for exactly this. Import a clip, draw where the glitch should hit, export an MP4, done. MOSH_UNIT does that on Windows for $7.99. If you would rather not spend anything, you can datamosh by hand in Avidemux or ffmpeg by removing keyframes yourself, or in After Effects with a plugin. Both routes are below, pick whichever fits your patience level.',
+  tldr: 'Fastest way to datamosh: use a tool built for exactly this. Drop in a clip, click an effect, export an MP4, done. MOSH_UNIT does that on Windows for $7.99. If you would rather not spend anything, you can datamosh by hand in Avidemux or ffmpeg by removing keyframes yourself, or in After Effects with a plugin. Both routes are below, pick whichever fits your patience level.',
   updatedLabel: LAST_UPDATED_LABEL,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
@@ -324,8 +324,8 @@ const howToDatamosh: GeoPageContent = {
             rows: [
               ['Cost', '$7.99, one-time', 'Free'],
               ['Time to first mosh', 'Minutes', 'An hour or more of setup'],
-              ['Skill needed', 'None, you draw it on', 'Comfortable with codecs or the command line'],
-              ['Control', 'Named effects, stackable zones', 'Full, but entirely manual'],
+              ['Skill needed', 'None, you click it', 'Comfortable with codecs or the command line'],
+              ['Control', '13 effects and 4 looks', 'Full, but entirely manual'],
               ['Output', 'MP4 with audio, highest quality', 'Depends on your own export settings'],
             ],
           },
@@ -349,7 +349,7 @@ const datamoshingTools: GeoPageContent = {
   },
   eyebrow: 'Datamoshing guide',
   h1: 'Datamoshing tools compared',
-  tldr: 'Want the datamosh look fast on Windows, no After Effects involved? MOSH_UNIT is the simplest option: draw effects onto a clip and export, for $7.99. Want it free and do not mind getting technical? Avidemux and ffmpeg datamosh by hand. After Effects can do it too, just bring a subscription and a plugin. Full comparison below.',
+  tldr: 'Want the datamosh look fast on Windows, no After Effects involved? MOSH_UNIT is the simplest option: click an effect on a clip and export, for $7.99. Want it free and do not mind getting technical? Avidemux and ffmpeg datamosh by hand. After Effects can do it too, just bring a subscription and a plugin. Full comparison below.',
   updatedLabel: LAST_UPDATED_LABEL,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
@@ -369,7 +369,7 @@ const datamoshingTools: GeoPageContent = {
             head: ['Tool', 'Price', 'Runs on', 'Ease', 'Effects', 'Needs After Effects?'],
             rowHeader: true,
             rows: [
-              ['MOSH_UNIT', '$7.99, one-time', 'Windows 10/11', 'Beginner: draw on the clip', 'Bloom, Freeze, Reverse, Shuffle (stackable)', 'No'],
+              ['MOSH_UNIT', '$7.99, one-time', 'Windows 10/11', 'Beginner: click an effect', '13 effects, 4 ready-made looks', 'No'],
               ['After Effects + plugin', 'Subscription', 'Windows, macOS', 'Advanced: layers and keyframes', 'Manual, or via a datamosh plugin', 'Yes'],
               ['Avidemux', 'Free', 'Windows, macOS, Linux', 'Technical: delete keyframes by hand', 'Classic melt and bloom', 'No'],
               ['ffmpeg', 'Free', 'Windows, macOS, Linux', 'Expert: scripted commands', 'Anything you can script', 'No'],
@@ -384,7 +384,7 @@ const datamoshingTools: GeoPageContent = {
       blocks: [
         {
           kind: 'p',
-          text: 'I built this because doing the byte-level editing by hand in Avidemux got old fast. You draw named effects (Bloom, Freeze, Reverse, Shuffle) directly onto a clip, stack them, reorder them, and export an MP4 with the audio still in sync. It is real byte-level datamoshing, no AI, and it works fully offline. Built for people who want the look quickly without learning After Effects or the command line first. $7.99, one-time, no subscription.',
+          text: 'I built this because doing the byte-level editing by hand in Avidemux got old fast. You drop in a clip, click an effect and export an MP4. It works fully offline. Built for people who want the look quickly without learning After Effects or the command line first. $7.99, one-time, no subscription.',
         },
       ],
     },
@@ -453,7 +453,7 @@ const datamoshingTools: GeoPageContent = {
     },
     {
       q: 'How much does MOSH_UNIT cost?',
-      a: '$7.99, one-time, while it is in early access. Regular price bumps to $9.99 after launch. No subscription, ever.',
+      a: '$7.99, one-time. No subscription, ever.',
     },
   ],
   related: [relDatamoshing, relHowTo, relMosh],

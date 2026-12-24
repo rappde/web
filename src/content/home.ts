@@ -68,7 +68,7 @@ export const STAGE: Record<string, string> = {
   fragmente: '/images/fragmente-plakat.jpg',
   mine: '/images/mine.jpg',
   'photo-unit': '/images/photo-unit.jpg',
-  'mosh-unit': '/mosh/moshunit-stacked-datamosh-demo.jpg',
+  'mosh-unit': '/mosh/v2-melt.jpg',
   gefuehle: '/images/gefuehle.jpg',
   'glueck-exe': '/images/glueck-exe.jpg',
   soundwalk: '/images/soundwalk-qr-7.jpg',
@@ -187,14 +187,14 @@ export const home: Record<Lang, HomeContent> = {
         title: 'MOSH_UNIT',
         year: '2026',
         desc: [
-          P('MOSH_UNIT is a Windows desktop tool I built that turns ordinary video into datamoshing glitch art by bending the compressed byte stream. You import clips, draw where the effect should hit, stack effects like BLOOM, FREEZE, REVERSE and SHUFFLE, and export an MP4.'),
+          P('MOSH_UNIT is a Windows desktop tool I built that turns ordinary video into datamoshing glitch art by bending the compressed byte stream. Version 2.0: drop in a clip, click one of 13 effects, export an MP4.'),
           P('[Get MOSH_UNIT](/mosh_unit)'),
         ],
         gallery: [
-          { src: '/mosh/moshunit-bloom-datamosh-demo.mp4', poster: '/mosh/moshunit-bloom-datamosh-demo.jpg', alt: 'MOSH_UNIT: a clip dissolving into smeared, blooming datamosh pixels.' },
-          { src: '/mosh/moshunit-interface-timeline.jpg', alt: 'MOSH_UNIT interface with the clip timeline.' },
-          { src: '/mosh/moshunit-drawing-effect-zone.jpg', alt: 'Drawing the zone in which the effect hits.' },
-          { src: '/mosh/moshunit-effect-stacking-inspector.jpg', alt: 'Inspector with several stacked effects.' },
+          { src: '/mosh/v2-melt.mp4', poster: '/mosh/v2-melt.jpg', alt: 'MOSH_UNIT: a turtle swimming through a melting city.' },
+          { src: '/mosh/v2-shot-melt.jpg', alt: 'MOSH_UNIT 2.0 editor with timeline.' },
+          { src: '/mosh/v2-shot-meltdown.jpg', alt: 'The Meltdown look on a dandelion.' },
+          { src: '/mosh/v2-shot-pixelsort.jpg', alt: 'Pixel sorting on a waterfall.' },
         ],
       },
       {
@@ -441,14 +441,14 @@ export const home: Record<Lang, HomeContent> = {
         title: 'MOSH_UNIT',
         year: '2026',
         desc: [
-          P('MOSH_UNIT ist ein Windows-Desktop-Tool, das ich gebaut habe: Es verwandelt gewöhnliches Video in Datamoshing-Glitch-Art, indem es den komprimierten Byte-Stream verbiegt. Du importierst Clips, zeichnest ein, wo der Effekt greifen soll, stapelst Effekte wie BLOOM, FREEZE, REVERSE und SHUFFLE und exportierst ein MP4.'),
+          P('MOSH_UNIT ist ein Windows-Desktop-Tool, das ich gebaut habe: Es verwandelt gewöhnliches Video in Datamoshing-Glitch-Art, indem es den komprimierten Byte-Stream verbiegt. Version 2.0: Clip rein, einen von 13 Effekten anklicken, MP4 exportieren.'),
           P('[MOSH_UNIT holen](/de/mosh_unit)'),
         ],
         gallery: [
-          { src: '/mosh/moshunit-bloom-datamosh-demo.mp4', poster: '/mosh/moshunit-bloom-datamosh-demo.jpg', alt: 'MOSH_UNIT: ein Clip zerfließt in verschmierte, aufblühende Datamosh-Pixel.' },
-          { src: '/mosh/moshunit-interface-timeline.jpg', alt: 'Die Oberfläche von MOSH_UNIT mit der Clip-Timeline.' },
-          { src: '/mosh/moshunit-drawing-effect-zone.jpg', alt: 'Einzeichnen der Zone, in der der Effekt greift.' },
-          { src: '/mosh/moshunit-effect-stacking-inspector.jpg', alt: 'Inspector mit mehreren gestapelten Effekten.' },
+          { src: '/mosh/v2-melt.mp4', poster: '/mosh/v2-melt.jpg', alt: 'MOSH_UNIT: eine Schildkröte schwimmt durch eine zerfließende Stadt.' },
+          { src: '/mosh/v2-shot-melt.jpg', alt: 'Der Editor von MOSH_UNIT 2.0 mit Timeline.' },
+          { src: '/mosh/v2-shot-meltdown.jpg', alt: 'Der Look Meltdown auf einer Pusteblume.' },
+          { src: '/mosh/v2-shot-pixelsort.jpg', alt: 'Pixel Sorting an einem Wasserfall.' },
         ],
       },
       {

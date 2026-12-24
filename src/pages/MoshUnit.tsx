@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Lang } from '@/content/types'
 import type { MoshUnitContent, MoshEffect } from '@/content/mosh-unit'
-import { moshUnit, ITCH_URL, TUTORIAL_VIDEO_ID, TUTORIAL_THUMB } from '@/content/mosh-unit'
+import { moshUnit, ITCH_URL, TRAILER, TUTORIAL_VIDEO_ID, TUTORIAL_THUMB } from '@/content/mosh-unit'
 import { MoshUnitSeo } from '@/components/MoshUnitSeo'
 import { SiteFooter } from '@/components/Shell'
 import { RichText } from '@/components/RichText'
@@ -102,6 +102,7 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
             </p>
             <div className="actions">
               <Buy>{c.hero.ctaPrimary}</Buy>
+              <a href="#trailer">{c.hero.ctaSecondary}</a>
               <Link to="/datamoshing">{de ? 'Was ist Datamoshing?' : 'What is datamoshing?'}</Link>
               <Link to="/how-to-datamosh">{de ? 'Anleitung: Datamoshing' : 'How to datamosh'}</Link>
             </div>
@@ -110,6 +111,33 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
 
           <Demo c={c} />
         </div>
+
+        <section id="trailer" aria-labelledby="trailer-title" className="productTutorial">
+          <h2 className="winbar" id="trailer-title">
+            {c.trailer.title}
+          </h2>
+          <video className="wide" src={TRAILER.src} poster={TRAILER.poster} controls playsInline preload="none" />
+          <p className="hint">{c.trailer.note}</p>
+          <p className="lede">
+            <RichText text={c.demo.ctaLine} />
+          </p>
+          <div className="actions">
+            <Buy>{c.pricing.cta}</Buy>
+          </div>
+        </section>
+
+        <section aria-labelledby="shots-title" className="productTutorial">
+          <h2 className="winbar" id="shots-title">
+            {c.screenshots.title}
+          </h2>
+          <div className="shots">
+            {c.screenshots.items.map((s) => (
+              <a key={s.id} href={s.image} target="_blank" rel="noopener">
+                <img src={s.image} alt={s.alt} width={1600} height={900} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </section>
 
         <div className="productCols">
           <section aria-labelledby="features-title">
@@ -130,9 +158,6 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
               <RichText text={c.pricing.title} />
             </h2>
             <p className="lede">{c.pricing.priceNow}</p>
-            <p className="price">
-              {c.pricing.earlyLabel} · {c.pricing.laterLabel} {c.pricing.priceLater}
-            </p>
             <ul className="feat">
               {c.pricing.bullets.map((b) => (
                 <li key={b}>{b}</li>

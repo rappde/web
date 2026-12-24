@@ -372,6 +372,9 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .productCols section > .feat{margin-top:var(--line)}
 .productCols h2 + .feat{margin-top:0}
 .productTutorial{margin-top:calc(var(--line) * 3)}
+.productTutorial video.wide{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:var(--line);background:var(--stage)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--gap);margin-top:var(--line)}
+.shots img{display:block;width:100%;height:auto}
 
 @media (max-width:767px){
   .productHero,.productCols{grid-template-columns:1fr;gap:var(--line)}

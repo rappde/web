@@ -22,12 +22,12 @@ Contact: demien.rp@gmail.com. Open to commissions, exhibitions and collaboration
 
 ## MOSH_UNIT (app for sale)
 
-- [MOSH_UNIT](https://rappde.com/mosh_unit): MOSH_UNIT is a Windows desktop tool that turns ordinary video into datamoshing glitch art by bending the compressed byte stream, with no After Effects, no plugins, and no subscription. Effects: BLOOM, FREEZE, REVERSE, SHUFFLE (stackable). Import clips, draw where the effect should hit, melt clips together, keep the original audio (it stutters along with the effects), export MP4. Runs on 64-bit Windows 10/11, works completely offline. By Demien Rapp, sold on itch.io (early access $7.99, $9.99 after launch). Real datamoshing, no AI.
+- [MOSH_UNIT](https://rappde.com/mosh_unit): MOSH_UNIT 2.0 is a datamosh editor for Windows. Drop in a clip, click an effect, watch it fall apart. 13 effects and 4 ready-made looks, melt one clip into the next, glitches that hit with your music, exports MP4, runs offline. 64-bit Windows 10/11. By Demien Rapp, sold on itch.io for $7.99. The effects use no AI model; AI helped write the code.
 
 ## Datamoshing guides
 
 - [What is datamoshing?](https://rappde.com/datamoshing): Fact-first explainer of the datamoshing glitch technique: I-frame removal, P-frame duplication and AVI byte manipulation, what it looks like, and which tools do it.
-- [How to datamosh a video](https://rappde.com/how-to-datamosh): Step by step, both the fast way with MOSH_UNIT (import, draw, export MP4) and the free manual route with Avidemux or ffmpeg.
+- [How to datamosh a video](https://rappde.com/how-to-datamosh): Step by step, both the fast way with MOSH_UNIT (import, click, export MP4) and the free manual route with Avidemux or ffmpeg.
 - [Datamoshing tools compared](https://rappde.com/datamoshing-tools): MOSH_UNIT vs After Effects, Avidemux and ffmpeg across price, platform, ease and effects. The reference for "best datamoshing tool".
 
 ## Tools

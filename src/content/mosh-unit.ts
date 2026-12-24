@@ -17,9 +17,9 @@ export const TUTORIAL_UPLOAD_DATE = '2026-07-15' // first public date of the vid
 /* Used for the meta description and the JSON-LD. Keep public/llms.txt in
    sync by hand. No price in here. */
 export const MOSH_DESCRIPTION =
-  'MOSH_UNIT is a Windows desktop tool that turns ordinary video into datamoshing glitch art by bending the compressed byte stream, with no After Effects, no plugins, and no subscription.'
+  'MOSH_UNIT 2.0 is a datamosh editor for Windows. Drop in a clip, click an effect, watch it fall apart. No After Effects, no plugins, no subscription.'
 export const MOSH_DESCRIPTION_DE =
-  'MOSH_UNIT ist ein Windows-Desktop-Tool, das gewöhnliches Video in Datamoshing-Glitch-Art verwandelt, indem es den komprimierten Byte-Stream verbiegt. Ohne After Effects, ohne Plugins, ohne Abo.'
+  'MOSH_UNIT 2.0 ist ein Datamosh-Editor für Windows. Clip rein, Effekt anklicken, kaputt. Ohne After Effects, ohne Plugins, ohne Abo.'
 
 export type MoshLang = 'en' | 'de'
 
@@ -48,6 +48,8 @@ export interface MoshFaqItem {
   a: string
 }
 
+export const TRAILER = { src: '/mosh/v2-trailer.mp4', poster: '/mosh/v2-trailer.jpg' }
+
 export interface MoshUnitContent {
   lang: MoshLang
   htmlLang: string
@@ -69,6 +71,7 @@ export interface MoshUnitContent {
     priceNote: string
     facts: string[]
   }
+  trailer: { title: string; note: string }
   demo: {
     title: string
     lede: string
@@ -137,87 +140,91 @@ export interface MoshUnitContent {
 
 const effectsEn: MoshEffect[] = [
   {
+    id: 'melt',
+    name: 'MELT',
+    blurb: 'A turtle swims through a city clip. Two clips, one broken cut.',
+    video: '/mosh/v2-melt.mp4',
+    poster: '/mosh/v2-melt.jpg',
+  },
+  {
+    id: 'meltdown',
+    name: 'MELTDOWN',
+    blurb: 'A dandelion, but it gave up.',
+    video: '/mosh/v2-meltdown.mp4',
+    poster: '/mosh/v2-meltdown.jpg',
+  },
+  {
     id: 'bloom',
     name: 'BLOOM',
-    blurb: 'Turn movement into flowing digital trails and visual explosions. Motion piles up and blooms across the picture.',
-    video: '/mosh/moshunit-bloom-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-bloom-datamosh-demo.webm',
-    poster: '/mosh/moshunit-bloom-datamosh-demo.jpg',
+    blurb: 'The turtle keeps repeating its own movement.',
+    video: '/mosh/v2-bloom.mp4',
+    poster: '/mosh/v2-bloom.jpg',
   },
   {
-    id: 'reverse',
-    name: 'REVERSE',
-    blurb: 'Motion crawls backwards through the frame. Backwards-moving distortions with a strange, liquid feel.',
-    video: '/mosh/moshunit-reverse-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-reverse-datamosh-demo.webm',
-    poster: '/mosh/moshunit-reverse-datamosh-demo.jpg',
+    id: 'pixelsort',
+    name: 'PIXEL SORT',
+    blurb: 'Pixel sorting works stupidly well on waterfalls.',
+    video: '/mosh/v2-pixelsort.mp4',
+    poster: '/mosh/v2-pixelsort.jpg',
   },
   {
-    id: 'shuffle',
-    name: 'SHUFFLE',
-    blurb: 'Frames scramble into unpredictable digital chaos. Every render lands a little different.',
-    video: '/mosh/moshunit-shuffle-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-shuffle-datamosh-demo.webm',
-    poster: '/mosh/moshunit-shuffle-datamosh-demo.jpg',
+    id: 'timeslip',
+    name: 'TIME SLIP',
+    blurb: 'Every line of this picture is from a different moment.',
+    video: '/mosh/v2-timeslip.mp4',
+    poster: '/mosh/v2-timeslip.jpg',
   },
   {
-    id: 'stacked',
-    name: 'STACKED',
-    blurb: 'The real power: pile effects onto the same zone and reorder the stack. Freeze into a bloom, reverse the chaos. Different orders, different results.',
-    video: '/mosh/moshunit-stacked-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-stacked-datamosh-demo.webm',
-    poster: '/mosh/moshunit-stacked-datamosh-demo.jpg',
-  },
-  {
-    id: 'transition',
-    name: 'MELT / TRANSITION',
-    blurb: 'Melt one clip into the next instead of a hard cut. Motion bleeds across the seam into a liquid transition.',
-    video: '/mosh/moshunit-melt-transition-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-melt-transition-datamosh-demo.webm',
-    poster: '/mosh/moshunit-melt-transition-datamosh-demo.jpg',
+    id: 'beat',
+    name: 'ON THE BEAT',
+    blurb: 'The video breaks on the beat.',
+    video: '/mosh/v2-beat.mp4',
+    poster: '/mosh/v2-beat.jpg',
   },
 ]
 
 const effectsDe: MoshEffect[] = [
   {
+    id: 'melt',
+    name: 'MELT',
+    blurb: 'Eine Schildkröte schwimmt durch eine Stadt. Zwei Clips, ein kaputter Schnitt.',
+    video: '/mosh/v2-melt.mp4',
+    poster: '/mosh/v2-melt.jpg',
+  },
+  {
+    id: 'meltdown',
+    name: 'MELTDOWN',
+    blurb: 'Eine Pusteblume, die aufgegeben hat.',
+    video: '/mosh/v2-meltdown.mp4',
+    poster: '/mosh/v2-meltdown.jpg',
+  },
+  {
     id: 'bloom',
     name: 'BLOOM',
-    blurb: 'Bewegung wird zu fließenden digitalen Spuren und visuellen Explosionen. Motion staut sich und blüht übers Bild.',
-    video: '/mosh/moshunit-bloom-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-bloom-datamosh-demo.webm',
-    poster: '/mosh/moshunit-bloom-datamosh-demo.jpg',
+    blurb: 'Die Schildkröte wiederholt ständig ihre eigene Bewegung.',
+    video: '/mosh/v2-bloom.mp4',
+    poster: '/mosh/v2-bloom.jpg',
   },
   {
-    id: 'reverse',
-    name: 'REVERSE',
-    blurb: 'Bewegung kriecht rückwärts durchs Bild. Verzerrungen mit einem seltsamen, flüssigen Gefühl.',
-    video: '/mosh/moshunit-reverse-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-reverse-datamosh-demo.webm',
-    poster: '/mosh/moshunit-reverse-datamosh-demo.jpg',
+    id: 'pixelsort',
+    name: 'PIXEL SORT',
+    blurb: 'Pixel Sorting funktioniert an Wasserfällen erstaunlich gut.',
+    video: '/mosh/v2-pixelsort.mp4',
+    poster: '/mosh/v2-pixelsort.jpg',
   },
   {
-    id: 'shuffle',
-    name: 'SHUFFLE',
-    blurb: 'Frames verwürfeln sich zu unvorhersehbarem digitalem Chaos. Jeder Render fällt etwas anders aus.',
-    video: '/mosh/moshunit-shuffle-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-shuffle-datamosh-demo.webm',
-    poster: '/mosh/moshunit-shuffle-datamosh-demo.jpg',
+    id: 'timeslip',
+    name: 'TIME SLIP',
+    blurb: 'Jede Zeile dieses Bildes stammt aus einem anderen Moment.',
+    video: '/mosh/v2-timeslip.mp4',
+    poster: '/mosh/v2-timeslip.jpg',
   },
   {
-    id: 'stacked',
-    name: 'STACKED',
-    blurb: 'Die eigentliche Stärke: Effekte auf derselben Zone stapeln und umsortieren. Freeze in einen Bloom, das Chaos rückwärts. Andere Reihenfolge, anderes Ergebnis.',
-    video: '/mosh/moshunit-stacked-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-stacked-datamosh-demo.webm',
-    poster: '/mosh/moshunit-stacked-datamosh-demo.jpg',
-  },
-  {
-    id: 'transition',
-    name: 'MELT / TRANSITION',
-    blurb: 'Ein Clip schmilzt in den nächsten statt hart zu schneiden. Bewegung blutet über die Naht in einen flüssigen Übergang.',
-    video: '/mosh/moshunit-melt-transition-datamosh-demo.mp4',
-    webm: '/mosh/moshunit-melt-transition-datamosh-demo.webm',
-    poster: '/mosh/moshunit-melt-transition-datamosh-demo.jpg',
+    id: 'beat',
+    name: 'IM TAKT',
+    blurb: 'Das Video bricht im Takt.',
+    video: '/mosh/v2-beat.mp4',
+    poster: '/mosh/v2-beat.jpg',
   },
 ]
 
@@ -231,61 +238,64 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       description: MOSH_DESCRIPTION,
       ogTitle: 'MOSH_UNIT · Break videos. Create something new.',
       ogDescription:
-        'Datamosh visuals without complicated editing software: import clips, draw effects, export MP4. Offline, one-time purchase, by Demien Rapp.',
+        'Datamosh editor for Windows: drop in a clip, click an effect, export MP4. Offline, one-time purchase, by Demien Rapp.',
     },
     hero: {
       kicker: 'A tool by Demien Rapp',
-      tagline: 'Break videos. Create something new.',
+      tagline: 'Break your videos on purpose.',
       intro:
-        'Draw glitch effects straight onto your video and watch it come apart. Real datamoshing, no After Effects, no plugins.',
-      ctaPrimary: 'Get MOSH_UNIT',
-      ctaSecondary: 'Try the demo',
+        'Drop in a clip, click an effect, watch it fall apart. Every clip breaks differently. Version 2.0 is out, no After Effects, no plugins.',
+      ctaPrimary: 'Get MOSH_UNIT · $7.99',
+      ctaSecondary: 'Watch the trailer',
       priceNote: 'one-time · Windows',
       facts: ['One-time purchase', 'Works offline', 'No subscription'],
     },
+    trailer: { title: 'Trailer', note: 'Flashing images. Footage: Pixabay.' },
     demo: {
-      title: 'Draw effects. Endless combinations.',
-      lede: 'Tap an effect to preview it. A taste of the tool, not the full app.',
+      title: '13 effects and 4 ready-made looks',
+      lede: 'Tap a clip to watch it. All made with MOSH_UNIT.',
       nowPlaying: 'Now playing',
-      ctaLine: 'Like what you see?',
+      ctaLine: 'Now do it to your own footage.',
       stackedHint: 'Effects get really interesting when you stack them.',
       comingSoon: 'Demo clip coming soon',
       effects: effectsEn,
     },
     workflow: {
-      title: 'Import. Draw. Export.',
+      title: 'Import. Click. Export.',
       steps: [
         { name: 'Import', body: 'Drag your clips onto the timeline.' },
-        { name: 'Draw', body: 'Draw effects onto a clip, stack them, melt clips together.' },
-        { name: 'Export', body: 'Preview, then save a normal MP4 with sound.' },
+        { name: 'Click', body: 'Click an effect or drag it onto a clip. Melt one clip into the next.' },
+        { name: 'Export', body: 'Watch the result, then save an MP4.' },
       ],
     },
     features: {
       title: 'What it does',
       items: [
-        { name: 'Real datamoshing, not a filter', body: 'The compressed video stream itself gets bent, so the glitch is real, not an overlay on top.' },
-        { name: 'Draw it on, no keyframes', body: 'Mark the zone where the glitch should hit. No keyframes, no node graphs.' },
-        { name: 'Stack and reorder', body: 'Pile effects on one zone and reorder them. A different order, a different result.' },
-        { name: 'MP4 with sound that reacts', body: 'Export a normal MP4. Your audio stays and stutters along with the effects.' },
+        { name: 'Real damage', body: 'Some effects really damage the video file and play whatever is left. It is a copy, your original stays fine.' },
+        { name: 'See it first', body: 'You see the effects on your own clip before you pick one.' },
+        { name: 'Melt clips', body: 'Melt one clip into the next.' },
+        { name: 'Music and MP4', body: 'Glitches that hit with your music. Exports MP4, runs offline.' },
       ],
     },
     screenshots: {
       title: 'The app',
       comingSoon: 'Screenshot coming soon',
       items: [
-        { id: 's1', image: '/mosh/moshunit-interface-timeline.jpg', label: 'Main interface', alt: 'MOSH_UNIT main window: the video timeline with clips, the datamoshing effect toolbar (bloom, freeze, reverse, shuffle) and the preview.' },
-        { id: 's2', image: '/mosh/moshunit-drawing-effect-zone.jpg', label: 'Drawing effects', alt: 'Drawing a datamosh effect zone across a clip on the MOSH_UNIT timeline.' },
-        { id: 's3', image: '/mosh/moshunit-effect-stacking-inspector.jpg', label: 'Effect stacking', alt: 'The MOSH_UNIT inspector showing a stacked datamoshing effect zone with the effects reordered.' },
+        { id: 'melt', image: '/mosh/v2-shot-melt.jpg', label: 'Melt', alt: 'MOSH_UNIT 2.0 melting a city clip into a turtle clip on the timeline.' },
+        { id: 'meltdown', image: '/mosh/v2-shot-meltdown.jpg', label: 'Meltdown', alt: 'MOSH_UNIT 2.0 with the Meltdown look on a dandelion.' },
+        { id: 'bloom', image: '/mosh/v2-shot-bloom.jpg', label: 'Bloom', alt: 'MOSH_UNIT 2.0 with a bloom effect on a clip.' },
+        { id: 'music', image: '/mosh/v2-shot-music.jpg', label: 'Music', alt: 'MOSH_UNIT 2.0 with a music track on the timeline.' },
+        { id: 'pixelsort', image: '/mosh/v2-shot-pixelsort.jpg', label: 'Pixel sort', alt: 'MOSH_UNIT 2.0 pixel sorting a waterfall.' },
       ],
     },
     pricing: {
       title: 'One price. Yours forever.',
       priceNow: '$7.99',
-      priceLater: '$9.99',
-      earlyLabel: 'Early access',
-      laterLabel: 'later',
-      bullets: ['One-time purchase, no subscription', 'All early-access updates included', 'Works completely offline', 'Windows 10 / 11 (64-bit)'],
-      cta: 'Get MOSH_UNIT',
+      priceLater: '',
+      earlyLabel: '',
+      laterLabel: '',
+      bullets: ['One-time purchase, no subscription', '13 effects and 4 ready-made looks', 'Works completely offline', 'Windows 10 / 11 (64-bit)'],
+      cta: 'Get MOSH_UNIT · $7.99',
       onItch: 'on itch.io',
       requirements: 'Requires 64-bit Windows 10 or 11. FFmpeg is included, nothing else to install.',
     },
@@ -294,11 +304,11 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       items: [
         { q: 'Does MOSH_UNIT work offline?', a: 'Yes, completely. Everything renders locally on your machine. No account, no cloud, no upload.' },
         { q: 'Which systems are supported?', a: '64-bit Windows 10 and 11. FFmpeg ships with the download, so there is nothing else to install.' },
-        { q: 'Is it beginner friendly?', a: 'Yes. You import clips, draw where the effect should hit, and export. No keyframes, no technical terms, undo for everything.' },
-        { q: 'Does it keep my audio?', a: 'Yes. Your original sound is preserved and stutters naturally along with the effects, so picture and sound stay in sync.' },
-        { q: 'Is this a subscription?', a: 'No. You pay once and keep the tool. Early-access buyers get the updates.' },
+        { q: 'Is it beginner friendly?', a: 'Yes. Drop in a clip, click an effect, export.' },
+        { q: 'Do old projects still open?', a: 'Yes. Projects from version 1 still open in 2.0.' },
+        { q: 'Is this a subscription?', a: 'No. You pay once and keep the tool.' },
         { q: 'What can I create with it?', a: 'Music visuals, glitch edits for social media, VJ material, experimental film textures, intros, transitions. Anything where footage melting into itself looks right.' },
-        { q: 'Does it use AI?', a: 'No. MOSH_UNIT bends the actual compressed video stream (real datamoshing). The results come from your footage and your decisions, not from a model.' },
+        { q: 'Does it use AI?', a: 'The effects use no AI model. They rework your own footage. AI helped write the code.' },
       ],
     },
     learn: {
@@ -339,61 +349,64 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       description: MOSH_DESCRIPTION_DE,
       ogTitle: 'MOSH_UNIT · Break videos. Create something new.',
       ogDescription:
-        'Datamosh-Visuals ohne komplizierte Schnittsoftware: Clips importieren, Effekte aufmalen, MP4 exportieren. Offline, Einmalkauf, von Demien Rapp.',
+        'Datamosh-Editor für Windows: Clip rein, Effekt anklicken, MP4 exportieren. Offline, Einmalkauf, von Demien Rapp.',
     },
     hero: {
       kicker: 'Ein Tool von Demien Rapp',
-      tagline: 'Break videos. Create something new.',
+      tagline: 'Mach deine Videos absichtlich kaputt.',
       intro:
-        'Mal Glitch-Effekte direkt auf dein Video und sieh zu, wie es zerfällt. Echtes Datamoshing, kein After Effects, keine Plugins.',
-      ctaPrimary: 'MOSH_UNIT holen',
-      ctaSecondary: 'Demo ansehen',
+        'Clip rein, Effekt anklicken, zusehen, wie er zerfällt. Jeder Clip bricht anders. Version 2.0 ist da, ohne After Effects, ohne Plugins.',
+      ctaPrimary: 'MOSH_UNIT holen · $7.99',
+      ctaSecondary: 'Trailer ansehen',
       priceNote: 'Einmalkauf · Windows',
       facts: ['Einmalkauf', 'Läuft offline', 'Kein Abo'],
     },
+    trailer: { title: 'Trailer', note: 'Flackernde Bilder. Material: Pixabay.' },
     demo: {
-      title: 'Effekte aufmalen. Endlose Kombinationen.',
-      lede: 'Tipp einen Effekt zum Ansehen an. Ein Vorgeschmack, nicht die ganze App.',
+      title: '13 Effekte und 4 fertige Looks',
+      lede: 'Tipp einen Clip an. Alle mit MOSH_UNIT gemacht.',
       nowPlaying: 'Läuft gerade',
-      ctaLine: 'Gefällt dir, was du siehst?',
+      ctaLine: 'Und jetzt mit deinem eigenen Material.',
       stackedHint: 'Richtig interessant wird es, wenn du Effekte stapelst.',
       comingSoon: 'Demo-Clip kommt bald',
       effects: effectsDe,
     },
     workflow: {
-      title: 'Import. Draw. Export.',
+      title: 'Import. Klick. Export.',
       steps: [
         { name: 'Importieren', body: 'Clips auf die Timeline ziehen.' },
-        { name: 'Aufmalen', body: 'Effekte auf einen Clip malen, stapeln, Clips ineinander schmelzen.' },
-        { name: 'Exportieren', body: 'Vorschau, dann als normales MP4 mit Ton speichern.' },
+        { name: 'Anklicken', body: 'Effekt anklicken oder auf einen Clip ziehen. Clips ineinander schmelzen.' },
+        { name: 'Exportieren', body: 'Ergebnis ansehen, dann als MP4 speichern.' },
       ],
     },
     features: {
       title: 'Was es kann',
       items: [
-        { name: 'Echtes Datamoshing, kein Filter', body: 'Der komprimierte Videostream selbst wird verbogen, der Glitch ist echt, kein Overlay obendrauf.' },
-        { name: 'Draufmalen, keine Keyframes', body: 'Zone markieren, wo der Glitch hinsoll. Keine Keyframes, keine Node-Graphen.' },
-        { name: 'Stapeln und umsortieren', body: 'Effekte auf einer Zone stapeln und umsortieren. Andere Reihenfolge, anderes Ergebnis.' },
-        { name: 'MP4 mit Ton, der mitgeht', body: 'Als normales MP4 exportieren. Dein Audio bleibt und stottert mit den Effekten mit.' },
+        { name: 'Echter Schaden', body: 'Manche Effekte beschädigen die Videodatei wirklich und spielen ab, was übrig ist. Es ist eine Kopie, dein Original bleibt heil.' },
+        { name: 'Erst sehen', body: 'Du siehst die Effekte auf deinem eigenen Clip, bevor du einen wählst.' },
+        { name: 'Clips schmelzen', body: 'Ein Clip schmilzt in den nächsten.' },
+        { name: 'Musik und MP4', body: 'Glitches im Takt deiner Musik. Exportiert MP4, läuft offline.' },
       ],
     },
     screenshots: {
       title: 'Die App',
       comingSoon: 'Screenshot kommt bald',
       items: [
-        { id: 's1', image: '/mosh/moshunit-interface-timeline.jpg', label: 'Hauptansicht', alt: 'MOSH_UNIT-Hauptfenster: die Video-Timeline mit Clips, die Datamoshing-Effektleiste (Bloom, Freeze, Reverse, Shuffle) und die Vorschau.' },
-        { id: 's2', image: '/mosh/moshunit-drawing-effect-zone.jpg', label: 'Effekte aufmalen', alt: 'Eine Datamosh-Effektzone wird über den Filmstreifen eines Clips auf der MOSH_UNIT-Timeline gezogen.' },
-        { id: 's3', image: '/mosh/moshunit-effect-stacking-inspector.jpg', label: 'Effekte stapeln', alt: 'Der MOSH_UNIT-Inspector zeigt eine gestapelte Datamoshing-Effektzone mit umsortierten Effekten.' },
+        { id: 'melt', image: '/mosh/v2-shot-melt.jpg', label: 'Melt', alt: 'MOSH_UNIT 2.0 schmilzt auf der Timeline einen Stadt-Clip in einen Schildkröten-Clip.' },
+        { id: 'meltdown', image: '/mosh/v2-shot-meltdown.jpg', label: 'Meltdown', alt: 'MOSH_UNIT 2.0 mit dem Look Meltdown auf einer Pusteblume.' },
+        { id: 'bloom', image: '/mosh/v2-shot-bloom.jpg', label: 'Bloom', alt: 'MOSH_UNIT 2.0 mit einem Bloom-Effekt auf einem Clip.' },
+        { id: 'music', image: '/mosh/v2-shot-music.jpg', label: 'Musik', alt: 'MOSH_UNIT 2.0 mit einer Musikspur auf der Timeline.' },
+        { id: 'pixelsort', image: '/mosh/v2-shot-pixelsort.jpg', label: 'Pixel Sort', alt: 'MOSH_UNIT 2.0 beim Pixel Sorting eines Wasserfalls.' },
       ],
     },
     pricing: {
       title: 'Ein Preis. Für immer deins.',
       priceNow: '$7.99',
-      priceLater: '$9.99',
-      earlyLabel: 'Early Access',
-      laterLabel: 'später',
-      bullets: ['Einmalkauf, kein Abo', 'Alle Early-Access-Updates inklusive', 'Läuft komplett offline', 'Windows 10 / 11 (64-Bit)'],
-      cta: 'MOSH_UNIT holen',
+      priceLater: '',
+      earlyLabel: '',
+      laterLabel: '',
+      bullets: ['Einmalkauf, kein Abo', '13 Effekte und 4 fertige Looks', 'Läuft komplett offline', 'Windows 10 / 11 (64-Bit)'],
+      cta: 'MOSH_UNIT holen · $7.99',
       onItch: 'auf itch.io',
       requirements: 'Braucht 64-Bit Windows 10 oder 11. FFmpeg liegt bei, sonst muss nichts installiert werden.',
     },
@@ -402,11 +415,11 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       items: [
         { q: 'Läuft MOSH_UNIT offline?', a: 'Ja, komplett. Alles rendert lokal auf deinem Rechner. Kein Konto, keine Cloud, kein Upload.' },
         { q: 'Welche Systeme werden unterstützt?', a: '64-Bit Windows 10 und 11. FFmpeg liegt dem Download bei, es muss nichts weiter installiert werden.' },
-        { q: 'Ist es einsteigerfreundlich?', a: 'Ja. Clips importieren, aufmalen, wo der Effekt hinsoll, exportieren. Keine Keyframes, keine Fachbegriffe, Undo für alles.' },
-        { q: 'Bleibt mein Ton erhalten?', a: 'Ja. Dein Original-Sound bleibt und stottert natürlich mit den Effekten mit, Bild und Ton bleiben synchron.' },
-        { q: 'Ist das ein Abo?', a: 'Nein. Einmal zahlen, Tool behalten. Early-Access-Käufer bekommen die Updates.' },
+        { q: 'Ist es einsteigerfreundlich?', a: 'Ja. Clip rein, Effekt anklicken, exportieren.' },
+        { q: 'Gehen alte Projekte noch auf?', a: 'Ja. Projekte aus Version 1 öffnen auch in 2.0.' },
+        { q: 'Ist das ein Abo?', a: 'Nein. Einmal zahlen, Tool behalten.' },
         { q: 'Was kann ich damit machen?', a: 'Musikvisuals, Glitch-Edits für Social Media, VJ-Material, experimentelle Filmtexturen, Intros, Übergänge. Alles, wo schmelzendes Material richtig aussieht.' },
-        { q: 'Nutzt es KI?', a: 'Nein. MOSH_UNIT verbiegt den komprimierten Videostream selbst (echtes Datamoshing). Die Ergebnisse kommen aus deinem Material und deinen Entscheidungen, nicht aus einem Modell.' },
+        { q: 'Nutzt es KI?', a: 'Die Effekte nutzen kein KI-Modell. Sie verarbeiten dein eigenes Material. Beim Code hat KI geholfen.' },
       ],
     },
     learn: {

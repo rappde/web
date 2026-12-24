@@ -44,11 +44,11 @@ const BROWSER_TOOLS: BrowserTool[] = [
 ]
 
 const EFFECTS = [
-  { name: 'Bloom', file: 'moshunit-bloom-datamosh-demo' },
-  { name: 'Reverse', file: 'moshunit-reverse-datamosh-demo' },
-  { name: 'Shuffle', file: 'moshunit-shuffle-datamosh-demo' },
-  { name: 'Stacked', file: 'moshunit-stacked-datamosh-demo' },
-  { name: 'Melt / Transition', file: 'moshunit-melt-transition-datamosh-demo' },
+  { name: 'Melt', file: 'v2-melt' },
+  { name: 'Meltdown', file: 'v2-meltdown' },
+  { name: 'Bloom', file: 'v2-bloom' },
+  { name: 'Pixel Sort', file: 'v2-pixelsort' },
+  { name: 'Time Slip', file: 'v2-timeslip' },
 ]
 
 /* Nur ein video-Element, der Klick tauscht die Quelle (fuenf wuerden fuenf
@@ -185,14 +185,13 @@ export default function Tools() {
           <MoshDemo />
           <div className="say">
             <p>
-              Break videos. Create something new. Draw glitch effects straight onto your video and watch it come apart.
+              Break videos. Create something new. Drop in a clip, click an effect, watch it fall apart.
             </p>
             <p>
-              Real datamoshing: it bends the compressed video stream instead of laying a filter on top. Stack effects,
-              export MP4 with the audio still in sync. Runs offline on Windows 10/11 64-bit, nothing to install.
+              Version 2.0: 13 effects and 4 ready-made looks, melt one clip into the next, glitches that hit
+              with your music. Exports MP4, runs offline on Windows 10/11 64-bit.
             </p>
-            {/* TODO: Preis pruefen, wenn Early Access endet (gleich wie auf itch.io) */}
-            <p>7.99 USD, one-time. Early access price, 9.99 USD later. Sold and handled by itch.io.</p>
+            <p>7.99 USD, one-time. Sold and handled by itch.io.</p>
             <div className="actions">
               <a className="buy" href={ITCH_URL} target="_blank" rel="noopener">
                 Buy on itch.io
