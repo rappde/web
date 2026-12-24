@@ -61,7 +61,6 @@ export interface MoshUnitContent {
     ogDescription: string
   }
   hero: {
-    kicker: string
     tagline: string
     /** one short subhead line under the tagline (the single value prop) */
     intro: string
@@ -241,7 +240,6 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
         'Datamosh editor for Windows: drop in a clip, click an effect, export MP4. Offline, one-time purchase, by Demien Rapp.',
     },
     hero: {
-      kicker: 'A tool by Demien Rapp',
       tagline: 'Break your videos on purpose.',
       intro:
         'Drop in a clip, click an effect, watch it fall apart. Every clip breaks differently. Version 2.0 is out, no After Effects, no plugins.',
@@ -352,7 +350,6 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
         'Datamosh-Editor für Windows: Clip rein, Effekt anklicken, MP4 exportieren. Offline, Einmalkauf, von Demien Rapp.',
     },
     hero: {
-      kicker: 'Ein Tool von Demien Rapp',
       tagline: 'Mach deine Videos absichtlich kaputt.',
       intro:
         'Clip rein, Effekt anklicken, zusehen, wie er zerfällt. Jeder Clip bricht anders. Version 2.0 ist da, ohne After Effects, ohne Plugins.',

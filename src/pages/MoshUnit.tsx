@@ -88,9 +88,6 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
       <main id="main">
         <div className="productHero">
           <div>
-            <p className="meta" style={{ marginTop: 0 }}>
-              {c.hero.kicker}
-            </p>
             <h1>MOSH_UNIT</h1>
             <p className="lede">
               <RichText text={c.hero.tagline} />
