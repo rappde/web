@@ -430,8 +430,6 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .filmNav{position:fixed;z-index:3;right:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));background:var(--paper)}
 .filmNav button{font:inherit;font-size:20px;line-height:28px;padding:10px 16px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
 .filmNav button:hover,.filmNav button:focus-visible{background:var(--ink);color:var(--paper)}
-.byTouch{display:none}
-@media (hover:none){ .byMouse{display:none} .byTouch{display:inline} }
 /* the other pictures of a work */
 .thumbs{position:fixed;z-index:3;left:var(--gap);bottom:max(12px,env(safe-area-inset-bottom));display:flex;background:var(--paper)}
 .thumbs button{
@@ -455,7 +453,11 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
   .filmIndex.open ul{display:block;max-height:calc(100svh - 90px);overflow:auto}
   .filmIndex a{line-height:32px}
   .filmIndex .small a{line-height:28px}
-  .film:not(.live) .filmIndex{display:none}
+  /* plain page: top right, there it hides the least text */
+  .film:not(.live) .filmIndex{inset:var(--gap) var(--gap) auto auto}
+  .film:not(.live) .filmIndex.open{flex-direction:column;align-items:flex-end}
+  .film:not(.live) .filmIndex > button{background:var(--ink);color:var(--paper)} /* stands out from the page */
+  .film:not(.live) .filmIndex.open ul{border:3px solid var(--ink)}
 }
 
 /* Opening, also the first thing seen before the script runs */
@@ -467,13 +469,30 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
   .film .socials{gap:0;justify-content:space-between;font-size:15px} /* all five in one line */
 }
 
-/* plain document: no JS, no WebGL, reduced motion */
-.film:not(.live) article.scene{margin-top:calc(var(--line) * 5)}
-.film:not(.live) article .say{margin-top:var(--line)}
-.film:not(.live) .shots{display:flex;flex-wrap:wrap;gap:var(--gap);margin-top:var(--line)}
-.film:not(.live) .shots figure{flex:0 1 auto}
-.film:not(.live) .shots :is(img,video){display:block;height:auto;max-height:70svh;width:auto}
+/* plain page: phones and tablets, no JS, no WebGL, reduced motion */
+.film:not(.live) article.scene{margin-top:calc(var(--line) * 4);scroll-margin-top:var(--gap)}
+.film:not(.live) article .say{margin-top:var(--line);padding:0}
+.film:not(.live) .shots{margin-top:12px}
+.film:not(.live) .shots :is(img,video){display:block;max-height:80svh}
+.film:not(.live) .shots.more{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:var(--gap);max-width:900px;margin-top:var(--line)}
+.shots button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.film:not(.live) .shots.more :is(img,video){width:100%;height:100%;max-height:none;aspect-ratio:3/2;object-fit:cover}
+.film:not(.live) .shots.more video{aspect-ratio:1}
+.film:not(.live) .shots.more :is(.big,:last-child:nth-child(odd)){grid-column:1/-1}
+.film:not(.live) .shots.more :last-child:nth-child(odd):not(.big) :is(img,video){aspect-ratio:3/2}
+.film:not(.live) .shots.more .big img{aspect-ratio:auto;height:auto}
+.film:not(.live) footer{padding-bottom:72px} /* clear of the list button */
 @media (min-width:1024px){ .film:not(.live) article{padding-right:220px} }
+@media (max-width:767px),(hover:none){
+  /* face and name first, the text below them */
+  .film:not(.live) .intro{display:flex;flex-direction:column;min-height:0}
+  .film:not(.live) .introPic{
+    position:static;display:block;z-index:auto;
+    margin:calc(var(--gap) * -1) calc(var(--gap) * -1) 0;height:68svh;object-position:62% 30%;
+  }
+  .film:not(.live) .intro .sceneTitle{position:static;padding:0;margin-top:10px;font-size:min(15.5vw,120px)}
+  .film:not(.live) .intro .say{padding:0;margin-top:10px}
+}
 
 html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:none}
 .live .filmCanvas{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none;cursor:pointer}
@@ -481,6 +500,7 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
 .live .filmProbe{display:block;position:fixed;left:0;top:0;width:0;height:calc(100% - 64px);visibility:hidden}
 .live .filmNav{display:block}
 .live .introPic,.live footer{display:none}
+.live .shots{visibility:hidden}
 .live .sceneTitle,.live .shots{
   position:absolute;width:1px;height:1px;margin:0;padding:0;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;
@@ -502,14 +522,8 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
 }
 @media (max-width:767px){
   .say{padding:12px 14px 14px;font-size:18px;line-height:25px}
-  .filmNav button,.filmIndex > button{font-size:18px;padding-inline:11px}
-  /* long names are cut off instead of running into the list button */
-  .live .filmNav{display:flex;max-width:calc(100% - var(--gap) * 2 - 98px)}
-  .filmNav button{white-space:nowrap;flex:none}
-  .filmNav button:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .say p.big{font-size:20px;line-height:28px}
   .say p + p{margin-top:12px}
-  .live .say{margin-right:var(--gap)}
   .say audio{height:40px;margin:6px 0 10px}
 }
 
@@ -519,19 +533,6 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
   .thumbs button{width:96px;height:66px}
   .live .filmProbe{height:calc(100% - 82px)}
   .live .say{max-height:calc(100dvh - 82px - 84px)}
-}
-
-/* phone held sideways: everything at the bottom in one row, smaller text */
-@media (max-width:1023px) and (max-height:500px){
-  .thumbs{left:calc(var(--gap) + 116px);bottom:max(12px,env(safe-area-inset-bottom))}
-  .thumbs button{flex-basis:46px;width:46px;padding:2px;font-size:14px}
-  .filmNav button,.filmIndex > button{font-size:16px;padding-inline:10px}
-  .live .filmNav{max-width:220px;display:flex}
-  .filmNav button:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .live .filmProbe{height:calc(100% - 68px)}
-  .live .say{max-height:calc(100dvh - 68px - 66px);max-width:62%;font-size:16px;line-height:22px;padding:10px 14px}
-  .live .say p{font-size:inherit;line-height:inherit}
-  .live .say p + p{margin-top:8px}
 }
 
 /* PHOTO UNIT page: photos below the text, column width */

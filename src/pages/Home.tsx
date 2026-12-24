@@ -10,8 +10,9 @@ import { SiteFooter } from '@/components/Shell'
    One film that fills the window: a click or tap anywhere brings the next
    work with title and text. Its pictures wait in a strip at the bottom: once
    one is picked, the same click goes through them and ends back at the text.
-   A finger only smears the picture, there the arrow buttons lead on.
-   Without JS or WebGL and with reduced motion it stays a plain document. */
+   Phones and tablets get a calm page to scroll instead: portrait, text, then
+   every work with its pictures in the open. So does everyone without JS or
+   WebGL or with reduced motion. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
 export function Rich({ text }: { text: string }) {
@@ -62,7 +63,35 @@ function shotsOf(w: HomeWork): Shot[] {
   ]
 }
 
+/* Where the film runs; site.css and the portrait below follow the same split. */
+const FILM = '(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no-preference)'
+const CALM = '(max-width:767px),(hover:none)'
 const WHEEL_REST = 500 // ms, one turn of the wheel is one step on every device
+
+/* A picture in the plain page. Small ones are cropped, a tap shows them whole. */
+function Shown({ m, small = false }: { m: Media; small?: boolean }) {
+  const [big, setBig] = useState(false)
+  return (
+    <figure className={big ? 'big' : undefined}>
+      {m.poster ? (
+        <video src={m.src} poster={m.poster} muted loop playsInline controls preload="none" aria-label={m.alt} />
+      ) : small ? (
+        <button type="button" aria-pressed={big} onClick={() => setBig(!big)}>
+          <img src={m.src} alt={m.alt} loading="lazy" />
+        </button>
+      ) : (
+        <img src={m.src} alt={m.alt} loading="lazy" />
+      )}
+    </figure>
+  )
+}
+
+/* Title picture of the work first, if it is among its pictures. */
+function leadFirst(w: HomeWork): Media[] {
+  const all = mediaOf(w)
+  const lead = all.find((m) => (m.poster ?? m.src) === STAGE[w.id]) ?? all[0]
+  return lead ? [lead, ...all.filter((m) => m !== lead)] : []
+}
 
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const c = home[lang]
@@ -134,7 +163,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
   )
 
   useEffect(() => {
-    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const wide = matchMedia(FILM)
     const el = root.current!
     const linked = () => Math.max(0, frames.findIndex((f) => f.id === location.hash.slice(1)))
     const step = (d: 1 | -1, from?: { x: number; y: number }) => (picked.current === null ? goWork(d, from) : goPic(d))
@@ -145,8 +174,8 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
       at.current = linked()
       setPos(at.current)
       // set directly, the film measures the page in its final layout
-      el.classList.toggle('live', !still.matches)
-      if (!still.matches) film.current = startFilm(el, canvas.current!, probe.current!, scenes, at.current)
+      el.classList.toggle('live', wide.matches)
+      if (wide.matches) film.current = startFilm(el, canvas.current!, probe.current!, scenes, at.current)
       el.classList.toggle('live', !!film.current)
       setLive(!!film.current)
     }
@@ -209,7 +238,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
     cv.addEventListener('webglcontextrestored', run)
 
     run()
-    still.addEventListener('change', run)
+    wide.addEventListener('change', run)
     window.addEventListener('pointerdown', onDown)
     window.addEventListener('pointerup', onUp)
     window.addEventListener('pointercancel', onCancel)
@@ -217,7 +246,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
     window.addEventListener('keydown', onKey)
     window.addEventListener('hashchange', onHash)
     return () => {
-      still.removeEventListener('change', run)
+      wide.removeEventListener('change', run)
       window.removeEventListener('pointerdown', onDown)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onCancel)
@@ -302,15 +331,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
           <>
             <button type="button" onClick={() => goWork(-1)} aria-label={c.back}>←</button>
             <button type="button" onClick={() => goWork(1)} aria-label={`${c.next}: ${upcoming}`}>
-              {pos ? (
-                upcoming
-              ) : (
-                <>
-                  <span className="byMouse">{c.begin}</span>
-                  <span className="byTouch">{upcoming}</span>
-                </>
-              )}{' '}
-              →
+              {pos ? upcoming : c.begin} →
             </button>
           </>
         )}
@@ -319,7 +340,10 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
 
       <main>
         <section className={cls('intro', ' intro')} data-scene="intro">
-          <img className="introPic" src={STAGE[STAGE_START]} alt="" />
+          <picture>
+            <source media={CALM} srcSet="/images/demien-portrait.jpg" />
+            <img className="introPic" src={STAGE[STAGE_START]} alt="" />
+          </picture>
           <h1 className="sceneTitle">Demien Rapp</h1>
           <div className="say">
             {c.intro.map((p, i) => (
@@ -348,6 +372,9 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
             <h2 className="sceneTitle">
               {w.title} <span className="workYear">{w.year}</span>
             </h2>
+            <div className="shots">
+              {leadFirst(w).slice(0, 1).map((m) => <Shown key={m.src} m={m} />)}
+            </div>
             <div className="say">
               {w.desc.map((d, i) => (
                 <Fragment key={i}>
@@ -363,16 +390,8 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
                 </p>
               )}
             </div>
-            <div className="shots">
-              {mediaOf(w).map((m) => (
-                <figure key={m.src}>
-                  {m.poster ? (
-                    <video src={m.src} poster={m.poster} muted loop playsInline controls preload="none" aria-label={m.alt} />
-                  ) : (
-                    <img src={m.src} alt={m.alt} loading="lazy" />
-                  )}
-                </figure>
-              ))}
+            <div className="shots more">
+              {leadFirst(w).slice(1).map((m) => <Shown key={m.src} m={m} small />)}
             </div>
           </article>
         ))}
