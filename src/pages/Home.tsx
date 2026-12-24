@@ -5,13 +5,14 @@ import type { Lang } from '@/content/types'
 import { home, STAGE, STAGE_START, type HomeWork, type HomePara } from '@/content/home'
 import { startFilm, type Film, type Scene, type Shot } from '@/components/moshFilm'
 import { SiteFooter } from '@/components/Shell'
+import { Slides, type Media } from '@/components/Slides'
 
 /* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts.
    One film that fills the window: a click or tap anywhere brings the next
    work with title and text. Its pictures wait in a strip at the bottom: once
    one is picked, the same click goes through them and ends back at the text.
    Phones and tablets get a calm page to scroll instead: portrait, text, then
-   every work with its pictures in the open. So does everyone without JS or
+   every work with its pictures in one frame (Slides.tsx). So does everyone without JS or
    WebGL or with reduced motion. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
@@ -46,8 +47,6 @@ function Para({ p }: { p: HomePara }) {
   )
 }
 
-type Media = { src: string; alt: string; caption?: string; poster?: string }
-
 /* All pictures and videos of a work, whichever field they are in. */
 function mediaOf(w: HomeWork): Media[] {
   if (w.gallery) return w.gallery
@@ -68,24 +67,6 @@ const FILM = '(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no
 const CALM = '(max-width:767px),(hover:none)'
 const WHEEL_REST = 500 // ms, one turn of the wheel is one step on every device
 
-/* A picture in the plain page. Small ones are cropped, a tap shows them whole. */
-function Shown({ m, small = false }: { m: Media; small?: boolean }) {
-  const [big, setBig] = useState(false)
-  return (
-    <figure className={big ? 'big' : undefined}>
-      {m.poster ? (
-        <video src={m.src} poster={m.poster} muted loop playsInline controls preload="none" aria-label={m.alt} />
-      ) : small ? (
-        <button type="button" aria-pressed={big} onClick={() => setBig(!big)}>
-          <img src={m.src} alt={m.alt} loading="lazy" />
-        </button>
-      ) : (
-        <img src={m.src} alt={m.alt} loading="lazy" />
-      )}
-    </figure>
-  )
-}
-
 /* Title picture of the work first, if it is among its pictures. */
 function leadFirst(w: HomeWork): Media[] {
   const all = mediaOf(w)
@@ -95,6 +76,7 @@ function leadFirst(w: HomeWork): Media[] {
 
 export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const c = home[lang]
+  const shown = useMemo(() => c.works.map(leadFirst), [c])
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const probe = useRef<HTMLDivElement>(null)
@@ -367,14 +349,12 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
           </div>
         </section>
 
-        {c.works.map((w) => (
+        {c.works.map((w, i) => (
           <article className={cls(w.id)} id={w.id} data-scene={w.id} key={w.id}>
             <h2 className="sceneTitle">
               {w.title} <span className="workYear">{w.year}</span>
             </h2>
-            <div className="shots">
-              {leadFirst(w).slice(0, 1).map((m) => <Shown key={m.src} m={m} />)}
-            </div>
+            <Slides media={shown[i]} off={live} next={c.nextPicture} back={c.backPicture} />
             <div className="say">
               {w.desc.map((d, i) => (
                 <Fragment key={i}>
@@ -389,9 +369,6 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
                   <span><Link to={w.page.href}>{w.page.label} →</Link></span>
                 </p>
               )}
-            </div>
-            <div className="shots more">
-              {leadFirst(w).slice(1).map((m) => <Shown key={m.src} m={m} small />)}
             </div>
           </article>
         ))}
