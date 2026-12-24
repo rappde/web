@@ -48,8 +48,6 @@ export interface MoshFaqItem {
   a: string
 }
 
-export const TRAILER = { src: '/mosh/v2-trailer.mp4', poster: '/mosh/v2-trailer.jpg' }
-
 export interface MoshUnitContent {
   lang: MoshLang
   htmlLang: string
@@ -68,9 +66,10 @@ export interface MoshUnitContent {
     ctaSecondary: string
     /** small line beside the hero price, e.g. "one-time · Windows" */
     priceNote: string
+    /** tells the visitor that the background reacts */
+    hint: string
     facts: string[]
   }
-  trailer: { title: string; note: string }
   demo: {
     title: string
     lede: string
@@ -246,9 +245,9 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       ctaPrimary: 'Get MOSH_UNIT · $7.99',
       ctaSecondary: 'Watch the trailer',
       priceNote: 'one-time · Windows',
+      hint: 'Move. Click. Break it.',
       facts: ['One-time purchase', 'Works offline', 'No subscription'],
     },
-    trailer: { title: 'Trailer', note: 'Flashing images. Footage: Pixabay.' },
     demo: {
       title: '13 effects and 4 ready-made looks',
       lede: 'Tap a clip to watch it. All made with MOSH_UNIT.',
@@ -356,9 +355,9 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
       ctaPrimary: 'MOSH_UNIT holen · $7.99',
       ctaSecondary: 'Trailer ansehen',
       priceNote: 'Einmalkauf · Windows',
+      hint: 'Wisch. Klick. Mach kaputt.',
       facts: ['Einmalkauf', 'Läuft offline', 'Kein Abo'],
     },
-    trailer: { title: 'Trailer', note: 'Flackernde Bilder. Material: Pixabay.' },
     demo: {
       title: '13 Effekte und 4 fertige Looks',
       lede: 'Tipp einen Clip an. Alle mit MOSH_UNIT gemacht.',

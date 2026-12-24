@@ -309,7 +309,7 @@ export function startFilm(
     const f = frames[i]
     const t = title(f.scene) // bound even if off, a sampler needs a texture
     gl.useProgram(step.p)
-    gl.uniform3f(step.at(`box${name}`), floor - t.h, t.h, f.titled ? 1 : 0)
+    gl.uniform3f(step.at(`box${name}`), floor - t.h, t.h, f.titled && scenes[f.scene].title ? 1 : 0)
     bind(unit, p.tex, name)
     bind(unit + 1, t.tex, `T${name}`)
   }

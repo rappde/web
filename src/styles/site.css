@@ -372,9 +372,21 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .productCols section > .feat{margin-top:var(--line)}
 .productCols h2 + .feat{margin-top:0}
 .productTutorial{margin-top:calc(var(--line) * 3)}
-.productTutorial video.wide{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:var(--line);background:var(--stage)}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:var(--gap);margin-top:var(--line)}
-.shots img{display:block;width:100%;height:auto}
+.moshStage{position:relative;overflow:hidden;min-height:max(480px,calc(100svh - var(--line) * 5));background:var(--stage);cursor:crosshair;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--line);padding:var(--gap);touch-action:pan-y;user-select:none}
+.moshStage > img,.moshStage > canvas,.moshProbe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.moshProbe{visibility:hidden;pointer-events:none}
+.moshNow,.moshPitch{position:relative;margin:0}
+.moshNow{display:flex;flex-wrap:wrap;align-items:stretch;font-size:16px}
+.moshNow button,.moshNow span{font:inherit;padding:6px 12px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
+.moshNow button{cursor:pointer;background:var(--ink);color:var(--paper)}
+.moshPitch{background:var(--paper);color:var(--ink);padding:var(--gap);max-width:100%}
+.moshPitch h1{font-size:clamp(48px,11vw,160px);line-height:1}
+.moshPitch p{margin-top:calc(var(--line) / 2)}
+.moshPitch .actions{margin-top:var(--line)}
+.moshApp{margin-top:calc(var(--line) * 3);text-align:center}
+.moshApp img{display:block;width:100%;height:auto;margin:var(--line) 0}
+.moshApp .actions{justify-content:center}
+.moshApp .hint{margin-left:auto;margin-right:auto}
 
 @media (max-width:767px){
   .productHero,.productCols{grid-template-columns:1fr;gap:var(--line)}
