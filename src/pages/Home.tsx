@@ -333,7 +333,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
             ))}
             <p>
               <span>
-                {c.contact.text} <Link to="/manifest">{c.contact.link}</Link>.
+                {c.contact}
               </span>
             </p>
             <ul className="socials" aria-label={c.profilesLabel}>

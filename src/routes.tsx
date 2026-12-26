@@ -9,7 +9,6 @@ import DatamoshingTools from './pages/DatamoshingTools'
 import Impressum from './pages/Impressum'
 import Datenschutz from './pages/Datenschutz'
 import Tools from './pages/Tools'
-import Manifest from './pages/Manifest'
 import PhotoUnit from './pages/PhotoUnit'
 import Ausstellung from './pages/Ausstellung'
 import NotFound from './pages/NotFound'
@@ -37,7 +36,6 @@ export const routes: RouteRecord[] = [
       { path: '/impressum', element: <Impressum />, entry: 'src/pages/Impressum.tsx' },
       { path: '/datenschutz', element: <Datenschutz />, entry: 'src/pages/Datenschutz.tsx' },
       { path: '/ausstellung', element: <Ausstellung />, entry: 'src/pages/Ausstellung.tsx' },
-      { path: '/manifest', element: <Manifest />, entry: 'src/pages/Manifest.tsx' },
       { path: '*', element: <NotFound /> },
     ],
   },

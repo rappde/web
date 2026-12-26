@@ -45,8 +45,8 @@ export interface HomeContent {
   description: string
   skip: string
   intro: string[]
-  /** letzte Intro-Zeile, `link` fuehrt aufs Manifest */
-  contact: { text: string; link: string }
+  /** letzte Intro-Zeile */
+  contact: string
   qrLabel: string
   qrAlt: string
   profilesLabel: string
@@ -96,7 +96,7 @@ export const home: Record<Lang, HomeContent> = {
     intro: [
       '19, Düsseldorf. I use technology as a medium to express my world. I build installations, software and machines. Whatever I need, I bring into reality.',
     ],
-    contact: { text: 'Write me. Or read the', link: 'manifest' },
+    contact: 'Write me.',
     qrLabel: 'QR code, links to a portrait',
     qrAlt: 'QR code linking to a portrait of Demien Rapp',
     profilesLabel: 'Profiles elsewhere',
@@ -350,7 +350,7 @@ export const home: Record<Lang, HomeContent> = {
     intro: [
       '19, Düsseldorf. Ich nutze Technik als Medium, um meine Welt auszudrücken. Ich baue Installationen, Software und Maschinen. Was ich brauche, bringe ich in die Wirklichkeit.',
     ],
-    contact: { text: 'Schreib mir. Oder lies das', link: 'Manifest' },
+    contact: 'Schreib mir.',
     qrLabel: 'QR-Code, führt zu einem Porträt',
     qrAlt: 'QR-Code, der zu einem Porträt von Demien Rapp führt',
     profilesLabel: 'Profile',

@@ -27,7 +27,6 @@ const pages = [
   { loc: '/datamoshing-tools', source: 'src/content/datamoshing.ts', en: '/datamoshing-tools' },
   // DE only
   { loc: '/ausstellung', source: 'src/pages/Ausstellung.tsx', de: '/ausstellung' },
-  { loc: '/manifest', source: 'src/pages/Manifest.tsx', en: '/manifest' },
 ]
 
 function lastmod(file) {
