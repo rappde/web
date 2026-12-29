@@ -72,7 +72,7 @@ export function sheet(renderer: THREE.WebGLRenderer, geo: Record<string, THREE.B
     if (l.text === text) return
     l.text = text
     const c = l.cv.getContext('2d')!
-    c.fillStyle = film.value ? '#fff' : '#000'
+    c.fillStyle = film.value ? '#ececeb' : '#000'
     c.fillRect(0, 0, 192, 72)
     c.fillStyle = i === 3 ? '#f5220b' : film.value ? '#000' : '#fff'
     c.font = `54px ${getComputedStyle(document.body).fontFamily}`
@@ -88,9 +88,8 @@ export function sheet(renderer: THREE.WebGLRenderer, geo: Record<string, THREE.B
       ;(lines[0].material as THREE.LineBasicMaterial).color.set(film.value ? 0 : 0xffffff)
       labels.forEach((l) => (l.text = ''))
     },
-    /** `left`: right edge of the text beside the drawing, null when the text is below. */
-    render(world: THREE.Scene, parts: Parts, hull: THREE.Material, W: number, H: number, left: number | null) {
-      const box = left === null ? { x: 8, y: 12, w: W - 16, h: H * 0.52 - 12 } : { x: left + 24, y: 24, w: W - left - 48, h: H - 60 - 48 }
+    render(world: THREE.Scene, parts: Parts, hull: THREE.Material, W: number, H: number, tall: boolean) {
+      const box = tall ? { x: 8, y: 60, w: W - 16, h: H - 240 } : { x: 24, y: 24, w: W - 48, h: H - 160 }
       const s = Math.min(box.w / 226, box.h / 186) // pixels per mm
       const x0 = box.x + (box.w - 226 * s) / 2 + 74 * s
       const x1 = x0 + 110 * s

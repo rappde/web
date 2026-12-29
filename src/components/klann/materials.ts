@@ -94,7 +94,7 @@ export function drawMaterial(hull: boolean) {
   return new THREE.ShaderMaterial({
     uniforms: { uFilm: film, uGrow: hull ? outline : { value: 0 } },
     vertexShader: `uniform float uGrow; void main(){ ${INST} vec4 w=mm*vec4(position,1.); w.xyz+=normalize(mat3(mm)*normal)*uGrow; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `uniform float uFilm; void main(){ gl_FragColor=vec4(vec3(${hull ? '1.-uFilm' : 'uFilm'}),1.); }`,
+    fragmentShader: `uniform float uFilm; void main(){ gl_FragColor=vec4(${hull ? 'vec3(1.-uFilm)' : 'uFilm*vec3(.9255,.9255,.9216)'},1.); }`,
     side: hull ? THREE.BackSide : THREE.FrontSide,
     polygonOffset: !hull,
     polygonOffsetFactor: 1,

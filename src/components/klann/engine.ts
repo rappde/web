@@ -8,7 +8,7 @@ import { sheet } from './sheet'
    into the same 3D space, seen through the same camera, each with its own look.
    Everything that moves hangs on one number: the angle of the motor. */
 
-type Look = 'walk' | 'xray' | 'draw' | 'print' | 'build' | 'part'
+type Look = 'walk' | 'xray' | 'draw' | 'print' | 'build'
 interface Cam { az: number; el: number; dist: number; z: number; ox: number; oy: number }
 interface MeshHead { o: number; n: number; i: number; nv: number; ni: number; lo: number[]; hi: number[] }
 interface PrintHead { bed: number; rot: Record<string, number>; place: [string, number, number, number][] }
@@ -16,13 +16,12 @@ interface PrintHead { bed: number; rot: Record<string, number>; place: [string, 
 const TAU = Math.PI * 2
 const RED = 0xf5220b
 const CAMS: Record<Look, { wide: Cam; tall: Cam }> = {
-  walk: { wide: { az: 34, el: 13, dist: 235, z: 27, ox: 0.1, oy: 0.03 }, tall: { az: 38, el: 20, dist: 520, z: 30, ox: 0, oy: 0.02 } },
-  xray: { wide: { az: -34, el: 16, dist: 205, z: 24, ox: 0.15, oy: 0.04 }, tall: { az: -32, el: 18, dist: 520, z: 28, ox: 0, oy: 0.17 } },
+  walk: { wide: { az: 34, el: 13, dist: 270, z: 27, ox: 0, oy: 0.06 }, tall: { az: 38, el: 20, dist: 520, z: 30, ox: 0, oy: 0.05 } },
+  xray: { wide: { az: -34, el: 16, dist: 250, z: 24, ox: 0, oy: 0.06 }, tall: { az: -32, el: 18, dist: 520, z: 28, ox: 0, oy: 0.05 } },
   // the drawing has its own flat views, this only leads the camera there
-  draw: { wide: { az: 0, el: 5, dist: 300, z: 26, ox: 0.15, oy: 0.1 }, tall: { az: 0, el: 9, dist: 640, z: 26, ox: 0, oy: 0.25 } },
-  print: { wide: { az: 30, el: 38, dist: 450, z: 14, ox: 0.2, oy: 0.03 }, tall: { az: 30, el: 42, dist: 900, z: 12, ox: 0, oy: 0.16 } },
-  build: { wide: { az: 35, el: 18, dist: 440, z: 34, ox: -0.19, oy: 0.03 }, tall: { az: 38, el: 20, dist: 860, z: 34, ox: 0, oy: 0.2 } },
-  part: { wide: { az: 30, el: 24, dist: 210, z: 22, ox: 0.2, oy: 0 }, tall: { az: 30, el: 24, dist: 360, z: 22, ox: 0, oy: 0.2 } },
+  draw: { wide: { az: 0, el: 5, dist: 300, z: 26, ox: 0, oy: 0.1 }, tall: { az: 0, el: 9, dist: 640, z: 26, ox: 0, oy: 0.1 } },
+  print: { wide: { az: 30, el: 38, dist: 490, z: 14, ox: 0, oy: 0.07 }, tall: { az: 30, el: 42, dist: 980, z: 12, ox: 0, oy: 0.05 } },
+  build: { wide: { az: 35, el: 18, dist: 430, z: 34, ox: 0, oy: 0.05 }, tall: { az: 38, el: 20, dist: 800, z: 34, ox: 0, oy: 0.05 } },
 }
 
 const M = () => new THREE.Matrix4()
@@ -291,15 +290,6 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
   nozzle.children.forEach((c) => withAo((c as THREE.Mesh).geometry))
   plate.s.add(nozzle)
 
-  /* one part to look at, picked in the download list */
-  const show = stage(70)
-  const showMesh = new THREE.Mesh(geo.fu, look3.print)
-  showMesh.matrixAutoUpdate = false
-  showMesh.castShadow = showMesh.receiveShadow = true
-  show.s.add(showMesh)
-  const partLinks = [...root.querySelectorAll<HTMLElement>('[data-part]')]
-  let picked = 0
-
   /* ---------- state ---------- */
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches
   let rpm = reduce ? 0 : 60
@@ -308,7 +298,6 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
   let dist = 0
   let printP = 9
   let buildP = 0.2
-  let partP = 0
   let pose: Pose = rest(th, PLAIN)!
   let slope = { x: pose.slopeX, y: pose.slopeY, z: pose.z }
   const orbit = { az: 0, el: 0 }
@@ -451,19 +440,21 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
   )
   setRpm(rpm)
 
-  const stepEls = [...root.querySelectorAll<HTMLElement>('[data-step]')]
-  stepEls.forEach((b, i) => on(b, 'click', () => (buildP = i + 0.02)))
-
-  partLinks.forEach((a, i) => {
-    const f = () => (picked = i)
-    on(a, 'pointerenter', f)
-    on(a, 'focusin', f)
-  })
+  /* the box at the bottom: one sentence per station, arrows go to the next one */
+  const line = root.querySelector<HTMLElement>('[data-line]')
+  const steps: string[] = JSON.parse(line?.dataset.steps ?? '[]')
+  const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')]
+  let station = 0
+  const goTo = (i: number) => {
+    const b = sections[Math.max(0, Math.min(sections.length - 1, i))].el.getBoundingClientRect()
+    scrollTo({ top: scrollY + b.top + (b.height - H) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }
+  arrows.forEach((b) => on(b, 'click', () => goTo(station + +b.dataset.go!)))
 
   let drag: { x: number; y: number; id: number } | null = null
   on(root, 'pointerdown', (e) => {
     const t = e.target as Element
-    if (e.button || !t.closest('[data-stage]') || t.closest('a,button,input,label,ol,ul,dl,video')) return
+    if (e.button || !t.closest('[data-stage]') || t.closest('a,button,input,label')) return
     drag = { x: e.clientX, y: e.clientY, id: e.pointerId }
   })
   on(window, 'pointermove', (e) => {
@@ -627,7 +618,6 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
     const motor = (turn / TAU) * 2
     if (shown('print')) printP += motor * 1.5
     if (shown('build')) buildP = mod(buildP + motor * 0.16, 8.5)
-    if (shown('part')) partP += turn
     if (!drag && (calm += dt) > 2.5) {
       orbit.az -= Math.sign(orbit.az) * Math.min(Math.abs(orbit.az), Math.abs(orbit.az) * dt * 1.2 + 0.01)
       orbit.el *= 1 - Math.min(1, dt * 1.2)
@@ -655,22 +645,7 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
         const c = open.length ? open[Math.floor(mod(printP * 3, open.length))] : { x: 80, y: 80 }
         const w = printP * 60
         nozzle.position.lerp(new THREE.Vector3(c.x + Math.sin(w) * 6, c.y + Math.cos(w * 0.31) * 6, h + (open.length ? 0.2 : 18)), 0.35)
-        say('layer', num(Math.min(Math.round(topZ / 0.2), Math.ceil(h / 0.2))))
         renderer.render(plate.s, camera)
-      } else if (look === 'part') {
-        const name = partLinks[picked]?.dataset.part ?? 'fu'
-        const g = geo[name.replace('!', '')]
-        const m = M().makeRotationZ(partP * 0.45).multiply(rx(name.replace('!', '')))
-        if (name.endsWith('!')) m.multiply(MIR)
-        if (!g.boundingBox) g.computeBoundingBox()
-        const mid = g.boundingBox!.getCenter(new THREE.Vector3())
-        m.multiply(M().makeTranslation(-mid.x, -mid.y, -mid.z))
-        const low = g.boundingBox!.clone().applyMatrix4(rx(name.replace('!', '')).multiply(M().makeTranslation(-mid.x, -mid.y, -mid.z))).min.z
-        m.premultiply(M().makeTranslation(0, 0, -low))
-        showMesh.geometry = g
-        showMesh.matrix.copy(m)
-        showMesh.matrixWorldNeedsUpdate = true
-        renderer.render(show.s, camera)
       } else {
         const angle = look === 'build' ? Math.PI + Math.max(0, buildP - 5) * TAU * 1.5 : th
         let bodyNow = body
@@ -681,19 +656,18 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
         links(angle, bodyNow)
         dress(look, bodyNow)
         if (look === 'draw') {
-          const text = sections[i].el.querySelector('.kmText')!.getBoundingClientRect()
-          drawing.render(world, parts, look3.hull, W, H, W / H < 0.9 ? null : text.right)
+          drawing.render(world, parts, look3.hull, W, H, W / H < 0.9)
         } else renderer.render(world, camera)
       }
     })
 
     if (now - said > 120) {
       said = now
-      say('crank', num(Math.abs(Math.round(speed)) / 2))
-      say('pace', num((Math.abs(speed) / 2 / 60) * 4.65, 1)) // 46.5 mm per turn
-      const cur = Math.min(5, Math.floor(buildP))
-      stepEls.forEach((el, i) => (i === cur ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current')))
-      partLinks.forEach((el, i) => el.classList.toggle('on', i === picked))
+      station = Math.max(0, rects.filter((r) => r.top <= H / 2).length - 1)
+      const { el, look } = sections[station]
+      const text = look === 'build' ? steps[Math.min(5, Math.floor(buildP))] : el.dataset.say!
+      if (line && line.textContent !== text) line.textContent = text
+      arrows.forEach((b) => (b.disabled = b.dataset.go === '-1' ? station === 0 : station === sections.length - 1))
     }
   }
   if (location.hostname === 'localhost') dbg.__klann = { set: (o: { build?: number; print?: number }) => { buildP = o.build ?? buildP; printP = o.print ?? printP }, renderer, get dist() { return dist }, get th() { return th } }

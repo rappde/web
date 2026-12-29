@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Head } from 'vite-react-ssg'
 import { Link } from 'react-router-dom'
 import type { Lang } from '@/content/types'
@@ -9,23 +9,7 @@ import '@/styles/klann.css'
 /* Klann Mini. Text and links are plain HTML, the 3D engine finds its windows
    and controls through data attributes (components/klann/engine.ts). */
 
-const kb = 6.1 // zip size in MB
-
-function Clip({ name, alt, play, pause }: { name: string; alt: string; play: string; pause: string }) {
-  const v = useRef<HTMLVideoElement>(null)
-  const [on, setOn] = useState(false)
-  return (
-    <button
-      className="kmClip"
-      type="button"
-      aria-label={`${on ? pause : play}: ${alt}`}
-      onClick={() => (v.current!.paused ? v.current!.play() : v.current!.pause())}
-    >
-      <video ref={v} src={`/klann_mini/${name}.mp4`} poster={`/klann_mini/${name}-poster.jpg`} muted loop playsInline preload="none" onPlay={() => setOn(true)} onPause={() => setOn(false)} />
-      {!on && <span aria-hidden="true">{play}</span>}
-    </button>
-  )
-}
+const MB = 6.1 // zip
 
 export default function KlannMini({ lang }: { lang: Lang }) {
   const t = klann[lang]
@@ -72,8 +56,8 @@ export default function KlannMini({ lang }: { lang: Lang }) {
     name: de ? 'Klann Mini bauen' : 'Build the Klann Mini',
     image: og,
     inLanguage: lang,
-    supply: t.buy.map(([n, what]) => ({ '@type': 'HowToSupply', name: `${n} ${what}` })),
-    step: t.steps.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })),
+    supply: t.facts.slice(1, 5).map(([name, text]) => ({ '@type': 'HowToSupply', name: `${name}: ${text}` })),
+    step: t.steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text })),
   }
 
   return (
@@ -103,114 +87,69 @@ export default function KlannMini({ lang }: { lang: Lang }) {
 
       <div className="km" ref={root} lang={lang}>
         <canvas ref={canvas} className="kmCanvas" aria-hidden="true" />
-
         <main>
-          <section className="kmHero" data-stage="walk">
-            <div className="kmText kmTop">
+          <div className="kmFilm">
+            <div className="kmHold"><div className="kmOver">
               <h1>Klann Mini</h1>
-              <p>{t.heroLead}</p>
-            </div>
-            <Link className="kmHome" to={de ? '/de' : '/'}>{t.home}</Link>
-            <img className="kmFlat" src="/klann_mini/robot.jpg" alt={t.photoAlt} width="1600" height="1067" />
-            <div className="kmText">
-              <p className="kmHint">{t.heroHint}</p>
               <a className="kmZip" href={ZIP} download>{t.download}</a>
-            </div>
-          </section>
+              <div className="kmBox">
+                <button type="button" data-go="-1" aria-label={t.back} disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M11 5l-7 7 7 7" /></svg></button>
+                <p data-line data-steps={JSON.stringify(t.steps)} aria-live="polite">{t.say.walk}</p>
+                <button type="button" data-go="1" aria-label={t.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg></button>
+                <div className="kmMotor">
+                  <button type="button" data-stopgo data-on="1"><span className="s">{t.stop}</span><span className="g">{t.go}</span></button>
+                  <label>
+                    <span className="vh">{t.motorAria}</span>
+                    <input type="range" data-throttle min="-300" max="300" step="5" defaultValue="60" />
+                  </label>
+                  <output><span data-live="rpm">60</span> {de ? 'U/min' : 'rpm'}</output>
+                  <button type="button" data-sound aria-pressed="false">{t.sound}</button>
+                </div>
+              </div>
+            </div></div>
+            <img className="kmFlat" src="/klann_mini/robot.jpg" alt={t.photoAlt} width="1600" height="1067" />
+            {(['walk', 'xray', 'draw', 'print', 'build'] as const).map((k) => (
+              <section key={k} data-stage={k} data-say={k === 'build' ? undefined : t.say[k]} />
+            ))}
+          </div>
 
-          <section data-stage="xray">
-            <div className="kmText">
-              <h2>{t.oneHead}</h2>
-              <p>{t.oneText}</p>
-              <p>
-                {t.live[0]} <b data-live="pace">{de ? '2,3' : '2.3'}</b> {t.live[1]}
-              </p>
-            </div>
-          </section>
-
-          <section data-stage="draw">
-            <div className="kmText">
-              <h2>{t.drawHead}</h2>
-              <p>{t.drawText}</p>
-              <p>{t.mounts}</p>
-              <p><Link to="/klann-linkage">{t.legLink}</Link></p>
-            </div>
-          </section>
-
-          <Clip name="walking" alt={t.realAlt} play={t.play} pause={t.pause} />
-
-          <section data-stage="print">
-            <div className="kmText">
-              <h2>{t.printHead}</h2>
-              <p>{t.printText}</p>
-              {t.printSpecs.map((line) => <p key={line}>{line}</p>)}
-              <p className="kmLayer">{t.layer} <b data-live="layer">275</b> {t.of} 275</p>
-            </div>
-          </section>
-
-          <section className="right" data-stage="build">
-            <div className="kmText">
+          <div className="kmInfo">
+            <div>
+              <video src="/klann_mini/walking.mp4" poster="/klann_mini/walking-poster.jpg" aria-label={t.realAlt} controls muted loop playsInline preload="none" />
               <h2>{t.buildHead}</h2>
-              <p>{t.need}</p>
-              <ul className="kmBuy">
-                {t.buy.map(([n, what, note]) => (
-                  <li key={what}>{n} {what}{note && `. ${note}`}</li>
-                ))}
-              </ul>
-              <ol className="kmSteps">
-                {t.steps.map(([name, text]) => (
-                  <li key={name}>
-                    <button type="button" data-step>
-                      <b>{name}</b>
-                      <span>{text}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <ol>{t.steps.map((step) => <li key={step}>{step}</li>)}</ol>
             </div>
-          </section>
-
-          <section className="kmGet" data-stage="part" id="download">
-            <div className="kmText">
-              <h2>{t.getHead}</h2>
+            <div>
+              <p>{t.lead}</p>
+              <p><Link to="/klann-linkage">{t.legLink}</Link></p>
+              <dl>
+                {t.facts.map(([name, text]) => (
+                  <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+                ))}
+              </dl>
               <p className="kmLinks">
-                <a className="kmZip" href={ZIP} download>{t.zip}, {kb.toLocaleString(lang)} MB</a>
+                <a href={ZIP} download>{t.zip}, {MB.toLocaleString(lang)} MB</a>
                 <a href={MAKERWORLD} target="_blank" rel="noopener">MakerWorld</a>
                 <a href={THINGIVERSE} target="_blank" rel="noopener">Thingiverse</a>
               </p>
               <details>
-              <summary>{t.single}</summary>
-              <ul className="kmFiles">
-                {FILES.map(([file, n, mesh, nameEn, nameDe]) => (
-                  <li key={file}>
-                    <a href={`/klann_mini/stl/${file}.stl`} download data-part={mesh}>
-                      {de ? nameDe : nameEn}{n > 1 && `, ${n}×`}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                <summary>{t.single}</summary>
+                <ul>
+                  {FILES.map(([file, n, nameEn, nameDe]) => (
+                    <li key={file}><a href={`/klann_mini/stl/${file}.stl`} download>{de ? nameDe : nameEn}</a>{n > 1 && `, ${n}×`}</li>
+                  ))}
+                </ul>
               </details>
               <p>
-                {t.licence} <a href={LICENSE} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
-                <br />
-                {t.credit} <Link to={de ? '/de' : '/'}>Demien Rapp</Link>.{' '}
-                {t.made} <a href="https://www.instagram.com/rappde_" target="_blank" rel="noopener">Instagram</a>.
-                <br />
-                <Link to="/impressum">Impressum</Link>, <Link to="/datenschutz">Datenschutz</Link>
+                {t.licence} <a href={LICENSE} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>.{' '}
+                {t.credit} {t.made} <a href="https://www.instagram.com/rappde_" target="_blank" rel="noopener">Instagram</a>.
+              </p>
+              <p className="kmWays">
+                <Link to={de ? '/de' : '/'}>{t.home}</Link> <Link to="/impressum">Impressum</Link> <Link to="/datenschutz">{t.privacy}</Link>
               </p>
             </div>
-          </section>
+          </div>
         </main>
-
-        <div className="kmBar" data-bar>
-          <button type="button" data-stopgo data-on="1"><span className="s">{t.stop}</span><span className="g">{t.go}</span></button>
-          <label>
-            <span className="vh">{t.motorAria}</span>
-            <input type="range" data-throttle min="-300" max="300" step="5" defaultValue="60" />
-          </label>
-          <output><b data-live="rpm">60</b> {de ? 'U/min' : 'rpm'}</output>
-          <button type="button" data-sound aria-pressed="false">{t.sound}</button>
-        </div>
       </div>
     </>
   )
