@@ -1,17 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Head } from 'vite-react-ssg'
 import { Link } from 'react-router-dom'
 import type { Lang } from '@/content/types'
-import { FILES, LICENSE, MAKERWORLD, THINGIVERSE, ZIP, n20 } from '@/content/n20'
+import { LICENSE, MAKERWORLD, THINGIVERSE, ZIP, n20 } from '@/content/n20'
 import { SITE_URL, personRef } from '@/components/Seo'
-import { player, type Player } from '@/components/klann/player'
+import { player } from '@/components/klann/player'
 import '@/styles/n20.css'
 
 /* N20 Mini. The robot is a loop of finished pictures (components/klann/player.ts),
    made with tools/render-n20. */
-
-const VIEWS = ['robot', 'motor', 'print'] as const
-type View = (typeof VIEWS)[number]
 
 /** A picture in light and dark, "%" is the theme. */
 function Still({ name, small, alt, width, height, eager }: { name: string; small?: string; alt: string; width: number; height: number; eager?: boolean }) {
@@ -31,18 +28,11 @@ export default function N20Mini({ lang }: { lang: Lang }) {
   const de = lang === 'de'
   const stage = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const robot = useRef<Player | null>(null)
-  const [view, setView] = useState<View>('robot')
 
   useEffect(() => {
-    const p = player(stage.current!, canvas.current!, 'robot')
-    robot.current = p
+    const p = player(stage.current!, canvas.current!)
     return () => p.stop()
   }, [])
-  const show = (v: View) => {
-    setView(v)
-    robot.current?.view(v)
-  }
 
   const enUrl = `${SITE_URL}/n20_mini`
   const deUrl = `${SITE_URL}/de/n20_mini`
@@ -103,14 +93,9 @@ export default function N20Mini({ lang }: { lang: Lang }) {
         <main>
           <div className="kmFirst">
             <div className="kmStage" ref={stage}>
-              <Still name={`${view}-%-l`} small={`${view}-%-s`} alt={t.stillAlt} width={1440} height={900} eager />
+              <Still name="robot-%-l" small="robot-%-s" alt={t.stillAlt} width={1440} height={900} eager />
               <canvas ref={canvas} hidden aria-hidden="true" />
               <Link className="kmHome" to={de ? '/de' : '/'}>{t.home}</Link>
-            </div>
-            <div className="kmViews">
-              {VIEWS.map((v) => (
-                <button key={v} type="button" aria-pressed={v === view} onClick={() => show(v)}>{t.views[v]}</button>
-              ))}
             </div>
             <div className="kmBand"><div>
               <h1>N20 Mini</h1>
@@ -136,31 +121,20 @@ export default function N20Mini({ lang }: { lang: Lang }) {
             </div>
           </section>
 
-          <section>
-            <h2>{t.buildHead}</h2>
+          <section className="kmPair">
             <ol className="kmSteps">
               {t.steps.map((text, i) => (
                 <li key={text}>
                   <Still name={`step${i + 1}-%`} alt="" width={960} height={720} />
-                  <p>{i + 1}. {text}</p>
+                  <p>{text}</p>
                 </li>
               ))}
             </ol>
-          </section>
-
-          <section className="kmPair">
-            <Still name="drawing-%" alt={t.drawingAlt} width={1600} height={1350} />
             <div>
-              <h2>{t.single}</h2>
-              <ul>
-                {FILES.map(([file, n, nameEn, nameDe]) => (
-                  <li key={file}><a href={`/n20_mini/stl/${file}.stl`} download>{de ? nameDe : nameEn}</a>{n > 1 && `, ${n}×`}</li>
-                ))}
-              </ul>
-              <p><Link to="/klann-linkage">{t.legLink}</Link></p>
+              <Still name="drawing-%" alt={t.drawingAlt} width={1600} height={1350} />
               <p>
-                {t.licence} <a href={LICENSE} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>.{' '}
-                {t.credit} {t.made} <a href="https://www.instagram.com/rappde_" target="_blank" rel="noopener">Instagram</a>.
+                <Link to="/klann-linkage">{t.legLink}</Link>. {t.credit} {t.licence}{' '}
+                <a href={LICENSE} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
               </p>
               <p className="kmWays"><Link to="/impressum">Impressum</Link> <Link to="/datenschutz">{t.privacy}</Link></p>
             </div>

@@ -37,7 +37,7 @@ def loop(job):
     return f'{view}-{theme}-{size}', sum(map(len, data)) // 1024
 
 
-jobs = [(v, t, s) for v in ('robot', 'motor', 'print') for t in ('light', 'dark') for s in 'ls']
+jobs = [(v, t, s) for v in ('robot',) for t in ('light', 'dark') for s in 'ls']
 with ThreadPoolExecutor(8) as pool:
     for name, kb in pool.map(loop, jobs):
         print(name, kb, 'KB')

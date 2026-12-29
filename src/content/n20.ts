@@ -8,23 +8,6 @@ export const THINGIVERSE = 'https://www.thingiverse.com/thing:7460089'
 export const LICENSE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
 export const ZIP = '/n20_mini/n20-mini-stl.zip'
 
-/** file, how many, name EN, name DE */
-export const FILES: [string, number, string, string][] = [
-  ['Foot_P_x2', 2, 'Foot P', 'Fuß P'],
-  ['Foot_Q_x2', 2, 'Foot Q', 'Fuß Q'],
-  ['Coupler_P_x2', 2, 'Coupler P', 'Koppel P'],
-  ['Coupler_Q_x2', 2, 'Coupler Q', 'Koppel Q'],
-  ['Rocker_upper_x4', 4, 'Upper rocker', 'Schwinge oben'],
-  ['Rocker_lower_x4', 4, 'Lower rocker', 'Schwinge unten'],
-  ['Side_wall_x2', 2, 'Side wall', 'Seitenwand'],
-  ['Motor_block_x1', 1, 'Motor block', 'Motorblock'],
-  ['Motor_lid_x1', 1, 'Motor lid', 'Motordeckel'],
-  ['Gear_24T_x1', 1, 'Gear, 24 teeth', 'Zahnrad, 24 Zähne'],
-  ['Pinion_12T_x1', 1, 'Pinion, 12 teeth', 'Ritzel, 12 Zähne'],
-  ['Crankshaft_x1', 1, 'Crankshaft', 'Kurbelwelle'],
-  ['Crank_x1', 1, 'Crank', 'Kurbel'],
-]
-
 const en = {
   title: 'N20 Mini: 3D printed walking robot, Klann linkage, free STL',
   description:
@@ -37,10 +20,8 @@ const en = {
     'Hang one P leg and one Q leg on each side. They share a screw.',
     'Turn it by hand. If it runs free, connect power.',
   ],
-  views: { robot: 'Robot', motor: 'Motor', print: 'Print' },
   stillAlt: 'N20 Mini, a four legged walking robot with a Klann linkage',
   drawingAlt: 'Technical drawing from the side, from the left and from above. 78 mm wide, 54 mm high, two free M3 mounts 22.8 mm apart.',
-  buildHead: 'Building',
   realAlt: 'N20 Mini, a 3D printed walking robot with a Klann linkage, walking across a metal table',
   photoAlt: 'N20 Mini, 3D printed walking robot in speckled white PETG on a metal table',
   legLink: 'How the Klann linkage works',
@@ -52,13 +33,10 @@ const en = {
     ['Material', '48 g PETG. PLA works, I don’t recommend it.'],
     ['Print', '24 parts on one 180 × 180 mm plate, about 5.5 hours'],
     ['Settings', '0.4 mm nozzle, 0.2 mm layers, 4 walls, 40 % gyroid, brim on feet, large gear and crankshaft'],
-    ['Mounts', '22.8 mm apart, for parts up to 5.5 mm thick'],
   ],
   zip: 'Here, as ZIP',
-  single: 'Single parts',
   licence: 'Free to print, change and share, not for sale.',
   credit: 'The leg mechanism was invented by Joe Klann.',
-  made: 'Built one? Show me on',
   home: 'Works',
   privacy: 'Privacy',
 }
@@ -75,10 +53,8 @@ const de: typeof en = {
     'Pro Seite ein P-Bein und ein Q-Bein anhängen. Sie teilen sich eine Schraube.',
     'Von Hand drehen. Läuft alles frei, kommt der Strom.',
   ],
-  views: { robot: 'Roboter', motor: 'Motor', print: 'Druck' },
   stillAlt: 'N20 Mini, ein vierbeiniger Laufroboter mit Klann-Mechanismus',
   drawingAlt: 'Technische Zeichnung von der Seite, von links und von oben. 78 mm breit, 54 mm hoch, zwei freie M3-Plätze mit 22,8 mm Abstand.',
-  buildHead: 'Bauen',
   realAlt: 'N20 Mini, ein Laufroboter aus dem 3D-Drucker mit Klann-Mechanismus, läuft über einen Metalltisch',
   photoAlt: 'N20 Mini, Laufroboter aus dem 3D-Drucker in weiß gesprenkeltem PETG auf einem Metalltisch',
   legLink: 'So funktioniert der Klann-Mechanismus (englisch)',
@@ -90,13 +66,10 @@ const de: typeof en = {
     ['Material', '48 g PETG. PLA geht, empfehle ich nicht.'],
     ['Druck', '24 Teile auf einer Platte von 180 × 180 mm, etwa 5,5 Stunden'],
     ['Werte', 'Düse 0,4 mm, Schichten 0,2 mm, 4 Wände, 40 % Gyroid, Brim an Füßen, großem Zahnrad und Kurbelwelle'],
-    ['Anbauten', '22,8 mm Abstand, Teile bis 5,5 mm dick'],
   ],
   zip: 'Direkt hier, als ZIP',
-  single: 'Einzelne Teile',
   licence: 'Frei zum Drucken, Ändern und Teilen, nicht zum Verkaufen.',
   credit: 'Die Beinmechanik hat Joe Klann erfunden.',
-  made: 'Nachgebaut? Zeig ihn mir auf',
   home: 'Arbeiten',
   privacy: 'Datenschutz',
 }

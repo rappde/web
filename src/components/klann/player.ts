@@ -25,16 +25,13 @@ function split(buf: ArrayBuffer) {
   return list
 }
 
-export interface Player { view(name: string): void; stop(): void }
-
-export function player(stage: HTMLElement, canvas: HTMLCanvasElement, first: string): Player {
+export function player(stage: HTMLElement, canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')
   const dark = matchMedia('(prefers-color-scheme:dark)')
   const small = matchMedia('(max-width:767px)')
   const ac = new AbortController()
   const on = (t: EventTarget, k: string, f: (e: never) => void) => t.addEventListener(k, f as EventListener, { signal: ac.signal })
 
-  let name = first
   let loop: Blob[] = []
   let run = 0 // goes up with every new loop, late pictures of the old one are thrown away
   let pos = 0
@@ -58,7 +55,7 @@ export function player(stage: HTMLElement, canvas: HTMLCanvasElement, first: str
     empty()
     canvas.hidden = true
     if (!ctx || !('createImageBitmap' in window)) return
-    const url = `/n20_mini/${name}-${dark.matches ? 'dark' : 'light'}-${small.matches ? 's' : 'l'}.bin`
+    const url = `/n20_mini/robot-${dark.matches ? 'dark' : 'light'}-${small.matches ? 's' : 'l'}.bin`
     for (let i = 0; i < 3 && mine === run; i++) {
       try {
         const r = await fetch(url, { signal: ac.signal })
@@ -66,7 +63,7 @@ export function player(stage: HTMLElement, canvas: HTMLCanvasElement, first: str
         const list = split(await r.arrayBuffer())
         if (mine === run) {
           loop = list
-          pos = name === 'print' ? FRAMES - 1 : 0
+          pos = 0
         }
         return
       } catch {
@@ -103,8 +100,7 @@ export function player(stage: HTMLElement, canvas: HTMLCanvasElement, first: str
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
     if (!loop.length) return
-    // a print is slow, one bed takes four times as long as a step
-    const move = drag || !going ? 0 : RATE * dt * (name === 'print' ? 0.25 : 1)
+    const move = drag || !going ? 0 : RATE * dt
     if (move) dir = 1
     pos = mod(pos + move, FRAMES)
     const want = Math.floor(pos)
@@ -162,11 +158,6 @@ export function player(stage: HTMLElement, canvas: HTMLCanvasElement, first: str
   load()
 
   return {
-    view(n) {
-      if (n === name) return
-      name = n
-      load()
-    },
     stop() {
       run++
       cancelAnimationFrame(raf)

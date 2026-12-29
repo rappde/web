@@ -1,8 +1,8 @@
 /* /n20_mini. Same frame as the start page: one picture over the full width, the
    name in a wide band, then the facts.
    Three equal columns run through the whole page and everything starts on one of
-   their lines: switches, video and drawing on column 1, download, facts and parts on
-   column 3. The name ends where column 2 ends. */
+   their lines: video and building steps on column 1, download, facts and drawing
+   on column 3. The name ends where column 2 ends. */
 body:has(.km){padding:0}
 .km{--pad:24px;--stage:#ececec;font-size:20px;line-height:28px}
 @media (prefers-color-scheme:dark){ .km{--stage:#000} }
@@ -13,23 +13,18 @@ body:has(.km){padding:0}
 .km picture{display:block}
 .km img{display:block;height:auto}
 .km ul,.km ol{list-style:none;padding:0;margin:0}
-.km h2{font-size:inherit;line-height:inherit}
 
-.kmBand>div,.kmPair,.kmSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--pad)}
+.kmBand>div,.kmPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--pad)}
 .kmBand h1,.kmPair>:first-child{grid-column:span 2}
 
-.kmFirst{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--stage);height:100vh;height:100svh;min-height:520px;max-height:1100px}
+.kmFirst{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--stage);height:100vh;height:100svh;min-height:520px;max-height:1100px}
 .kmStage{position:relative;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .kmStage.grabbing{cursor:grabbing}
 .kmStage img,.kmStage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .kmHome{position:absolute;right:var(--pad);top:var(--pad);padding:10px 16px;background:var(--paper);text-decoration:none}
 .kmHome:hover{background:var(--ink);color:var(--paper)!important}
 
-.kmViews{display:flex;width:calc((100% - 4 * var(--pad)) / 3);margin-left:var(--pad);background:var(--paper)}
-.kmViews button{flex:1;height:48px}
-.kmViews button:hover{text-decoration:underline;text-underline-offset:.2em}
-.kmViews [aria-pressed=true]{background:var(--ink);color:var(--paper);text-decoration:none!important}
-@media (prefers-color-scheme:dark){ .kmViews,.kmHome{box-shadow:0 0 0 1px var(--ink)} }
+@media (prefers-color-scheme:dark){ .kmHome{box-shadow:0 0 0 1px var(--ink)} }
 
 /* The numbers belong to the letters of Endless: capitals .685em high, .042em of
    air left of the N, the name 3.717em wide. line-height .6 puts the baseline on
@@ -47,32 +42,27 @@ body:has(.km){padding:0}
 .kmGet li+li{border-top:1px solid var(--ink)}
 .kmGet a:hover,.kmGet a:focus-visible{background:var(--ink);color:var(--paper)}
 
-.km section{padding:0 var(--pad) 72px}
+.km section{padding:0 var(--pad) var(--pad)}
 .kmPair{align-items:start}
 .km video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#000}
-.km dl,.kmPair h2{margin-top:-5px} /* capitals level with the top of the picture */
+.km dl{margin-top:-5px} /* capitals level with the top of the picture */
 .km dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:16px;padding-bottom:8px}
-.kmPair p{margin-top:28px}
-.kmSteps{row-gap:36px}
-.km h2+.kmSteps{margin-top:16px}
-.kmSteps p{margin-top:12px;padding-right:var(--pad)}
+.kmPair p{margin-top:16px;font-size:16px;line-height:22px}
+.kmSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad)}
+.kmSteps p{margin-top:8px}
 .kmWays{display:flex;gap:24px}
 
 @media (max-width:767px){
   .km{--pad:12px;font-size:18px;line-height:26px}
   .kmFirst{height:auto;min-height:0;max-height:none;display:block}
   .kmStage{aspect-ratio:1}
-  .kmViews{margin:0;width:100%}
-  .kmViews button{height:52px}
-  .kmBand{padding:18px var(--pad) 36px}
+  .kmBand{padding:18px var(--pad) 20px}
   .kmBand>div,.kmPair{grid-template-columns:minmax(0,1fr);row-gap:20px}
   .kmBand h1,.kmPair>:first-child{grid-column:auto}
   .kmBand h1{--w:100cqw}
   .kmGet{font-size:22px;line-height:32px}
   .kmGet ul{position:static;border-top:0}
-  .km section{padding-bottom:44px}
-  .km dl,.kmPair h2{margin-top:0}
-  .kmSteps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
-  .kmSteps p{margin-top:8px;padding:0;font-size:16px;line-height:22px}
-  .kmPair li a{line-height:36px}
+  .km section{padding-bottom:24px}
+  .km dl{margin-top:0}
+  .kmSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
 }
