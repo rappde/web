@@ -67,7 +67,7 @@ export const STAGE: Record<string, string> = {
   'open-ground': '/images/open-ground-objekte.jpg',
   fragmente: '/images/fragmente-plakat.jpg',
   mine: '/images/mine.jpg',
-  'klann-mini': '/images/klann-mini.jpg',
+  'n20-mini': '/images/klann-mini.jpg',
   'photo-unit': '/images/photo-unit.jpg',
   zahnbox: '/images/zahnbox-ordnung.jpg',
   'mosh-unit': '/mosh/v2-melt.jpg',
@@ -163,18 +163,18 @@ export const home: Record<Lang, HomeContent> = {
         ],
       },
       {
-        id: 'klann-mini',
-        label: 'Klann Mini',
-        title: 'Klann Mini',
+        id: 'n20-mini',
+        label: 'N20 Mini',
+        title: 'N20 Mini',
         year: '2026',
-        page: { href: '/klann_mini', label: 'Turn it in 3D and download the files' },
+        page: { href: '/n20_mini', label: 'Make it walk and download the files' },
         desc: [
           P('A walking robot with four legs and one motor. There is no code in it, the shape of the legs makes the steps.'),
           P('I designed it so that anyone with a 3D printer can build it. The files are free.'),
         ],
         gallery: [
-          { src: '/images/klann-mini.jpg', alt: 'Klann Mini: a small four legged walking robot printed in speckled white plastic, standing on a metal table.' },
-          { src: '/klann_mini/underside.jpg', alt: 'The robot held in one hand, seen from below, with the large gear in the middle.' },
+          { src: '/images/klann-mini.jpg', alt: 'N20 Mini: a small four legged walking robot printed in speckled white plastic, standing on a metal table.' },
+          { src: '/n20_mini/underside.jpg', alt: 'The robot held in one hand, seen from below, with the large gear in the middle.' },
         ],
       },
       {
@@ -452,18 +452,18 @@ export const home: Record<Lang, HomeContent> = {
         ],
       },
       {
-        id: 'klann-mini',
-        label: 'Klann Mini',
-        title: 'Klann Mini',
+        id: 'n20-mini',
+        label: 'N20 Mini',
+        title: 'N20 Mini',
         year: '2026',
-        page: { href: '/de/klann_mini', label: 'In 3D drehen und Dateien laden' },
+        page: { href: '/de/n20_mini', label: 'Laufen lassen und Dateien laden' },
         desc: [
           P('Ein Laufroboter mit vier Beinen und einem Motor. Er hat keinen Code, die Schritte entstehen durch die Form der Beine.'),
           P('Ich habe ihn so gebaut, dass ihn jeder mit einem 3D-Drucker nachbauen kann. Die Dateien sind gratis.'),
         ],
         gallery: [
-          { src: '/images/klann-mini.jpg', alt: 'Klann Mini: ein kleiner vierbeiniger Laufroboter aus weiß gesprenkeltem Kunststoff auf einem Metalltisch.' },
-          { src: '/klann_mini/underside.jpg', alt: 'Der Roboter in einer Hand, von unten gesehen, in der Mitte das große Zahnrad.' },
+          { src: '/images/klann-mini.jpg', alt: 'N20 Mini: ein kleiner vierbeiniger Laufroboter aus weiß gesprenkeltem Kunststoff auf einem Metalltisch.' },
+          { src: '/n20_mini/underside.jpg', alt: 'Der Roboter in einer Hand, von unten gesehen, in der Mitte das große Zahnrad.' },
         ],
       },
       {

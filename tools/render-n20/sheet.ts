@@ -88,8 +88,8 @@ export function sheet(renderer: THREE.WebGLRenderer, geo: Record<string, THREE.B
       ;(lines[0].material as THREE.LineBasicMaterial).color.set(film.value ? 0 : 0xffffff)
       labels.forEach((l) => (l.text = ''))
     },
-    render(world: THREE.Scene, parts: Parts, hull: THREE.Material, W: number, H: number, tall: boolean) {
-      const box = tall ? { x: 8, y: 60, w: W - 16, h: H - 240 } : { x: 24, y: 24, w: W - 48, h: H - 160 }
+    render(world: THREE.Scene, parts: Parts, hull: THREE.Material, W: number, H: number) {
+      const box = { x: 12, y: 8, w: W - 24, h: H - 16 }
       const s = Math.min(box.w / 226, box.h / 186) // pixels per mm
       const x0 = box.x + (box.w - 226 * s) / 2 + 74 * s
       const x1 = x0 + 110 * s
@@ -167,7 +167,7 @@ export function sheet(renderer: THREE.WebGLRenderer, geo: Record<string, THREE.B
       write(0, String(Math.round(hi - lo)), [x0 + ((lo + hi) / 2) * s, y0 + 15 * s])
       write(1, String(WIDTH), [x1, y0 + 15 * s])
       write(2, String(Math.round(top)), [hx, (y0 + hy) / 2])
-      write(3, document.documentElement.lang === 'de' ? '22,8' : '22.8', [x0 + 11.4 * s + 46, my])
+      write(3, '22.8', [x0 + 11.4 * s + 46, my])
       Object.assign(page, { left: 0, right: W, top: 0, bottom: H })
       page.updateProjectionMatrix()
       renderer.render(flat, page)

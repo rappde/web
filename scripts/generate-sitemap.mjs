@@ -23,10 +23,10 @@ const pages = [
   { loc: '/de/photo_unit', source: 'src/content/home.ts', en: '/photo_unit', de: '/de/photo_unit' },
   { loc: '/zahnbox/', source: 'public/zahnbox/index.html', en: '/zahnbox/', de: '/de/zahnbox/' },
   { loc: '/de/zahnbox/', source: 'public/de/zahnbox/index.html', en: '/zahnbox/', de: '/de/zahnbox/' },
-  { loc: '/klann_mini', source: 'src/content/klann.ts', en: '/klann_mini', de: '/de/klann_mini', images: ['/klann_mini/robot.jpg', '/klann_mini/top.jpg', '/klann_mini/underside.jpg', '/klann_mini/og.jpg'] },
-  { loc: '/de/klann_mini', source: 'src/content/klann.ts', en: '/klann_mini', de: '/de/klann_mini', images: ['/klann_mini/robot.jpg', '/klann_mini/top.jpg', '/klann_mini/underside.jpg', '/klann_mini/og.jpg'] },
+  { loc: '/n20_mini', source: 'src/content/n20.ts', en: '/n20_mini', de: '/de/n20_mini', images: ['/n20_mini/robot.jpg', '/n20_mini/top.jpg', '/n20_mini/underside.jpg', '/n20_mini/og.jpg'] },
+  { loc: '/de/n20_mini', source: 'src/content/n20.ts', en: '/n20_mini', de: '/de/n20_mini', images: ['/n20_mini/robot.jpg', '/n20_mini/top.jpg', '/n20_mini/underside.jpg', '/n20_mini/og.jpg'] },
   // EN only
-  { loc: '/klann-linkage', source: 'src/content/klann-linkage.ts', en: '/klann-linkage', images: ['/klann_mini/linkage-poster.jpg', '/klann_mini/robot.jpg'] },
+  { loc: '/klann-linkage', source: 'src/content/klann-linkage.ts', en: '/klann-linkage', images: ['/n20_mini/linkage-poster.jpg', '/n20_mini/robot.jpg'] },
   { loc: '/datamoshing', source: 'src/content/datamoshing.ts', en: '/datamoshing' },
   { loc: '/how-to-datamosh', source: 'src/content/datamoshing.ts', en: '/how-to-datamosh' },
   { loc: '/datamoshing-tools', source: 'src/content/datamoshing.ts', en: '/datamoshing-tools' },

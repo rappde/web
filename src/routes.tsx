@@ -10,7 +10,7 @@ import Impressum from './pages/Impressum'
 import Datenschutz from './pages/Datenschutz'
 import Tools from './pages/Tools'
 import PhotoUnit from './pages/PhotoUnit'
-import KlannMini from './pages/KlannMini'
+import N20Mini from './pages/N20Mini'
 import KlannLinkage from './pages/KlannLinkage'
 import Ausstellung from './pages/Ausstellung'
 import NotFound from './pages/NotFound'
@@ -31,8 +31,8 @@ export const routes: RouteRecord[] = [
       { path: '/de/mosh_unit', element: <MoshUnit lang="de" />, entry: 'src/pages/MoshUnit.tsx' },
       { path: '/photo_unit', element: <PhotoUnit lang="en" />, entry: 'src/pages/PhotoUnit.tsx' },
       { path: '/de/photo_unit', element: <PhotoUnit lang="de" />, entry: 'src/pages/PhotoUnit.tsx' },
-      { path: '/klann_mini', element: <KlannMini lang="en" />, entry: 'src/pages/KlannMini.tsx' },
-      { path: '/de/klann_mini', element: <KlannMini lang="de" />, entry: 'src/pages/KlannMini.tsx' },
+      { path: '/n20_mini', element: <N20Mini lang="en" />, entry: 'src/pages/N20Mini.tsx' },
+      { path: '/de/n20_mini', element: <N20Mini lang="de" />, entry: 'src/pages/N20Mini.tsx' },
       { path: '/klann-linkage', element: <KlannLinkage />, entry: 'src/pages/KlannLinkage.tsx' },
       // datamoshing articles, English only
       { path: '/datamoshing', element: <Datamoshing />, entry: 'src/pages/Datamoshing.tsx' },

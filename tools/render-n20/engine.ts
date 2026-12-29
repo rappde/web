@@ -1,27 +1,25 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { G, YM, LEGS, PLAIN, leg, legAngle, rest, travel, type P2, type Pose } from './linkage'
+import { G, YM, LEGS, PLAIN, leg, legAngle, rest, type P2 } from '../../src/components/klann/linkage'
 import { clip, drawMaterial, film, printMaterial, xrayMaterial } from './materials'
 import { sheet } from './sheet'
 
-/* One canvas over the whole page. Every section with data-stage is a window
-   into the same 3D space, seen through the same camera, each with its own look.
-   Everything that moves hangs on one number: the angle of the motor. */
+/* Renders the robot of /n20_mini to still frames. Runs only here, never on the
+   website: phones get finished pictures. See README.md. */
 
 type Look = 'walk' | 'xray' | 'draw' | 'print' | 'build'
-interface Cam { az: number; el: number; dist: number; z: number; ox: number; oy: number }
+interface Cam { az: number; el: number; dist: number; z: number }
 interface MeshHead { o: number; n: number; i: number; nv: number; ni: number; lo: number[]; hi: number[] }
 interface PrintHead { bed: number; rot: Record<string, number>; place: [string, number, number, number][] }
 
 const TAU = Math.PI * 2
 const RED = 0xf5220b
-const CAMS: Record<Look, { wide: Cam; tall: Cam }> = {
-  walk: { wide: { az: 34, el: 13, dist: 270, z: 27, ox: 0, oy: 0.06 }, tall: { az: 38, el: 20, dist: 520, z: 30, ox: 0, oy: 0.05 } },
-  xray: { wide: { az: -34, el: 16, dist: 250, z: 24, ox: 0, oy: 0.06 }, tall: { az: -32, el: 18, dist: 520, z: 28, ox: 0, oy: 0.05 } },
-  // the drawing has its own flat views, this only leads the camera there
-  draw: { wide: { az: 0, el: 5, dist: 300, z: 26, ox: 0, oy: 0.1 }, tall: { az: 0, el: 9, dist: 640, z: 26, ox: 0, oy: 0.1 } },
-  print: { wide: { az: 30, el: 38, dist: 490, z: 14, ox: 0, oy: 0.07 }, tall: { az: 30, el: 42, dist: 980, z: 12, ox: 0, oy: 0.05 } },
-  build: { wide: { az: 35, el: 18, dist: 430, z: 34, ox: 0, oy: 0.05 }, tall: { az: 38, el: 20, dist: 800, z: 34, ox: 0, oy: 0.05 } },
+const CAMS: Record<Look, Cam> = {
+  walk: { az: 34, el: 13, dist: 250, z: 25 },
+  xray: { az: 34, el: 13, dist: 250, z: 25 },
+  draw: { az: 0, el: 5, dist: 300, z: 26 },
+  print: { az: 30, el: 38, dist: 625, z: 4 },
+  build: { az: 35, el: 18, dist: 430, z: 30 },
 }
 
 const M = () => new THREE.Matrix4()
@@ -42,12 +40,12 @@ const LEFT = M().set(-1, 0, 0, 0, 0, -1, 0, 2 * YM, 0, 0, 1, 0, 0, 0, 0, 1)
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4))
 const mod = (a: number, n: number) => ((a % n) + n) % n
 
-export interface Engine { stop(): void }
+export interface Shot { look: Look; dark: boolean; turn?: number; build?: number; print?: number; dist?: number; w: number; h: number; ratio: number }
 
-export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): Promise<Engine> {
+export async function studio(canvas: HTMLCanvasElement) {
   const [head, buf] = await Promise.all([
-    fetch('/klann_mini/klann.json').then((r) => r.json()),
-    fetch('/klann_mini/klann.bin').then((r) => r.arrayBuffer()),
+    fetch('/klann.json').then((r) => r.json()),
+    fetch('/klann.bin').then((r) => r.arrayBuffer()),
   ])
   const printHead = head._print as PrintHead
   const geo: Record<string, THREE.BufferGeometry> = {}
@@ -109,7 +107,7 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
     s.add(ground)
     // dark mode: a pool of light, otherwise the shadow has nothing to fall on
     const pool = new THREE.Mesh(
-      new THREE.PlaneGeometry(range * 4, range * 4).translate(0, 0, -0.2),
+      new THREE.PlaneGeometry(range * 1.7, range * 1.7).translate(0, 0, -0.2),
       new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -231,21 +229,6 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
   const nutHotI = inst(geo.nut, look3.hot, nuts.length)
   const driveX = xrayMaterial(0xff2408, 0.02, 0.3)
 
-  /* centimetre marks on the ground, so you can count the steps */
-  const ticks = new THREE.Group()
-  {
-    const p: number[] = []
-    for (let i = -40; i <= 40; i++) p.push(i * 10, -42, 0.1, i * 10, i % 5 ? -47 : -54, 0.1)
-    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p, 3))
-    ticks.add(new THREE.LineSegments(g, new THREE.ShaderMaterial({
-      transparent: true,
-      uniforms: { uFilm: film },
-      vertexShader: 'varying float vX; void main(){ vec4 w=modelMatrix*vec4(position,1.); vX=w.x; gl_Position=projectionMatrix*viewMatrix*w; }',
-      fragmentShader: 'uniform float uFilm; varying float vX; void main(){ float a=.6*smoothstep(115.,70.,abs(vX)); gl_FragColor=vec4(vec3(1.-uFilm),a); }',
-    })))
-    world.add(ticks)
-  }
-
   /* technical drawing: three flat views of the walking robot */
   const drawing = sheet(renderer, geo)
 
@@ -290,25 +273,9 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
   nozzle.children.forEach((c) => withAo((c as THREE.Mesh).geometry))
   plate.s.add(nozzle)
 
-  /* ---------- state ---------- */
-  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches
-  let rpm = reduce ? 0 : 60
-  let speed = 0 // follows rpm with the inertia of a small motor
-  let th = 2.2 // crank angle
-  let dist = 0
-  let printP = 9
-  let buildP = 0.2
-  let pose: Pose = rest(th, PLAIN)!
-  let slope = { x: pose.slopeX, y: pose.slopeY, z: pose.z }
-  const orbit = { az: 0, el: 0 }
-  let calm = 0
-
-  const sections = [...root.querySelectorAll<HTMLElement>('[data-stage]')].map((el) => ({ el, look: el.dataset.stage as Look }))
-  const live: Record<string, HTMLElement[]> = {}
-  root.querySelectorAll<HTMLElement>('[data-live]').forEach((el) => (live[el.dataset.live!] ??= []).push(el))
-  const say = (k: string, v: string) => live[k]?.forEach((el) => el.textContent !== v && (el.textContent = v))
-  const lang = root.lang === 'de' ? 'de' : 'en'
-  const num = (v: number, d = 0) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d })
+  let th = 0
+  let printP = 0
+  let buildP = 0
 
   /* the ground plane of the body, tilted so that the feet stand */
   function bodyMatrix(p: { x: number; y: number; z: number }) {
@@ -340,21 +307,6 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
       set(`ko${i}`, LEGS[i].q ? ko.multiply(MIR) : ko)
     }
     return true
-  }
-
-  /* turn the crank */
-  function crankBy(d: number) {
-    const n = Math.max(1, Math.ceil(Math.abs(d) / 0.05))
-    let moved = 0
-    for (let i = 0; i < n; i++) {
-      const p = rest(th + d / n, PLAIN)
-      if (!p) break
-      moved += travel(pose, p)
-      pose = p
-      th += d / n
-    }
-    dist += moved
-    return moved
   }
 
   /* where a screw sits right now. "*" ignores the mirrored coupler */
@@ -411,277 +363,53 @@ export async function startKlann(root: HTMLElement, canvas: HTMLCanvasElement): 
     const dark = look === 'xray' || look === 'draw'
     ground.visible = !dark
     pool.visible = !dark && !film.value
-    ticks.visible = look === 'xray'
-    ticks.position.x = -mod(dist, 50)
   }
 
-  /* ---------- controls ---------- */
-  const ac = new AbortController()
-  const on = <K extends keyof WindowEventMap>(t: EventTarget, k: K, f: (e: WindowEventMap[K]) => void, o?: AddEventListenerOptions) =>
-    t.addEventListener(k, f as EventListener, { signal: ac.signal, ...o })
-
-  const throttle = root.querySelector<HTMLInputElement>('[data-throttle]')
-  const setRpm = (v: number) => {
-    rpm = Math.abs(v) < 8 ? 0 : v
-    if (throttle) {
-      throttle.value = String(rpm)
-      throttle.style.setProperty('--at', `${((rpm + 300) / 600) * 100}%`)
-    }
-    say('rpm', num(rpm))
-    root.querySelectorAll<HTMLElement>('[data-stopgo]').forEach((b) => (b.dataset.on = rpm ? '1' : ''))
-  }
-  if (throttle) on(throttle, 'input', () => setRpm(+throttle.value))
-  let lastRpm = 60
-  root.querySelectorAll<HTMLElement>('[data-stopgo]').forEach((b) =>
-    on(b, 'click', () => {
-      if (rpm) lastRpm = rpm
-      setRpm(rpm ? 0 : lastRpm)
-    }),
-  )
-  setRpm(rpm)
-
-  /* the box at the bottom: one sentence per station, arrows go to the next one */
-  const line = root.querySelector<HTMLElement>('[data-line]')
-  const steps: string[] = JSON.parse(line?.dataset.steps ?? '[]')
-  const arrows = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')]
-  let station = 0
-  const goTo = (i: number) => {
-    const b = sections[Math.max(0, Math.min(sections.length - 1, i))].el.getBoundingClientRect()
-    scrollTo({ top: scrollY + b.top + (b.height - H) / 2, behavior: reduce ? 'auto' : 'smooth' })
-  }
-  arrows.forEach((b) => on(b, 'click', () => goTo(station + +b.dataset.go!)))
-
-  let drag: { x: number; y: number; id: number } | null = null
-  on(root, 'pointerdown', (e) => {
-    const t = e.target as Element
-    if (e.button || !t.closest('[data-stage]') || t.closest('a,button,input,label')) return
-    drag = { x: e.clientX, y: e.clientY, id: e.pointerId }
-  })
-  on(window, 'pointermove', (e) => {
-    if (!drag || e.pointerId !== drag.id) return
-    orbit.az -= (e.clientX - drag.x) * 0.35
-    if (e.pointerType === 'mouse') orbit.el = Math.max(-30, Math.min(60, orbit.el + (e.clientY - drag.y) * 0.25))
-    drag.x = e.clientX
-    drag.y = e.clientY
-    root.classList.add('grabbing')
-    calm = 0
-  })
-  const release = () => {
-    drag = null
-    root.classList.remove('grabbing')
-  }
-  on(window, 'pointerup', release)
-  on(window, 'pointercancel', release)
-
-  /* light or dark, like the rest of the site */
-  const darkMode = matchMedia('(prefers-color-scheme:dark)')
-  const theme = () => {
-    film.value = darkMode.matches ? 0 : 1
-    pools.forEach((p) => (p.visible = darkMode.matches))
-    ink.color.set(darkMode.matches ? 0xffffff : 0)
+  /** One picture. `turn`: 0 to 1 is one full turn of the crank, the loop closes. */
+  return function shoot({ look, dark, turn = 0, build = 0, print = 0, dist, w, h, ratio }: Shot) {
+    film.value = dark ? 0 : 1
+    pools.forEach((p) => (p.visible = dark))
+    ink.color.set(dark ? 0xffffff : 0)
     drawing.theme()
-  }
-  darkMode.addEventListener('change', theme, { signal: ac.signal })
-  theme()
-
-  /* scrolling turns the axle too: down is forward, up is backward */
-  let lastY = scrollY
-  let scrolled = 0
-  on(window, 'scroll', () => {
-    if (!reduce) scrolled += Math.max(-1, Math.min(1, (scrollY - lastY) / innerHeight)) * TAU * 0.9
-    lastY = scrollY
-  }, { passive: true })
-
-  /* real motor recording, pitch follows the speed */
-  let audio: { ctx: AudioContext; src: AudioBufferSourceNode; gain: GainNode } | null = null
-  const soundBtn = root.querySelector<HTMLElement>('[data-sound]')
-  let sound = false
-  if (soundBtn)
-    on(soundBtn, 'click', async () => {
-      sound = !sound
-      soundBtn.setAttribute('aria-pressed', String(sound))
-      if (sound && !audio) {
-        const ctx = new AudioContext()
-        const data = await fetch('/klann_mini/motor.mp3').then((r) => r.arrayBuffer())
-        const src = ctx.createBufferSource()
-        src.buffer = await ctx.decodeAudioData(data)
-        src.loop = true
-        src.loopStart = 0.2
-        src.loopEnd = src.buffer.duration - 0.2
-        const gain = ctx.createGain()
-        gain.gain.value = 0
-        src.connect(gain).connect(ctx.destination)
-        src.start()
-        audio = { ctx, src, gain }
-      }
-    })
-
-  /* ---------- frame ---------- */
-  let W = 0
-  let H = 0
-  let sharp = matchMedia('(max-width:799px)').matches ? 1.75 : 2
-  let slow = 0
-  const size = () => {
-    W = document.documentElement.clientWidth
-    H = canvas.clientHeight
-    renderer.setPixelRatio(Math.min(devicePixelRatio, sharp))
-    renderer.setSize(W, H, false)
-  }
-  const ro = new ResizeObserver(size)
-  ro.observe(root)
-  on(window, 'resize', size)
-  size()
-
-  const camNow: Cam = { ...CAMS[sections[0].look].wide }
-  function lens(rects: DOMRect[]) {
-    const tall = W / H < 0.9
-    const mid = H / 2
-    // position of the screen centre in the list of sections, with a rest on each
-    let at = 0
-    for (let i = 0; i < rects.length; i++) if (rects[i].top <= mid) at = i
-    const r = rects[at]
-    const nxt = rects[at + 1]
-    let t = 0
-    if (nxt && nxt.top - r.bottom < 4) {
-      const into = (mid - r.top) / r.height
-      t = Math.max(0, (into - 0.72) / 0.28) * 0.5
-    }
-    let from = at
-    let to = Math.min(at + 1, rects.length - 1)
-    const prev = rects[at - 1]
-    if (prev && r.top - prev.bottom < 4) {
-      const into = (mid - r.top) / r.height
-      if (into < 0.28) {
-        from = at - 1
-        to = at
-        t = 0.5 + (into / 0.28) * 0.5
-      }
-    }
-    const k = t * t * (3 - 2 * t)
-    const a = CAMS[sections[from].look][tall ? 'tall' : 'wide']
-    const b = CAMS[sections[to].look][tall ? 'tall' : 'wide']
-    for (const key of Object.keys(camNow) as (keyof Cam)[]) camNow[key] = a[key] + (b[key] - a[key]) * k
-    // narrow windows step back so the robot always fits
-    const fit = tall ? Math.max(1, 0.46 / (W / H)) : Math.max(1, 1.45 / (W / H))
-    const az = THREE.MathUtils.degToRad(camNow.az + orbit.az)
-    const el = THREE.MathUtils.degToRad(Math.max(2, Math.min(85, camNow.el + orbit.el)))
-    const d = camNow.dist * fit
-    camera.position.set(Math.sin(az) * Math.cos(el) * d, -Math.cos(az) * Math.cos(el) * d, camNow.z + Math.sin(el) * d)
-    camera.lookAt(0, 0, camNow.z)
-    camera.aspect = W / H
-    camera.setViewOffset(W, H, -camNow.ox * W, camNow.oy * H, W, H)
-    camera.updateMatrixWorld()
-  }
-
-  let raf = 0
-  let last = performance.now()
-  let said = 0
-  const dbg = window as unknown as { __klann?: unknown }
-  function frame(now: number) {
-    raf = requestAnimationFrame(frame)
-    const dt = Math.min(0.05, (now - last) / 1000)
-    last = now
-    // weak graphics chip: fewer pixels, then no shadows, always smooth
-    slow = dt > 0.028 && !document.hidden ? slow + 1 : Math.max(0, slow - 2)
-    if (slow > 45 && sharp > 0.8) {
-      slow = 0
-      sharp = Math.min(sharp, devicePixelRatio) * 0.75
-      if (sharp < 1) renderer.shadowMap.enabled = false
-      size()
-    }
-    const rects = sections.map((s) => s.el.getBoundingClientRect())
-    const seen = rects.map((r) => r.bottom > 0 && r.top < H)
-    speed += (rpm - speed) * Math.min(1, dt * 6)
-    if (Math.abs(rpm - speed) < 2) speed = rpm
-    if (audio) {
-      const want = sound && !document.hidden ? Math.min(0.5, Math.abs(speed) / 160) : 0
-      audio.gain.gain.setTargetAtTime(want, audio.ctx.currentTime, 0.06)
-      audio.src.playbackRate.setTargetAtTime(0.35 + Math.abs(speed) / 110, audio.ctx.currentTime, 0.06)
-    }
-    if (!seen.some(Boolean)) {
-      scrolled = 0
-      if (canvas.dataset.empty !== '1') {
-        renderer.setScissorTest(false)
-        renderer.clear()
-        canvas.dataset.empty = '1'
-      }
-      return
-    }
-    canvas.dataset.empty = ''
-
-    // the one input: motor angle, geared 2:1 down to the crank
-    const s = scrolled * Math.min(1, dt * 12)
-    scrolled -= s
-    const turn = (speed / 2 / 60) * TAU * dt + s
-    const shown = (l: Look) => sections.some((x, i) => x.look === l && seen[i])
-    if (turn) crankBy(turn)
-    const motor = (turn / TAU) * 2
-    if (shown('print')) printP += motor * 1.5
-    if (shown('build')) buildP = mod(buildP + motor * 0.16, 8.5)
-    if (!drag && (calm += dt) > 2.5) {
-      orbit.az -= Math.sign(orbit.az) * Math.min(Math.abs(orbit.az), Math.abs(orbit.az) * dt * 1.2 + 0.01)
-      orbit.el *= 1 - Math.min(1, dt * 1.2)
-    }
-    orbit.az = mod(orbit.az + 180, 360) - 180
-
-    const k = Math.min(1, dt * 25)
-    slope = { x: slope.x + (pose.slopeX - slope.x) * k, y: slope.y + (pose.slopeY - slope.y) * k, z: slope.z + (pose.z - slope.z) * k }
-    const body = bodyMatrix(slope)
-
-    lens(rects)
-    renderer.setScissorTest(false)
+    renderer.setClearColor(dark ? 0x000000 : 0xececeb, 1)
+    renderer.setPixelRatio(ratio)
+    renderer.setSize(w, h, false)
     renderer.clear()
-    renderer.setScissorTest(true)
-    sections.forEach(({ look }, i) => {
-      if (!seen[i]) return
-      const top = Math.max(0, rects[i].top)
-      const bottom = Math.min(H, rects[i].bottom)
-      renderer.setScissor(0, H - bottom, W, bottom - top)
-      if (look === 'print') {
-        const span = topZ + 14
-        const h = Math.min(topZ + 0.3, mod(printP, span) + 0.2)
-        clip.value = h
-        const open = onBed.filter((o) => o.top > h)
-        const c = open.length ? open[Math.floor(mod(printP * 3, open.length))] : { x: 80, y: 80 }
-        const w = printP * 60
-        nozzle.position.lerp(new THREE.Vector3(c.x + Math.sin(w) * 6, c.y + Math.cos(w * 0.31) * 6, h + (open.length ? 0.2 : 18)), 0.35)
-        renderer.render(plate.s, camera)
-      } else {
-        const angle = look === 'build' ? Math.PI + Math.max(0, buildP - 5) * TAU * 1.5 : th
-        let bodyNow = body
-        if (look === 'build') {
-          const r = rest(angle, PLAIN)
-          if (r) bodyNow = bodyMatrix({ x: r.slopeX, y: r.slopeY, z: r.z })
-        }
-        links(angle, bodyNow)
-        dress(look, bodyNow)
-        if (look === 'draw') {
-          drawing.render(world, parts, look3.hull, W, H, W / H < 0.9)
-        } else renderer.render(world, camera)
+    th = turn * TAU
+    buildP = build
+    printP = print * (topZ + 14)
+
+    const cam = { ...CAMS[look] }
+    if (dist) cam.dist = dist
+    const az = THREE.MathUtils.degToRad(cam.az)
+    const el = THREE.MathUtils.degToRad(cam.el)
+    camera.position.set(Math.sin(az) * Math.cos(el) * cam.dist, -Math.cos(az) * Math.cos(el) * cam.dist, cam.z + Math.sin(el) * cam.dist)
+    camera.lookAt(0, 0, cam.z)
+    camera.aspect = w / h
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+
+    if (look === 'print') {
+      const at = Math.min(topZ + 0.3, printP + 0.2)
+      clip.value = at
+      const open = onBed.filter((o) => o.top > at)
+      const c = open.length ? open[Math.floor(mod(printP * 3, open.length))] : { x: 80, y: 80 }
+      nozzle.position.set(c.x, c.y, at + (open.length ? 0.2 : 18))
+      nozzle.visible = open.length > 0
+      renderer.render(plate.s, camera)
+    } else {
+      const angle = look === 'build' ? Math.PI : th
+      const r = rest(angle, PLAIN)!
+      const body = bodyMatrix({ x: r.slopeX, y: r.slopeY, z: r.z })
+      links(angle, body)
+      dress(look, body)
+      // twice: screws are instanced and three.js uploads their places one render late
+      for (let k = 0; k < 2; k++) {
+        renderer.clear()
+        if (look === 'draw') drawing.render(world, parts, look3.hull, w, h)
+        else renderer.render(world, camera)
       }
-    })
-
-    if (now - said > 120) {
-      said = now
-      station = Math.max(0, rects.filter((r) => r.top <= H / 2).length - 1)
-      const { el, look } = sections[station]
-      const text = look === 'build' ? steps[Math.min(5, Math.floor(buildP))] : el.dataset.say!
-      if (line && line.textContent !== text) line.textContent = text
-      arrows.forEach((b) => (b.disabled = b.dataset.go === '-1' ? station === 0 : station === sections.length - 1))
     }
-  }
-  if (location.hostname === 'localhost') dbg.__klann = { set: (o: { build?: number; print?: number }) => { buildP = o.build ?? buildP; printP = o.print ?? printP }, renderer, get dist() { return dist }, get th() { return th } }
-  raf = requestAnimationFrame(frame)
-  root.dataset.ready = '1'
-
-  return {
-    stop() {
-      cancelAnimationFrame(raf)
-      ac.abort()
-      ro.disconnect()
-      audio?.ctx.close()
-      renderer.dispose()
-      Object.values(geo).forEach((g) => g.dispose())
-    },
+    return new Promise<Blob>((ok) => canvas.toBlob((b) => ok(b!), 'image/png'))
   }
 }

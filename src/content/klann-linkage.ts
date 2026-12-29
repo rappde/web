@@ -1,5 +1,5 @@
 import type { GeoPageContent } from './datamoshing'
-import { MAKERWORLD, THINGIVERSE } from './klann'
+import { MAKERWORLD, THINGIVERSE } from './n20'
 
 /* /klann-linkage, English only. Numbers come from components/klann/linkage.ts,
    the same geometry as the printed parts. */
@@ -8,7 +8,7 @@ const DATE = '2026-12-29T00:00:00+01:00'
 
 export const klannLinkage: GeoPageContent = {
   path: '/klann-linkage',
-  image: '/klann_mini/og.jpg',
+  image: '/n20_mini/og.jpg',
   headline: 'Klann linkage: how the walking mechanism works, dimensions and a robot to print',
   meta: {
     title: 'Klann linkage: how the walking mechanism works, dimensions, STL',
@@ -25,7 +25,7 @@ export const klannLinkage: GeoPageContent = {
   dateModified: DATE,
   breadcrumb: [
     { name: 'Home', path: '/' },
-    { name: 'Klann Mini', path: '/klann_mini' },
+    { name: 'N20 Mini', path: '/n20_mini' },
     { name: 'Klann linkage', path: '/klann-linkage' },
   ],
   sections: [
@@ -45,14 +45,14 @@ export const klannLinkage: GeoPageContent = {
           ],
         },
         { kind: 'p', text: 'Each leg is in the air for about half of the turn. A second leg, half a turn behind, carries the robot during that time. That is why Klann walkers have their legs in pairs.' },
-        { kind: 'image', src: '/klann_mini/linkage-poster.jpg', alt: 'Klann linkage on a 3D printed robot, seen from the side: two legs share one crank in the middle', width: 1080, height: 720 },
+        { kind: 'image', src: '/n20_mini/linkage-poster.jpg', alt: 'Klann linkage on a 3D printed robot, seen from the side: two legs share one crank in the middle', width: 1080, height: 720 },
       ],
     },
     {
       id: 'dimensions',
       heading: 'Klann linkage dimensions that walk',
       blocks: [
-        { kind: 'p', text: 'These are the joint distances of the Klann Mini, a robot that is printed and walks. The numbers belong to the drawing above. Scale all of them by the same factor for a bigger leg.' },
+        { kind: 'p', text: 'These are the joint distances of the N20 Mini, a robot that is printed and walks. The numbers belong to the drawing above. Scale all of them by the same factor for a bigger leg.' },
         { kind: 'table', table: { rowHeader: true, head: ['Link', 'Length in mm', 'Relative to the crank'], rows: [['Crank', '7.0', '1.00'],['Lower rocker', '9.4', '1.34'],['Upper rocker', '14.3', '2.04'],['Coupler, crank to bend', '16.1', '2.30'],['Coupler, bend to foot joint', '11.6', '1.66'],['Foot, coupler joint to top joint', '23.4', '3.34'],['Foot, coupler joint to tip', '20.4', '2.91']] } },
         { kind: 'p', text: 'The two fixed points sit in the frame. Seen from the crank axle, with the leg pointing to the left, they are here:' },
         {
@@ -73,12 +73,12 @@ export const klannLinkage: GeoPageContent = {
       id: 'build',
       heading: 'Build a walking robot with one motor',
       blocks: [
-        { kind: 'image', src: '/klann_mini/robot.jpg', alt: '3D printed four legged walking robot with a Klann linkage and one N20 motor', width: 1600, height: 1067 },
-        { kind: 'p', text: 'The Klann Mini is a four legged walker about 94 × 78 × 55 mm in size. It needs one N20 gear motor, 29 M3 screws, 26 nuts and 48 g of PETG, and it prints without supports. The lid has two free M3 mounts for your own parts. The STL files are free.' },
+        { kind: 'image', src: '/n20_mini/robot.jpg', alt: '3D printed four legged walking robot with a Klann linkage and one N20 motor', width: 1600, height: 1067 },
+        { kind: 'p', text: 'The N20 Mini is a four legged walker about 94 × 78 × 55 mm in size. It needs one N20 gear motor, 29 M3 screws, 26 nuts and 48 g of PETG, and it prints without supports. The lid has two free M3 mounts for your own parts. The STL files are free.' },
         {
           kind: 'links',
           links: [
-            { label: 'Klann Mini', href: '/klann_mini', note: 'Free STL files, 3D view and assembly.' },
+            { label: 'N20 Mini', href: '/n20_mini', note: 'Free STL files and assembly.' },
             { label: 'MakerWorld', href: MAKERWORLD, note: 'The same model on MakerWorld.' },
             { label: 'Thingiverse', href: THINGIVERSE, note: 'The same model on Thingiverse.' },
           ],
@@ -119,13 +119,13 @@ export const klannLinkage: GeoPageContent = {
     },
   ],
   faq: [
-    { q: 'How many legs does a Klann walker need?', a: 'The Klann Mini walks on four. That works because every foot is a wide bar that reaches under the belly, so the robot never tips over while two legs are in the air. With small round feet it would need more legs.' },
-    { q: 'Can one motor drive all the legs?', a: 'Yes. In the Klann Mini one N20 motor turns one crankshaft, and two legs share each crank. The two cranks point in opposite directions.' },
+    { q: 'How many legs does a Klann walker need?', a: 'The N20 Mini walks on four. That works because every foot is a wide bar that reaches under the belly, so the robot never tips over while two legs are in the air. With small round feet it would need more legs.' },
+    { q: 'Can one motor drive all the legs?', a: 'Yes. In the N20 Mini one N20 motor turns one crankshaft, and two legs share each crank. The two cranks point in opposite directions.' },
     { q: 'Can a robot with one motor steer?', a: 'No. It walks forward and backward. For turning you need a second motor, so that left and right can run at different speeds.' },
     { q: 'Is the Klann linkage patented?', a: 'It was. US patent 6,260,862 was granted in 2001 and has expired. This is not legal advice.' },
   ],
   related: [
-    { label: 'Klann Mini', href: '/klann_mini', note: 'The robot in 3D, with all files.' },
+    { label: 'N20 Mini', href: '/n20_mini', note: 'The robot, with all files.' },
     { label: 'mine', href: '/#mine', note: 'A bigger walking robot that won two awards.' },
   ],
 }
