@@ -43,7 +43,6 @@ const en = {
   buildHead: 'Building',
   realAlt: 'N20 Mini, a 3D printed walking robot with a Klann linkage, walking across a metal table',
   photoAlt: 'N20 Mini, 3D printed walking robot in speckled white PETG on a metal table',
-  lead: 'One motor makes it walk. Any 3D printer can print it, without supports, and the files are free.',
   legLink: 'How the Klann linkage works',
   facts: [
     ['Size', '94 × 78 × 55 mm'],
@@ -82,7 +81,6 @@ const de: typeof en = {
   buildHead: 'Bauen',
   realAlt: 'N20 Mini, ein Laufroboter aus dem 3D-Drucker mit Klann-Mechanismus, läuft über einen Metalltisch',
   photoAlt: 'N20 Mini, Laufroboter aus dem 3D-Drucker in weiß gesprenkeltem PETG auf einem Metalltisch',
-  lead: 'Ein Motor bringt ihn zum Laufen. Jeder 3D-Drucker kann ihn drucken, ohne Stützen, und die Dateien sind gratis.',
   legLink: 'So funktioniert der Klann-Mechanismus (englisch)',
   facts: [
     ['Größe', '94 × 78 × 55 mm'],

@@ -1,5 +1,8 @@
 /* /n20_mini. Same frame as the start page: one picture over the full width, the
-   name in a wide band, small boxes on the picture. Then the facts, plain. */
+   name in a wide band, then the facts.
+   Three equal columns run through the whole page and everything starts on one of
+   their lines: switches, video and drawing on column 1, download, facts and parts on
+   column 3. The name ends where column 2 ends. */
 body:has(.km){padding:0}
 .km{--pad:24px;--stage:#ececec;font-size:20px;line-height:28px}
 @media (prefers-color-scheme:dark){ .km{--stage:#000} }
@@ -9,61 +12,67 @@ body:has(.km){padding:0}
 .km :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .km picture{display:block}
 .km img{display:block;height:auto}
+.km ul,.km ol{list-style:none;padding:0;margin:0}
+.km h2{font-size:inherit;line-height:inherit}
 
-.kmFirst{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:linear-gradient(var(--stage),var(--stage)) top/100% 100% no-repeat;height:100vh;height:100svh;min-height:520px;max-height:1100px}
-.kmStage{position:relative;min-height:0;overflow:hidden;background:var(--stage);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.kmBand>div,.kmPair,.kmSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--pad)}
+.kmBand h1,.kmPair>:first-child{grid-column:span 2}
+
+.kmFirst{display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:var(--stage);height:100vh;height:100svh;min-height:520px;max-height:1100px}
+.kmStage{position:relative;min-height:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .kmStage.grabbing{cursor:grabbing}
 .kmStage img,.kmStage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.kmHome{position:absolute;right:var(--pad);top:var(--pad);padding:8px 16px;background:var(--paper);text-decoration:none}
+.kmHome{position:absolute;right:var(--pad);top:var(--pad);padding:10px 16px;background:var(--paper);text-decoration:none}
 .kmHome:hover{background:var(--ink);color:var(--paper)!important}
 
-.kmFirst{position:relative}
-.kmViews{display:flex;justify-self:start;margin:0 var(--pad) 16px;background:var(--paper);position:relative}
-.kmViews button{padding:0 20px;height:48px}
+.kmViews{display:flex;width:calc((100% - 4 * var(--pad)) / 3);margin-left:var(--pad);background:var(--paper)}
+.kmViews button{flex:1;height:48px}
 .kmViews button:hover{text-decoration:underline;text-underline-offset:.2em}
 .kmViews [aria-pressed=true]{background:var(--ink);color:var(--paper);text-decoration:none!important}
 @media (prefers-color-scheme:dark){ .kmViews,.kmHome{box-shadow:0 0 0 1px var(--ink)} }
 
-.kmBand{background:var(--paper);display:flex;justify-content:space-between;align-items:end;gap:var(--pad);padding:0 var(--pad) 20px}
-.kmBand h1{font-size:min(17vw,30vh);line-height:1.05;letter-spacing:-.03em;margin-left:-.05em;white-space:nowrap}
-.kmGet{position:relative;min-width:8.6em;margin-bottom:22px;font-size:28px;line-height:36px}
-.kmGet summary,.kmGet a{display:block;padding:12px 24px;white-space:nowrap;text-align:center}
-.kmGet summary{background:var(--ink);color:var(--paper);cursor:pointer;list-style:none;text-align:center;user-select:none;-webkit-user-select:none}
+/* The numbers belong to the letters of Endless: capitals .685em high, .042em of
+   air left of the N, the name 3.717em wide. line-height .6 puts the baseline on
+   the lower edge of the box, so the button can stand on it. */
+.kmBand{position:relative;z-index:1;background:var(--paper);padding:var(--pad)}
+.kmBand>div{container-type:inline-size;align-items:end}
+.kmBand h1{--w:calc((200cqw - var(--pad)) / 3);font-size:calc(var(--w) / 3.717);line-height:.6;padding-top:.085em;letter-spacing:-.03em;margin-left:-.042em;white-space:nowrap}
+.kmGet{position:relative;font-size:28px;line-height:36px}
+.kmGet summary,.kmGet a{display:block;padding:12px 16px;white-space:nowrap}
+.kmGet summary{background:var(--ink);color:var(--paper);cursor:pointer;list-style:none;user-select:none;-webkit-user-select:none}
 .kmGet summary::-webkit-details-marker{display:none}
 .kmGet summary:hover{text-decoration:underline;text-underline-offset:.2em}
-.kmGet ul{position:absolute;right:0;bottom:100%;min-width:100%;background:var(--paper);border:1px solid var(--ink)}
-.kmGet a{text-decoration:none}
+.kmGet ul{position:absolute;left:0;right:0;bottom:100%;background:var(--paper);border:1px solid var(--ink)}
+.kmGet a{padding:11px 15px;text-decoration:none}
 .kmGet li+li{border-top:1px solid var(--ink)}
 .kmGet a:hover,.kmGet a:focus-visible{background:var(--ink);color:var(--paper)}
 
-.km section{padding:48px var(--pad)}
-.kmPair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.km section{padding:0 var(--pad) 72px}
+.kmPair{align-items:start}
 .km video{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#000}
-.km dl{margin-top:28px}
-.km dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:16px;padding:4px 0}
-.km ul,.km ol{list-style:none;padding:0;margin:0}
-.kmPair ul+p{margin-top:28px}
-.km p+p{margin-top:28px}
-.km h2{font-size:inherit;line-height:inherit}
-.kmSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px var(--pad)}
+.km dl,.kmPair h2{margin-top:-5px} /* capitals level with the top of the picture */
+.km dl>div{display:grid;grid-template-columns:5.6em 1fr;gap:16px;padding-bottom:8px}
+.kmPair p{margin-top:28px}
+.kmSteps{row-gap:36px}
 .km h2+.kmSteps{margin-top:16px}
-.kmSteps p{margin-top:12px;max-width:34em}
+.kmSteps p{margin-top:12px;padding-right:var(--pad)}
 .kmWays{display:flex;gap:24px}
 
 @media (max-width:767px){
   .km{--pad:12px;font-size:18px;line-height:26px}
   .kmFirst{height:auto;min-height:0;max-height:none;display:block}
   .kmStage{aspect-ratio:1}
-  .kmViews{margin:0;justify-self:stretch}
-  .kmViews button{flex:1;height:52px}
-  .kmBand{display:block;padding-top:8px}
-  .kmBand h1{font-size:23.5vw}
-  .kmGet{margin:12px 0 0;font-size:22px;line-height:32px}
+  .kmViews{margin:0;width:100%}
+  .kmViews button{height:52px}
+  .kmBand{padding:18px var(--pad) 36px}
+  .kmBand>div,.kmPair{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .kmBand h1,.kmPair>:first-child{grid-column:auto}
+  .kmBand h1{--w:100cqw}
+  .kmGet{font-size:22px;line-height:32px}
   .kmGet ul{position:static;border-top:0}
-  .kmGet a{text-align:center}
-  .km section{padding:28px var(--pad)}
-  .kmPair{grid-template-columns:1fr;gap:28px}
-  .kmSteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  .kmSteps p{margin-top:8px;font-size:16px;line-height:22px}
+  .km section{padding-bottom:44px}
+  .km dl,.kmPair h2{margin-top:0}
+  .kmSteps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .kmSteps p{margin-top:8px;padding:0;font-size:16px;line-height:22px}
   .kmPair li a{line-height:36px}
 }

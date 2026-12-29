@@ -112,7 +112,7 @@ export default function N20Mini({ lang }: { lang: Lang }) {
                 <button key={v} type="button" aria-pressed={v === view} onClick={() => show(v)}>{t.views[v]}</button>
               ))}
             </div>
-            <div className="kmBand">
+            <div className="kmBand"><div>
               <h1>N20 Mini</h1>
               <details className="kmGet">
                 <summary>Download</summary>
@@ -122,13 +122,12 @@ export default function N20Mini({ lang }: { lang: Lang }) {
                   <li><a href={THINGIVERSE} target="_blank" rel="noopener">Thingiverse</a></li>
                 </ul>
               </details>
-            </div>
+            </div></div>
           </div>
 
           <section className="kmPair">
             <video src="/n20_mini/walking.mp4" poster="/n20_mini/walking-poster.jpg" aria-label={t.realAlt} controls muted loop playsInline preload="none" />
             <div>
-              <p>{t.lead}</p>
               <dl>
                 {t.facts.map(([name, text]) => (
                   <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
