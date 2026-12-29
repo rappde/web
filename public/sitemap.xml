@@ -4,14 +4,14 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rappde.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
   </url>
   <url>
     <loc>https://rappde.com/de</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
@@ -38,14 +38,14 @@
   </url>
   <url>
     <loc>https://rappde.com/photo_unit</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
   </url>
   <url>
     <loc>https://rappde.com/de/photo_unit</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://rappde.com/n20_mini</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/n20_mini"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/n20_mini"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/n20_mini"/>
@@ -77,7 +77,7 @@
   </url>
   <url>
     <loc>https://rappde.com/de/n20_mini</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/n20_mini"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/n20_mini"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/n20_mini"/>
@@ -88,7 +88,7 @@
   </url>
   <url>
     <loc>https://rappde.com/klann-linkage</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/klann-linkage"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/klann-linkage"/>
     <image:image><image:loc>https://rappde.com/n20_mini/linkage-poster.jpg</image:loc></image:image>

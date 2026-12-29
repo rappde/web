@@ -7,20 +7,22 @@ button { border: 0; padding: 0; background: none; cursor: pointer; text-align: l
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
 
-#film { height: 900vh; }
-#stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 280px; overflow: hidden; background: url(bilder/start_quer.webp) center calc(50% - 13px + (100lvh - 126px) * .0168)/auto calc((100lvh - 126px) * 1.163) no-repeat; }          /* first picture of the film, there until the 3D is ready */
-#stage canvas { position: absolute; inset: 0; cursor: grab; }
-#stage canvas:active { cursor: grabbing; }
-header { position: absolute; left: 24px; top: 24px; pointer-events: none; }
-#links { position: absolute; right: 24px; top: 24px; display: flex; gap: 24px; }
-/* the picture reaches below the address bar of a phone, the keys stay above it */
-nav { --bar: calc(100lvh - 100svh); position: absolute; left: 50%; bottom: calc(24px + var(--bar)); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; width: min(460px, 100% - 48px); transform: translateX(-50%); display: grid; grid-template-columns: 44px 1fr 44px; border: 1px solid #000; background: #fff; }
-#name { text-wrap: balance; display: grid; place-items: center; text-align: center; border: solid #000; border-width: 0 1px; padding: 4px 8px; }
-nav button { min-height: 44px; display: grid; place-items: center; }
-@media (hover: hover) { nav button:hover { background: #000; color: #fff; } }
-nav button:active, nav button.down { background: #000; color: #fff; }
-nav button:disabled { background: none; color: #bbb; cursor: default; }
-nav svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+body { overflow-x: clip; }
+header { position: absolute; z-index: 3; left: 24px; right: 24px; top: 24px; display: flex; justify-content: space-between; align-items: start; pointer-events: none; }
+header a { pointer-events: auto; }
+
+/* all six scenes at once: one video, the links lie on its fields */
+#grid { position: relative; z-index: 2; aspect-ratio: 2; display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); }
+#grid a { position: relative; box-shadow: 1px 0 #000, 0 1px #000; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { #grid a:hover { outline: 3px solid #000; outline-offset: -3px; } }
+#grid a:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
+#grid.zoom a { visibility: hidden; }
+picture, picture img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+video { opacity: 0; }
+video.on { opacity: 1; }
+
+.scene { position: relative; aspect-ratio: 16/9; width: 100%; max-height: 100vh; max-height: 100svh; overflow: hidden; border-bottom: 1px solid #000; }
+.scene p { position: absolute; left: 24px; bottom: 24px; max-width: 14em; font-size: 32px; line-height: 36px; text-wrap: balance; pointer-events: none; }
 
 #info { position: relative; max-width: 1288px; margin: 0 auto; padding: 72px 24px; }
 #views { display: block; width: 100%; overflow: visible; }
@@ -31,24 +33,24 @@ nav svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 #facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
 dd { margin: 0; }
 
-@media (max-width: 760px), (max-aspect-ratio: 4/5) { #stage { background: url(bilder/start_hoch.webp) center/100% auto no-repeat; } }
-
-/* no 3D on this device: one picture instead of the film */
-.plain #film, .plain #stage { height: auto; position: relative; }
-.plain #stage { aspect-ratio: 8/5; min-height: 0; background: url(bilder/still.webp) center/cover; }
-.plain nav { display: none; }
-
 @media (max-width: 760px) {
   html { font-size: 17px; }
   h1 { font-size: 28px; line-height: 28px; }
-  header { left: 12px; top: 12px; }
-  #links { right: 12px; top: 8px; }
-  #links > * { padding: 6px 0; }
-  nav { width: calc(100% - 24px); bottom: calc(16px + var(--bar)); grid-template-columns: 56px 1fr 56px; }
-  nav button { min-height: 56px; }
+  header { left: 12px; right: 12px; top: 12px; }
+  .scene p { left: 12px; bottom: 12px; font-size: 22px; line-height: 26px; }
   #info { padding: 36px 12px; }
   #views text { font-size: 19px; }
   #info > div { position: static; margin-top: 36px; }
   #facts { gap: 0 16px; }
 }
 #ways { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+/* phone: two fields side by side, text below the picture */
+@media (max-width: 600px) {
+  header { position: static; padding: 12px; align-items: center; border-bottom: 1px solid #000; }
+  #grid { aspect-ratio: 9/16; grid-template: repeat(3, 1fr) / repeat(2, 1fr); }
+  .scene { aspect-ratio: auto; max-height: none; }
+  .scene picture, .scene video { display: block; width: 100%; aspect-ratio: 4/5; height: auto; }
+  .scene picture { position: relative; }
+  .scene p { position: static; max-width: none; padding: 12px 12px 14px; }
+}

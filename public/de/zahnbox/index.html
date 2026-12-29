@@ -22,31 +22,35 @@
 <meta name="theme-color" content="#ececeb">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" href="app.js" as="script">
-<script>addEventListener('error', function () { if (!window.promo) document.documentElement.className = 'plain' })</script>
 </head>
 <body>
 <main>
-<section id="film">
-<div id="stage" aria-label="Film: Aus schiefen Schalen und Tüten werden drei Boxen, die sich stapeln, fahren, hängen und scannen lassen.">
-  <header><h1>Zahnbox</h1></header>
-  <p id="links"><a class="pdf" href="Zahnbox.pdf" download>PDF mit Infos</a></p>
-  <nav><button id="prev"><svg viewBox="0 0 24 24"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><p id="name" aria-live="polite">Zu viel Zeug. Was gehört zu wem?</p><button id="next"><svg viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></nav>
-</div>
+<header><h1>Zahnbox</h1><a class="pdf" href="Zahnbox.pdf" download data-de="PDF mit Infos" data-en="PDF with details">PDF mit Infos</a></header>
+<section id="grid"><picture><source media="(max-width: 600px)" srcset="film/grid_tall.webp"><img src="film/grid_wide.webp" alt=""></picture><video data-wide="film/grid_wide.mp4" data-tall="film/grid_tall.mp4" muted loop playsinline preload="none"></video>
+  <a href="#s1" aria-label="Zu viel Zeug. Was gehört zu wem? Jetzt hat jedes Teil seinen Platz." data-label="Too much stuff. What belongs to whom? Now every part has its place."></a>
+  <a href="#s2" aria-label="Großer Fall, mehrere Boxen." data-label="Big case, several boxes."></a>
+  <a href="#s3" aria-label="Zusammen unterwegs." data-label="Travelling together."></a>
+  <a href="#s4" aria-label="Jede Box hat ihren Platz." data-label="Every box has its place."></a>
+  <a href="#s5" aria-label="Code zeigen, Fall offen." data-label="Show the code, the case opens."></a>
+  <a href="#s6" aria-label="Kleinteile in eigenen Boxen." data-label="Small parts in their own boxes."></a>
 </section>
+<section class="scene" id="s1"><picture><source media="(max-width: 600px)" srcset="film/tall0.webp"><img src="film/wide0.webp" alt="" loading="lazy"></picture><video data-wide="film/wide0.mp4" data-tall="film/tall0.mp4" muted loop playsinline preload="none"></video><p data-de="Zu viel Zeug. Was gehört zu wem? Jetzt hat jedes Teil seinen Platz." data-en="Too much stuff. What belongs to whom? Now every part has its place.">Zu viel Zeug. Was gehört zu wem? Jetzt hat jedes Teil seinen Platz.</p></section>
+<section class="scene" id="s2"><picture><source media="(max-width: 600px)" srcset="film/tall1.webp"><img src="film/wide1.webp" alt="" loading="lazy"></picture><video data-wide="film/wide1.mp4" data-tall="film/tall1.mp4" muted loop playsinline preload="none"></video><p data-de="Großer Fall, mehrere Boxen." data-en="Big case, several boxes.">Großer Fall, mehrere Boxen.</p></section>
+<section class="scene" id="s3"><picture><source media="(max-width: 600px)" srcset="film/tall2.webp"><img src="film/wide2.webp" alt="" loading="lazy"></picture><video data-wide="film/wide2.mp4" data-tall="film/tall2.mp4" muted loop playsinline preload="none"></video><p data-de="Zusammen unterwegs." data-en="Travelling together.">Zusammen unterwegs.</p></section>
+<section class="scene" id="s4"><picture><source media="(max-width: 600px)" srcset="film/tall3.webp"><img src="film/wide3.webp" alt="" loading="lazy"></picture><video data-wide="film/wide3.mp4" data-tall="film/tall3.mp4" muted loop playsinline preload="none"></video><p data-de="Jede Box hat ihren Platz." data-en="Every box has its place.">Jede Box hat ihren Platz.</p></section>
+<section class="scene" id="s5"><picture><source media="(max-width: 600px)" srcset="film/tall4.webp"><img src="film/wide4.webp" alt="" loading="lazy"></picture><video data-wide="film/wide4.mp4" data-tall="film/tall4.mp4" muted loop playsinline preload="none"></video><p data-de="Code zeigen, Fall offen." data-en="Show the code, the case opens.">Code zeigen, Fall offen.</p></section>
+<section class="scene" id="s6"><picture><source media="(max-width: 600px)" srcset="film/tall5.webp"><img src="film/wide5.webp" alt="" loading="lazy"></picture><video data-wide="film/wide5.mp4" data-tall="film/tall5.mp4" muted loop playsinline preload="none"></video><p data-de="Kleinteile in eigenen Boxen." data-en="Small parts in their own boxes.">Kleinteile in eigenen Boxen.</p></section>
 <section id="info">
   <svg id="views" viewBox="-50 -8 580 356" role="img" aria-label="Box von vorn, von der Seite und von oben. 260 mal 190 mal 90 Millimeter.">
     <image href="bilder/vorn.webp" x="-10" y="-75" width="280" height="240"/><image href="bilder/seite.webp" x="285" y="-75" width="280" height="240"/><image href="bilder/oben.webp" x="-10" y="125" width="280" height="240"/>
     <path d="M0 112H260M0 108v8M260 108v8"/><text x="130.0" y="131" text-anchor="middle">260</text><path d="M330 112H520M330 108v8M520 108v8"/><text x="425.0" y="131" text-anchor="middle">190</text><path d="M-14 0V90M-18 0h8M-18 90h8"/><text x="-23" y="45.0" text-anchor="end" dominant-baseline="central">90</text>
   </svg>
-  <div><dl id="facts"></dl>
-  <p><a class="pdf" href="Zahnbox.pdf" download>PDF mit Infos</a></p>
-  <p id="by"></p>
-  <p id="ways"><a data-home="1" data-de="Alle Arbeiten" data-en="All works" href="/">All works</a> <a href="/impressum">Impressum</a> <a data-de="Datenschutz" data-en="Privacy" href="/datenschutz">Privacy</a></p></div>
+  <div><dl id="facts"><dt data-de="Kleine Box" data-en="Small box">Kleine Box</dt><dd>75 × 165 × 38 mm</dd><dt data-de="Deckel" data-en="Lid">Deckel</dt><dd data-de="Plexiglas, 1,5 mm" data-en="Acrylic, 1.5 mm">Plexiglas, 1,5 mm</dd><dt data-de="Schilder" data-en="Plates">Schilder</dt><dd data-de="Aluminium, gelasert" data-en="Aluminium, laser engraved">Aluminium, gelasert</dd><dt>Code</dt><dd data-de="nur die Boxnummer, keine Patientendaten" data-en="box number only, no patient data">nur die Boxnummer, keine Patientendaten</dd></dl>
+  <p><a class="pdf" href="Zahnbox.pdf" download data-de="PDF mit Infos" data-en="PDF with details">PDF mit Infos</a></p>
+  <p id="by" data-de="Design von Demien Rapp. Bilder: 3D-Renderings." data-en="Design by Demien Rapp. Images: 3D renderings.">Design von Demien Rapp. Bilder: 3D-Renderings.</p>
+  <p id="ways"><a data-home="1" data-de="Alle Arbeiten" data-en="All works" href="/">Alle Arbeiten</a> <a href="/impressum">Impressum</a> <a data-de="Datenschutz" data-en="Privacy" href="/datenschutz">Datenschutz</a></p></div>
 </section>
 </main>
-<script>
-addEventListener('load', function () { requestAnimationFrame(function () { setTimeout(function () { var s = document.createElement('script'); s.src = 'app.js'; document.body.append(s) }, 50) }) })
-</script>
+<script src="app.js"></script>
 </body>
 </html>
