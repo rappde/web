@@ -2,11 +2,12 @@ import { Head } from 'vite-react-ssg'
 import type { GeoPageContent } from '@/content/datamoshing'
 import { SITE_URL, personRef } from './Seo'
 
-const OG_IMAGE = `${SITE_URL}/og-image.jpg`
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
 
-/** Head for the datamoshing pages (EN only, no German version). */
+/** Head for the article pages (EN only, no German version). */
 export function GeoSeo({ content }: { content: GeoPageContent }) {
   const url = `${SITE_URL}${content.path}`
+  const OG_IMAGE = content.image ? `${SITE_URL}${content.image}` : DEFAULT_IMAGE
 
   const articleLd = {
     '@context': 'https://schema.org',

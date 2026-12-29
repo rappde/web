@@ -67,6 +67,7 @@ export const STAGE: Record<string, string> = {
   'open-ground': '/images/open-ground-objekte.jpg',
   fragmente: '/images/fragmente-plakat.jpg',
   mine: '/images/mine.jpg',
+  'klann-mini': '/images/klann-mini.jpg',
   'photo-unit': '/images/photo-unit.jpg',
   zahnbox: '/images/zahnbox-ordnung.jpg',
   'mosh-unit': '/mosh/v2-melt.jpg',
@@ -159,6 +160,21 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/mine.jpg', alt: 'mine: a black-and-white photograph of a low, spider-like walking robot built from 3D-printed linkages, hand-lacquered to a metallic look, on a dark table and tethered by a thin cable.' },
           { src: '/images/mine-praesentation.mp4', poster: '/images/mine-praesentation.jpg', alt: 'The robot on its black plinth, tethered by a cable to a power socket, seen from several angles.' },
           { src: '/images/mine-unlackiert.mp4', poster: '/images/mine-unlackiert.jpg', alt: 'The robot before lacquering, black and yellow, held in one hand at the desk.' },
+        ],
+      },
+      {
+        id: 'klann-mini',
+        label: 'Klann Mini',
+        title: 'Klann Mini',
+        year: '2026',
+        page: { href: '/klann_mini', label: 'Turn it in 3D and download the files' },
+        desc: [
+          P('A walking robot with four legs and one motor. There is no code in it, the shape of the legs makes the steps.'),
+          P('I designed it so that anyone with a 3D printer can build it. The files are free.'),
+        ],
+        gallery: [
+          { src: '/images/klann-mini.jpg', alt: 'Klann Mini: a small four legged walking robot printed in speckled white plastic, standing on a metal table.' },
+          { src: '/klann_mini/underside.jpg', alt: 'The robot held in one hand, seen from below, with the large gear in the middle.' },
         ],
       },
       {
@@ -433,6 +449,21 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/mine.jpg', alt: 'mine: ein schwarz-weißes Foto eines niedrigen, spinnenartigen Laufroboters aus 3D-gedruckten Gestängen auf einem dunklen Tisch, von Hand metallisch lackiert und mit einem dünnen Kabel gefesselt.' },
           { src: '/images/mine-praesentation.mp4', poster: '/images/mine-praesentation.jpg', alt: 'Der Roboter auf seinem schwarzen Sockel, per Kabel an eine Steckdose gefesselt, aus mehreren Blickwinkeln.' },
           { src: '/images/mine-unlackiert.mp4', poster: '/images/mine-unlackiert.jpg', alt: 'Der Roboter vor dem Lackieren, schwarz und gelb, in einer Hand am Schreibtisch.' },
+        ],
+      },
+      {
+        id: 'klann-mini',
+        label: 'Klann Mini',
+        title: 'Klann Mini',
+        year: '2026',
+        page: { href: '/de/klann_mini', label: 'In 3D drehen und Dateien laden' },
+        desc: [
+          P('Ein Laufroboter mit vier Beinen und einem Motor. Er hat keinen Code, die Schritte entstehen durch die Form der Beine.'),
+          P('Ich habe ihn so gebaut, dass ihn jeder mit einem 3D-Drucker nachbauen kann. Die Dateien sind gratis.'),
+        ],
+        gallery: [
+          { src: '/images/klann-mini.jpg', alt: 'Klann Mini: ein kleiner vierbeiniger Laufroboter aus weiß gesprenkeltem Kunststoff auf einem Metalltisch.' },
+          { src: '/klann_mini/underside.jpg', alt: 'Der Roboter in einer Hand, von unten gesehen, in der Mitte das große Zahnrad.' },
         ],
       },
       {

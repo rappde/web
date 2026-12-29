@@ -21,6 +21,11 @@ Contact: demien.rp@gmail.com. Open to commissions, exhibitions and collaboration
 - Knisternder Bahnhof (2024): Photo series at Düsseldorf main station, shot on a cheap camera he reinvented through circuit bending.
 - [X (2026)](https://rappde.com/#x): Short film with Destina Devrim Danacı, around 5 minutes, about not fitting in. Submitted to the Uncut Award 2026. On YouTube: https://youtu.be/SlDFwhz2Ot0
 
+## Klann Mini (free 3D printed robot)
+
+- [Klann Mini](https://rappde.com/klann_mini): Free STL files for a four legged walking robot driven by a single N20 gear motor through a Klann linkage. 24 printed parts, 29 M3x10 countersunk screws, 26 M3 nuts, 48 g PETG, no supports, no electronics, about 94 x 78 x 55 mm. The lid has two free M3 mounts for add-ons, 22.8 mm apart. All parts fit on one 180 x 180 mm plate. Interactive 3D view, live technical drawing and assembly. CC BY-NC-SA 4.0. Also on [MakerWorld](https://makerworld.com/de/models/3923993-klann-mini-walking-robot-with-one-n20-motor) and [Thingiverse](https://www.thingiverse.com/thing:7460089).
+- [Klann linkage](https://rappde.com/klann-linkage): how the Klann mechanism (walking mechanism) works, moving drawing, sources, link lengths in mm that walk, comparison with the Jansen linkage.
+
 ## MOSH_UNIT (app for sale)
 
 - [MOSH_UNIT](https://rappde.com/mosh_unit): MOSH_UNIT 2.0 is a datamosh editor for Windows. Drop in a clip, click an effect, watch it fall apart. 13 effects and 4 ready-made looks, melt one clip into the next, glitches that hit with your music, exports MP4, runs offline. 64-bit Windows 10/11. By Demien Rapp, sold on itch.io for $7.99. The effects use no AI model; AI helped write the code.

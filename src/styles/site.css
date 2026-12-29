@@ -619,3 +619,20 @@ body:has(.pu){padding:0;-webkit-font-smoothing:auto}
 }
 .exArtists{margin-top:var(--line)}
 .exArtists li + li{margin-top:calc(var(--line) / 2)}
+
+/* /klann-linkage: moving drawing of the leg */
+.leg{margin-top:var(--line)}
+.leg svg{display:block;width:100%;max-width:70ch;overflow:visible}
+.leg path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.leg .crank,.leg .way{stroke:#f5220b}
+.leg .way{stroke-width:.35;stroke-dasharray:.1 1.1;stroke-linecap:round}
+.leg circle{fill:var(--paper);stroke:var(--ink);stroke-width:.5}
+.leg .tip{fill:#f5220b;stroke:none}
+.leg .fix{fill:var(--ink);stroke:none}
+.leg text{font-size:2.6px;fill:var(--ink)}
+.legSet{max-width:70ch;margin-top:var(--line)}
+.legSet label{display:grid;grid-template-columns:12em 1fr;gap:var(--gap);align-items:center;min-height:44px}
+.legSet input{width:100%;accent-color:#f5220b}
+.legSet p{margin-top:calc(var(--line) / 2)}
+.legSet button{font:inherit;color:var(--link);background:none;border:0;padding:10px 10px 10px 0;text-decoration:underline;cursor:pointer}
+@media (max-width:767px){ .leg text{font-size:3.4px} .legSet label{grid-template-columns:1fr;gap:0} }

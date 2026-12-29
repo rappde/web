@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import type { GeoPageContent, GeoBlock, GeoLink } from '@/content/datamoshing'
 import { Shell, SmartLink } from './Shell'
 import { GeoSeo } from './GeoSeo'
+import { LegDrawing } from './klann/LegDrawing'
 
 function LinkList({ links }: { links: GeoLink[] }) {
   return (
@@ -44,6 +45,10 @@ function Block({ block }: { block: GeoBlock }) {
       )
     case 'links':
       return <LinkList links={block.links} />
+    case 'image':
+      return <img src={block.src} alt={block.alt} width={block.width} height={block.height} style={{ height: 'auto' }} loading="lazy" />
+    case 'leg':
+      return <LegDrawing />
     case 'table':
       return (
         <div className="tablewrap">

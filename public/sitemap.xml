@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rappde.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
   </url>
   <url>
     <loc>https://rappde.com/de</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/"/>
@@ -37,14 +38,14 @@
   </url>
   <url>
     <loc>https://rappde.com/photo_unit</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
   </url>
   <url>
     <loc>https://rappde.com/de/photo_unit</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/photo_unit"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/photo_unit"/>
@@ -62,6 +63,36 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/zahnbox/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/zahnbox/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/zahnbox/"/>
+  </url>
+  <url>
+    <loc>https://rappde.com/klann_mini</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/klann_mini"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/klann_mini"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/klann_mini"/>
+    <image:image><image:loc>https://rappde.com/klann_mini/robot.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/top.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/underside.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rappde.com/de/klann_mini</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/klann_mini"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rappde.com/de/klann_mini"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/klann_mini"/>
+    <image:image><image:loc>https://rappde.com/klann_mini/robot.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/top.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/underside.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/og.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rappde.com/klann-linkage</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rappde.com/klann-linkage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rappde.com/klann-linkage"/>
+    <image:image><image:loc>https://rappde.com/klann_mini/linkage-poster.jpg</image:loc></image:image>
+    <image:image><image:loc>https://rappde.com/klann_mini/robot.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://rappde.com/datamoshing</loc>

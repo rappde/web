@@ -28,6 +28,9 @@ export type GeoBlock =
   | { kind: 'table'; table: GeoTable }
   | { kind: 'steps'; steps: GeoStep[] }
   | { kind: 'links'; links: GeoLink[] }
+  | { kind: 'image'; src: string; alt: string; width: number; height: number }
+  /** live drawing of the leg, components/klann/LegDrawing.tsx */
+  | { kind: 'leg' }
 
 export interface GeoSection {
   id: string
@@ -49,6 +52,8 @@ export interface GeoBreadcrumb {
 }
 export interface GeoPageContent {
   path: string
+  /** share image, 1200 x 630, falls back to the site image */
+  image?: string
   /** Article headline for JSON-LD (usually === h1) */
   headline: string
   meta: { title: string; description: string; ogTitle: string; ogDescription: string }

@@ -30,6 +30,8 @@ function baseGroups(lang: Lang): NavGroup[] {
 
 /* MOSH_UNIT und die Datamoshing-Artikel stehen im Footer, nicht in der Taskbar. */
 const MORE = [
+  { href: '/klann_mini', label: 'Klann Mini' },
+  { href: '/klann-linkage', label: 'Klann linkage' },
   { href: '/datamoshing', label: 'What is datamoshing?' },
   { href: '/how-to-datamosh', label: 'How to datamosh' },
   { href: '/datamoshing-tools', label: 'Datamoshing tools' },

@@ -1,0 +1,111 @@
+/* /klann_mini. Colours follow the system like the rest of the site, one type
+   size, red is only ever the motor. The canvas lies over the page and under
+   the text: the look of the robot changes along the edge between two sections. */
+body:has(.km){padding:0}
+.km{
+  --red:#f5220b;--bar-h:60px;--pad:24px;
+  position:relative;overflow-x:clip;
+  font-size:26px;line-height:32px;color:var(--ink);
+  -webkit-tap-highlight-color:transparent;
+}
+.km h1,.km h2{font-size:inherit;line-height:inherit;font-weight:400}
+.km h2,.km h1{margin-bottom:0}
+.km p+p,.km h2+p,.km ul+p,.km p+ul,.km ol+p{margin-top:16px}
+.km h1+p,.km h2+p{margin-top:0}
+.km b{font-weight:400;font-variant-numeric:tabular-nums;color:var(--red)}
+.km button{font:inherit;color:inherit;border-radius:0}
+.km a{text-underline-offset:.16em}
+.km :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.kmCanvas{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+.km section{
+  position:relative;min-height:130vh;min-height:130svh;
+  padding:var(--pad) var(--pad) calc(var(--bar-h) + var(--pad));
+  display:flex;align-items:flex-start;
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.km.grabbing,.km.grabbing *{cursor:grabbing!important}
+.kmText{position:relative;z-index:2;width:min(34vw,500px);cursor:auto;user-select:text;-webkit-user-select:text}
+.km .right{justify-content:flex-end}
+/* the text stays while its section passes */
+.km section:not(.kmHero) .kmText{position:sticky;top:var(--pad)}
+
+.km .kmHero{min-height:100vh;min-height:100svh;flex-direction:column;justify-content:space-between}
+.kmHome{position:absolute;z-index:2;right:var(--pad);top:var(--pad)}
+.kmFlat{display:none}
+.km[data-flat] .kmFlat{display:block;position:relative;max-height:50vh;object-fit:contain}
+.km[data-flat] .kmHint,.km[data-flat] .kmBar{display:none}
+
+/* sliders */
+.km input[type=range]{
+  appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:ew-resize;touch-action:pan-y;color:inherit;
+}
+.km input[type=range]::-webkit-slider-runnable-track{height:3px;background:currentColor}
+.km input[type=range]::-moz-range-track{height:3px;background:currentColor}
+.km input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:32px;margin-top:-14.5px;background:currentColor;border:0;border-radius:0}
+.km input[type=range]::-moz-range-thumb{width:12px;height:32px;background:currentColor;border:0;border-radius:0}
+/* real footage, no gaps */
+.kmClip{position:relative;z-index:2;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.kmClip video{display:block;width:100%;height:100%;object-fit:cover}
+.kmClip video{height:100vh;height:100svh}
+.kmClip span{position:absolute;left:var(--pad);top:var(--pad);color:#000;text-decoration:underline;text-underline-offset:.16em}
+
+.km .kmBuy,.kmSteps,.kmFiles{list-style:none;padding:0}
+.kmBuy li{padding-left:1.2em;text-indent:-1.2em}
+.kmSteps{margin-top:16px;min-height:288px}
+.kmSteps button{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.kmSteps b{color:inherit}
+.kmSteps span{display:none}
+.kmSteps button:hover b{text-decoration:underline;text-underline-offset:.16em}
+.kmSteps [aria-current] b{color:var(--red)}
+.kmSteps [aria-current] span,.km:not([data-ready]) .kmSteps span{display:block}
+
+.kmLinks a{display:table}
+.km details{margin:16px 0}
+.km summary{cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:.16em}
+.km summary::-webkit-details-marker{display:none}
+.kmFiles a{display:table;color:inherit;text-decoration:none}
+.kmFiles a:hover,.kmFiles a:focus-visible{text-decoration:underline}
+.kmFiles a.on{color:var(--red)}
+
+/* the motor of the page */
+.kmBar{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;height:calc(var(--bar-h) + env(safe-area-inset-bottom));padding:0 var(--pad) env(safe-area-inset-bottom);
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:24px;align-items:center;
+  background:var(--paper);border-top:3px solid var(--ink);
+}
+.kmBar input[type=range]::-webkit-slider-thumb{width:40px;height:40px;margin-top:-18.5px;background:var(--red)}
+.kmBar input[type=range]::-moz-range-thumb{width:40px;height:40px;background:var(--red)}
+.kmBar label{position:relative;display:block}
+.kmBar label::before{content:"";position:absolute;left:50%;top:50%;width:3px;height:20px;margin:-10px 0 0 -1.5px;background:var(--ink)}
+.kmBar input{position:relative;display:block}
+.kmBar output{min-width:5.4em;text-align:right;font-variant-numeric:tabular-nums}
+.kmBar output b{color:inherit}
+.kmBar button{background:none;border:0;padding:10px 0;min-width:2.8em;text-align:left;cursor:pointer}
+.kmBar button:hover{text-decoration:underline;text-underline-offset:.16em}
+.kmBar [data-sound]{text-align:right}
+.kmBar [aria-pressed=true]{color:var(--red)}
+.kmBar [data-on="1"] .g,.kmBar [data-on=""] .s{display:none}
+
+@media (max-width:1200px){ .km{font-size:22px;line-height:27px} }
+
+/* upright screens: 3D on top, text below */
+@media (max-width:767px),(max-aspect-ratio:9/10){
+  .km{--bar-h:58px;--pad:16px;font-size:20px;line-height:25px}
+  .km section{align-items:flex-end;min-height:100vh;min-height:100svh;padding-top:54vh;padding-top:54svh}
+  .km section.kmHero{padding-top:var(--pad);align-items:stretch}
+  .km section .kmText{width:100%}
+  .km section:not(.kmHero) .kmText{position:relative;top:0;background:var(--paper)}
+  .kmHero .kmTop{padding-right:7em}
+  .kmClip video{height:auto;aspect-ratio:4/5}
+  /* build steps stay next to the robot, the shopping list follows */
+  [data-stage=build] .kmText{display:flex;flex-direction:column}
+  [data-stage=build] .kmText>p,[data-stage=build] .kmBuy{order:2}
+  .kmSteps{margin:0;min-height:260px}
+  .kmSteps button,.kmFiles a{padding:5px 0}
+  .kmBar{gap:14px;font-size:16px}
+  .kmBar button{min-width:0;padding:12px 0}
+  .kmBar output{min-width:4.8em}
+}
+
+[data-stage=draw]{cursor:auto!important}
