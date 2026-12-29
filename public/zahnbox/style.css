@@ -1,56 +1,65 @@
 @font-face { font-family: Endless; src: url(/fonts/Endless.ttf) format('truetype'); font-display: swap; }
 * { box-sizing: border-box; margin: 0; }
-html { background: #ececeb; color: #000; font: 18px/24px Endless, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
-h1 { font-size: 32px; line-height: 32px; font-weight: 400; }
-button, a { font: inherit; color: inherit; }
-button { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
-a:hover { text-decoration-thickness: 3px; }
-:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-
+/* Three columns. Margin and gap are 1/30 of the width, a column to a gap is 260 to 30: the width of the box to the space between two boxes.
+   The films are rendered to the same lines (animation/src/film.js), so boxes, words and drawing share their edges. */
+:root { --g: 3.3333vw; --gap: 3.3333vw; --col: 28.8889vw; --light: #ececeb; }
+html { background: var(--light); color: #000; font: 18px/24px Endless, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; }
-header { position: absolute; z-index: 3; left: 24px; right: 24px; top: 24px; display: flex; justify-content: space-between; align-items: start; pointer-events: none; }
-header a { pointer-events: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
+.film { position: relative; overflow: hidden; }
+.film img, .film video { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.film video { opacity: 0; }
+.film video.on { opacity: 1; }
 
-/* all six scenes at once: one video, the links lie on its fields */
-#grid { position: relative; z-index: 2; aspect-ratio: 2; display: grid; grid-template: repeat(2, 1fr) / repeat(3, 1fr); }
-#grid a { position: relative; box-shadow: 1px 0 #000, 0 1px #000; -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) { #grid a:hover { outline: 3px solid #000; outline-offset: -3px; } }
-#grid a:focus-visible { outline: 3px solid #000; outline-offset: -3px; }
-#grid.zoom a { visibility: hidden; }
-picture, picture img, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-video { opacity: 0; }
-video.on { opacity: 1; }
+/* 1: mess becomes a stack, standing over the three fields of the black bar */
+#top { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 46vw; max-height: 68vw; }
+#top .film { flex: 1; }
+.bar { background: #000; color: #fff; display: grid; grid-template-columns: repeat(3, var(--col)); column-gap: var(--gap); padding: var(--g); }
+h1 { font-size: 7.156vw; font-weight: 400; line-height: 5.07vw; height: 5.07vw; white-space: nowrap; }
+h1::before { content: ''; display: inline-block; height: 5.07vw; }                     /* capitals fill the line exactly */
+.bar p { margin-top: -5px; }
+.bar a { background: #fff; color: #000; display: flex; align-items: center; padding: 0 20px; text-decoration: none; }
+.bar a:focus-visible { outline-color: #888; }
+#home { position: absolute; right: var(--g); top: var(--g); background: #000; color: #fff; padding: 10px 20px; text-decoration: none; }
+@media (hover: hover) { .bar a:hover, #home:hover { text-decoration: underline; text-underline-offset: 4px; } }
 
-.scene { position: relative; aspect-ratio: 16/9; width: 100%; max-height: 100vh; max-height: 100svh; overflow: hidden; border-bottom: 1px solid #000; }
-.scene p { position: absolute; left: 24px; bottom: 24px; max-width: 14em; font-size: 32px; line-height: 36px; text-wrap: balance; pointer-events: none; }
+/* 2: trolley, shelf, scan, one after the other */
+#use { padding: var(--g) 0; }
+#use .film { width: calc(100% - var(--g)); margin: 0 auto; aspect-ratio: 1860/740; }
+.says { display: grid; grid-template-columns: repeat(3, var(--col)); column-gap: var(--gap); padding: 0 var(--g); }
 
-#info { position: relative; max-width: 1288px; margin: 0 auto; padding: 72px 24px; }
+/* 3: sizes and facts */
+#info { background: #000; color: #fff; display: grid; grid-template-columns: calc(2 * var(--col) + var(--gap)) var(--col); column-gap: var(--gap); padding: var(--g); }
 #views { display: block; width: 100%; overflow: visible; }
-#views path { fill: none; stroke: #000; stroke-width: .5; }
-#views text { font-size: 9px; }
-#info > div { position: absolute; left: calc(24px + (100% - 48px) * .655); bottom: 72px; right: 24px; }
-#info p { margin-top: 24px; }
-#facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
+#views path { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#views text { font-size: 9px; fill: #fff; }
+#info > div { display: flex; flex-direction: column; margin-top: -5px; }
+#facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; margin-bottom: 24px; }
 dd { margin: 0; }
+#by { margin-top: auto; }
+#ways { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; margin-bottom: -6px; }
 
-@media (max-width: 760px) {
-  html { font-size: 17px; }
-  h1 { font-size: 28px; line-height: 28px; }
-  header { left: 12px; right: 12px; top: 12px; }
-  .scene p { left: 12px; bottom: 12px; font-size: 22px; line-height: 26px; }
-  #info { padding: 36px 12px; }
-  #views text { font-size: 19px; }
-  #info > div { position: static; margin-top: 36px; }
-  #facts { gap: 0 16px; }
-}
-#ways { display: flex; flex-wrap: wrap; gap: 0 24px; }
+@media (max-width: 1100px) { html { font-size: 15px; line-height: 20px; } .bar p, #info > div { margin-top: -4px; } }
 
-/* phone: two fields side by side, text below the picture */
-@media (max-width: 600px) {
-  header { position: static; padding: 12px; align-items: center; border-bottom: 1px solid #000; }
-  #grid { aspect-ratio: 9/16; grid-template: repeat(3, 1fr) / repeat(2, 1fr); }
-  .scene { aspect-ratio: auto; max-height: none; }
-  .scene picture, .scene video { display: block; width: 100%; aspect-ratio: 4/5; height: auto; }
-  .scene picture { position: relative; }
-  .scene p { position: static; max-width: none; padding: 12px 12px 14px; }
+/* phone: two columns, same proportion of column to gap */
+@media (max-width: 700px) {
+  :root { --col: 44.1212vw; --gap: 5.0909vw; }
+  html { font-size: 17px; line-height: 22px; }
+  #top { min-height: 0; max-height: 190vw; }
+  .bar { grid-template-columns: 1fr; row-gap: 14px; }
+  h1 { font-size: 23.119vw; line-height: 16.4vw; height: 16.4vw; }
+  h1::before { height: 16.4vw; }
+  .bar p { margin: 0; }
+  .bar a { width: var(--col); height: 48px; padding: 0 var(--g); }
+  #home { top: auto; bottom: var(--g); width: var(--col); height: 48px; padding: 0 var(--g); display: flex; align-items: center; border: 1px solid #fff; }
+  #use { position: relative; }
+  #use .film { width: 49.21vw; margin: 0 0 0 .79vw; aspect-ratio: 540/1618; }
+  .says { position: absolute; inset: var(--g) var(--g) var(--g) auto; width: var(--col); padding: 0; display: flex; flex-direction: column; }
+  .says p { height: 58.73vw; display: flex; align-items: end; padding-bottom: calc(49.21vw * .0835 - 5px); }
+  .says p:last-child { height: 30.16vw; }
+  #info { grid-template-columns: 1fr; row-gap: calc(2 * var(--g)); }
+  #views text { font-size: 22px; }
+  #facts { grid-template-columns: var(--col) var(--col); gap: 4px var(--gap); }
+  #ways a { padding: 6px 0; }
 }
