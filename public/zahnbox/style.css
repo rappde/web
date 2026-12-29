@@ -1,0 +1,53 @@
+@font-face { font-family: Endless; src: url(/fonts/Endless.ttf) format('truetype'); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #ececeb; color: #000; font: 18px/24px Endless, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+h1 { font-size: 32px; line-height: 32px; font-weight: 400; }
+button, a { font: inherit; color: inherit; }
+button { border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+
+#film { height: 900vh; }
+#stage { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 480px; overflow: hidden; background: url(bilder/start_quer.webp) center/auto 100%; }          /* first picture of the film, there until the 3D is ready */
+#stage canvas { position: absolute; inset: 0; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+header { position: absolute; left: 24px; top: 24px; pointer-events: none; }
+#links { position: absolute; right: 24px; top: 24px; display: flex; gap: 24px; }
+/* the picture reaches below the address bar of a phone, the keys stay above it */
+nav { --bar: calc(100lvh - 100svh); position: absolute; left: 50%; bottom: calc(24px + var(--bar)); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; width: min(460px, 100% - 48px); transform: translateX(-50%); display: grid; grid-template-columns: 44px 1fr 44px; border: 1px solid #000; background: #fff; }
+#name { text-wrap: balance; display: grid; place-items: center; text-align: center; border: solid #000; border-width: 0 1px; padding: 4px 8px; }
+nav button { min-height: 44px; display: grid; place-items: center; }
+@media (hover: hover) { nav button:hover { background: #000; color: #fff; } }
+nav button:active, nav button.down { background: #000; color: #fff; }
+nav button:disabled { background: none; color: #bbb; cursor: default; }
+nav svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+#info { position: relative; max-width: 1288px; margin: 0 auto; padding: 72px 24px; }
+#views { display: block; width: 100%; overflow: visible; }
+#views path { fill: none; stroke: #000; stroke-width: .5; }
+#views text { font-size: 9px; }
+#info > div { position: absolute; left: calc(24px + (100% - 48px) * .655); bottom: 72px; right: 24px; }
+#info p { margin-top: 24px; }
+#facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; }
+dd { margin: 0; }
+
+/* no 3D on this device: one picture instead of the film */
+.plain #film, .plain #stage { height: auto; position: relative; }
+.plain #stage { aspect-ratio: 8/5; min-height: 0; background: url(bilder/still.webp) center/cover; }
+.plain nav { display: none; }
+
+@media (max-width: 760px) {
+  html { font-size: 17px; }
+  h1 { font-size: 28px; line-height: 28px; }
+  header { left: 12px; top: 12px; }
+  #links { right: 12px; top: 8px; }
+  #stage { background: url(bilder/start_hoch.webp) center/100% auto no-repeat; }
+  #links > * { padding: 6px 0; }
+  nav { width: calc(100% - 24px); bottom: calc(16px + var(--bar)); grid-template-columns: 56px 1fr 56px; }
+  nav button { min-height: 56px; }
+  #info { padding: 36px 12px; }
+  #views text { font-size: 19px; }
+  #info > div { position: static; margin-top: 36px; }
+  #facts { gap: 0 16px; }
+}
+#ways { display: flex; flex-wrap: wrap; gap: 0 24px; }

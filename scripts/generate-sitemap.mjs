@@ -21,6 +21,8 @@ const pages = [
   { loc: '/de/mosh_unit', source: 'src/content/mosh-unit.ts', en: '/mosh_unit', de: '/de/mosh_unit' },
   { loc: '/photo_unit', source: 'src/content/home.ts', en: '/photo_unit', de: '/de/photo_unit' },
   { loc: '/de/photo_unit', source: 'src/content/home.ts', en: '/photo_unit', de: '/de/photo_unit' },
+  { loc: '/zahnbox/', source: 'public/zahnbox/index.html', en: '/zahnbox/', de: '/de/zahnbox/' },
+  { loc: '/de/zahnbox/', source: 'public/de/zahnbox/index.html', en: '/zahnbox/', de: '/de/zahnbox/' },
   // EN only
   { loc: '/datamoshing', source: 'src/content/datamoshing.ts', en: '/datamoshing' },
   { loc: '/how-to-datamosh', source: 'src/content/datamoshing.ts', en: '/how-to-datamosh' },

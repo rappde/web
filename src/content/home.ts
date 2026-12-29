@@ -33,7 +33,7 @@ export interface HomeWork {
   /** statt Bild: Video ohne Ton, `poster` bis zum Abspielen */
   video?: { src: string; poster: string; label: string }
   /** eigene Unterseite des Werks, Link unter dem Text */
-  page?: { href: string; label: string }
+  page?: { href: string; label: string; /** plain file in public/, no router link */ file?: boolean }
   /** Platzhalter, solange ein Bild fehlt */
   placeholder?: string
 }
@@ -68,6 +68,7 @@ export const STAGE: Record<string, string> = {
   fragmente: '/images/fragmente-plakat.jpg',
   mine: '/images/mine.jpg',
   'photo-unit': '/images/photo-unit.jpg',
+  zahnbox: '/images/zahnbox-ordnung.jpg',
   'mosh-unit': '/mosh/v2-melt.jpg',
   gefuehle: '/images/gefuehle.jpg',
   'glueck-exe': '/images/glueck-exe.jpg',
@@ -179,6 +180,26 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/photo-unit-button.jpg', alt: 'Close-up of the crate front: the screen reads PRESS THE BUTTON with arrows pointing down to the round white button.' },
           { src: '/images/photo-unit-nachtyard.jpg', alt: 'PHOTO UNIT at Nachtyard in Düsseldorf: the crate on a stand under a softbox, the screen reads FOTOBOX and PRESS THE BUTTON.' },
           { src: '/images/photo-unit-nachtyard-print.jpg', alt: 'A guest at Nachtyard photographs a fresh thermal print with the Nachtyard logo on it.' },
+        ],
+      },
+      {
+        id: 'zahnbox',
+        label: 'Zahnbox',
+        title: 'Zahnbox',
+        year: '2026',
+        page: { href: '/zahnbox/', label: 'Watch the box at work', file: true },
+        desc: [
+          P('In dental labs, cases sit in plastic trays piled up crooked, with loose bags next to them. Sooner or later nobody knows which part belongs to whom.'),
+          P('I designed a box where every part has its place. Big cases get several boxes. They slide into each other and travel between practice and lab as one stack.'),
+          P('A code on the front opens the case on the iPad, a slider shows where the box is. So far it is a finished design, the pictures are 3D renderings.'),
+        ],
+        gallery: [
+          { src: '/images/zahnbox-ordnung.jpg', alt: 'Three open white boxes side by side, with dental models in dark foam, tools in a small tray and the order sheet held by a magnet on the clear lid.' },
+          { src: '/images/zahnbox-chaos.jpg', alt: 'Three plastic trays piled up crooked, next to them two zip bags with dental models, tools and paper all mixed up.' },
+          { src: '/images/zahnbox-stapel.jpg', alt: 'Three closed boxes sliding into each other to form a stack.' },
+          { src: '/images/zahnbox-ipad.jpg', alt: 'An iPad shows case 198405 with a bridge marked in red, next to it the closed box with QR code and slider.' },
+          { src: '/images/zahnbox-regal.jpg', alt: 'White boxes hanging in rows on metal rails on a wall.' },
+          { src: '/images/zahnbox-wagen.jpg', alt: 'A trolley with three shelves full of stacked boxes.' },
         ],
       },
       {
@@ -433,6 +454,26 @@ export const home: Record<Lang, HomeContent> = {
           { src: '/images/photo-unit-button.jpg', alt: 'Nahaufnahme der Kistenfront: auf dem Bildschirm steht PRESS THE BUTTON, Pfeile zeigen auf den runden weißen Knopf.' },
           { src: '/images/photo-unit-nachtyard.jpg', alt: 'PHOTO UNIT beim Nachtyard in Düsseldorf: die Kiste auf einem Stativ unter einer Softbox, auf dem Bildschirm steht FOTOBOX und PRESS THE BUTTON.' },
           { src: '/images/photo-unit-nachtyard-print.jpg', alt: 'Ein Gast beim Nachtyard fotografiert einen frischen Thermodruck mit dem Nachtyard-Logo.' },
+        ],
+      },
+      {
+        id: 'zahnbox',
+        label: 'Zahnbox',
+        title: 'Zahnbox',
+        year: '2026',
+        page: { href: '/de/zahnbox/', label: 'Die Box in Bewegung ansehen', file: true },
+        desc: [
+          P('Im Dentallabor liegen Fälle in Plastikschalen schief aufeinander, daneben lose Tüten. Irgendwann weiß keiner mehr, welches Teil zu wem gehört.'),
+          P('Ich habe eine Box entworfen, in der jedes Teil seinen Platz hat. Große Fälle bekommen mehrere Boxen. Die schieben sich ineinander und gehen als ein Stapel zwischen Praxis und Labor hin und her.'),
+          P('Ein Code vorne öffnet den Fall auf dem iPad, ein Schieber zeigt, wo die Box gerade ist. Bisher ist das ein fertiger Entwurf, die Bilder sind 3D-Renderings.'),
+        ],
+        gallery: [
+          { src: '/images/zahnbox-ordnung.jpg', alt: 'Drei offene weiße Boxen nebeneinander, mit Zahnmodellen in dunklem Schaumstoff, Werkzeug in einer kleinen Schale und dem Zettel per Magnet am klaren Deckel.' },
+          { src: '/images/zahnbox-chaos.jpg', alt: 'Drei Plastikschalen schief aufeinander, daneben zwei Tüten mit Zahnmodellen, Werkzeug und Zetteln, alles durcheinander.' },
+          { src: '/images/zahnbox-stapel.jpg', alt: 'Drei geschlossene Boxen schieben sich zu einem Stapel ineinander.' },
+          { src: '/images/zahnbox-ipad.jpg', alt: 'Ein iPad zeigt Fall 198405 mit rot markierter Brücke, daneben die geschlossene Box mit QR-Code und Schieber.' },
+          { src: '/images/zahnbox-regal.jpg', alt: 'Weiße Boxen hängen in Reihen an Metallschienen an der Wand.' },
+          { src: '/images/zahnbox-wagen.jpg', alt: 'Ein Rollwagen mit drei Ebenen voller gestapelter Boxen.' },
         ],
       },
       {

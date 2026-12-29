@@ -366,7 +366,9 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
               ))}
               {w.page && (
                 <p>
-                  <span><Link to={w.page.href}>{w.page.label} →</Link></span>
+                  <span>
+                    {w.page.file ? <a href={w.page.href}>{w.page.label} →</a> : <Link to={w.page.href}>{w.page.label} →</Link>}
+                  </span>
                 </p>
               )}
             </div>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<base href="/zahnbox/">
+<title>Zahnbox. Stackable box for dental labs, Demien Rapp</title>
+<meta name="description" content="A stackable box for dental work. Models, tools and order sheet of a case stay together between practice and lab, with QR code and status slider.">
+<link rel="canonical" href="https://rappde.com/zahnbox/">
+<link rel="alternate" hreflang="en" href="https://rappde.com/zahnbox/">
+<link rel="alternate" hreflang="de" href="https://rappde.com/de/zahnbox/">
+<link rel="alternate" hreflang="x-default" href="https://rappde.com/zahnbox/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Demien Rapp">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Zahnbox. Stackable box for dental labs, Demien Rapp">
+<meta property="og:description" content="A stackable box for dental work. Models, tools and order sheet of a case stay together between practice and lab, with QR code and status slider.">
+<meta property="og:url" content="https://rappde.com/zahnbox/">
+<meta property="og:image" content="https://rappde.com/zahnbox/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ececeb">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="app.js" as="script">
+<script>
+for (var l = navigator.languages || [navigator.language || ''], i = 0; i < l.length; i++) { if (/^de/i.test(l[i])) { location.replace('/de/zahnbox/' + location.hash); break } if (/^en/i.test(l[i])) break }   // German browser: German page, same rule as the start page
+</script>
+<script>addEventListener('error', function () { if (!window.promo) document.documentElement.className = 'plain' })</script>
+</head>
+<body>
+<main>
+<section id="film">
+<div id="stage" aria-label="Film: crooked trays and bags turn into three boxes that stack, ride a trolley, hang on a shelf and get scanned.">
+  <header><h1>Zahnbox</h1></header>
+  <p id="links"><a class="pdf" href="Zahnbox.pdf" download>PDF mit Infos</a></p>
+  <nav><button id="prev"><svg viewBox="0 0 24 24"><path d="M21 12H4M11 5l-7 7 7 7"/></svg></button><p id="name" aria-live="polite">Too much stuff. What belongs to whom?</p><button id="next"><svg viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></nav>
+</div>
+</section>
+<section id="info">
+  <svg id="views" viewBox="-50 -8 580 356" role="img" aria-label="Box von vorn, von der Seite und von oben. 260 mal 190 mal 90 Millimeter.">
+    <image href="bilder/vorn.webp" x="-10" y="-75" width="280" height="240"/><image href="bilder/seite.webp" x="285" y="-75" width="280" height="240"/><image href="bilder/oben.webp" x="-10" y="125" width="280" height="240"/>
+    <path d="M0 112H260M0 108v8M260 108v8"/><text x="130.0" y="131" text-anchor="middle">260</text><path d="M330 112H520M330 108v8M520 108v8"/><text x="425.0" y="131" text-anchor="middle">190</text><path d="M-14 0V90M-18 0h8M-18 90h8"/><text x="-23" y="45.0" text-anchor="end" dominant-baseline="central">90</text>
+  </svg>
+  <div><dl id="facts"></dl>
+  <p><a class="pdf" href="Zahnbox.pdf" download>PDF mit Infos</a></p>
+  <p id="by"></p>
+  <p id="ways"><a data-home="1" data-de="Alle Arbeiten" data-en="All works" href="/">All works</a> <a href="/impressum">Impressum</a> <a data-de="Datenschutz" data-en="Privacy" href="/datenschutz">Privacy</a></p></div>
+</section>
+</main>
+<script>
+addEventListener('load', function () { requestAnimationFrame(function () { setTimeout(function () { var s = document.createElement('script'); s.src = 'app.js'; document.body.append(s) }, 50) }) })
+</script>
+</body>
+</html>
