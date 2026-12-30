@@ -1,79 +1,78 @@
-import { Fragment } from 'react'
-import type { GeoPageContent, GeoBlock, GeoLink } from '@/content/datamoshing'
-import { Shell, SmartLink } from './Shell'
+import { useRef, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
+import type { GeoPageContent, GeoBlock, GeoClip, GeoFaq } from '@/content/datamoshing'
+import { SmartLink } from './Shell'
 import { GeoSeo } from './GeoSeo'
 import { LegDrawing } from './klann/LegDrawing'
+import { useTurns } from './useTurns'
+import '@/styles/n20.css'
+import '@/styles/article.css'
 
-function LinkList({ links }: { links: GeoLink[] }) {
-  return (
-    <ul className="links">
-      {links.map((link) => (
-        <li key={link.href}>
-          <SmartLink href={link.href}>
-            {link.label}
-            <span aria-hidden="true"> {link.href.startsWith('/') ? '→' : '↗'}</span>
-          </SmartLink>
-          <span className="note">{link.note}</span>
-        </li>
-      ))}
-    </ul>
+/* The guides, in the frame of the N20 Mini page: one moving picture, the name
+   with the answer next to it, then everything on three columns. */
+
+function Clip({ clip }: { clip: GeoClip }) {
+  return clip.video ? (
+    <video src={clip.video} poster={clip.poster} aria-label={clip.alt} muted playsInline preload="none" />
+  ) : (
+    <img src={clip.poster} alt={clip.alt} width={1600} height={900} loading="lazy" />
   )
 }
 
-function Block({ block }: { block: GeoBlock }) {
+function Block({ block, faq }: { block: GeoBlock; faq?: GeoFaq[] }) {
   switch (block.kind) {
+    case 'h':
+      return <h2>{block.text}</h2>
     case 'p':
       return <p>{block.text}</p>
+    case 'clip':
+      return <Clip clip={block.clip} />
+    case 'facts':
+      return (
+        <dl>
+          {block.facts.map((f) => (
+            <div key={f.name}>
+              <dt>{f.href ? <SmartLink href={f.href}>{f.name}</SmartLink> : f.name}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )
     case 'list':
       return (
-        <ul>
-          {block.items.map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      )
-    case 'steps':
-      return (
-        <ol className="steps">
-          {block.steps.map((step, i) => (
-            <li key={i}>
-              <h3>{step.name}</h3>
-              <p>{step.text}</p>
-            </li>
+        <ol className="artList">
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ol>
       )
-    case 'links':
-      return <LinkList links={block.links} />
-    case 'image':
-      return <img src={block.src} alt={block.alt} width={block.width} height={block.height} style={{ height: 'auto' }} loading="lazy" />
-    case 'leg':
-      return <LegDrawing />
+    case 'faq':
+      return (
+        <div className="artFaq">
+          {faq?.map((item) => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      )
     case 'table':
       return (
-        <div className="tablewrap">
+        <div className="artTable">
           <table>
             <thead>
               <tr>
-                {block.table.head.map((h, i) => (
-                  <th scope="col" key={i}>
-                    {h}
-                  </th>
-                ))}
+                {block.table.head.map((h, i) => (h ? <th scope="col" key={i}>{h}</th> : <td key={i} />))}
               </tr>
             </thead>
             <tbody>
-              {block.table.rows.map((row, r) => (
-                <tr key={r}>
-                  {row.map((cell, c) =>
-                    block.table.rowHeader && c === 0 ? (
-                      <th scope="row" key={c}>
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={c}>{cell}</td>
-                    ),
-                  )}
+              {block.table.rows.map(([name, ...cells]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  {cells.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -84,66 +83,46 @@ function Block({ block }: { block: GeoBlock }) {
 }
 
 export function GeoPage({ page }: { page: GeoPageContent }) {
-  const last = page.breadcrumb.length - 1
+  const root = useRef<HTMLDivElement>(null)
+  useTurns(root)
 
   return (
     <>
       <GeoSeo content={page} />
-      <Shell
-        title={
-          <nav aria-label="Breadcrumb">
-            {page.breadcrumb.map((b, i) => (
-              <Fragment key={b.path}>
-                {i > 0 && <span aria-hidden="true"> / </span>}
-                {i === last ? <span aria-current="page">{b.name}</span> : <SmartLink href={b.path}>{b.name}</SmartLink>}
-              </Fragment>
-            ))}
-          </nav>
-        }
-        groups={[
-          {
-            kind: page.eyebrow,
-            links: [
-              ...page.sections.map((s) => ({ href: `#${s.id}`, label: s.heading })),
-              ...(page.faq ? [{ href: '#faq', label: 'Questions' }] : []),
-            ],
-          },
-        ]}
-      >
-        <article>
-          <h1>{page.h1}</h1>
-          <p className="lede">{page.tldr}</p>
-          <p className="meta">Last updated: {page.updatedLabel}</p>
+      <div className="km art" ref={root}>
+        <main>
+          <div className="kmFirst">
+            <div className={page.stage === 'leg' ? 'kmStage artLeg' : 'kmStage'}>
+              {page.stage === 'leg' ? <LegDrawing /> : <Clip clip={page.stage} />}
+              <Link className="kmHome" to="/">Works</Link>
+            </div>
+            <div className="kmBand"><div>
+              <h1 style={{ '--em': page.em } as CSSProperties}>{page.h1}</h1>
+              <div className="artSay">
+                <p>{page.tldr}</p>
+                <SmartLink className="kmGo" href={page.go.href}>{page.go.label} →</SmartLink>
+              </div>
+            </div></div>
+          </div>
 
-          {page.sections.map((section) => (
-            <section id={section.id} key={section.id} aria-labelledby={`${section.id}-h`}>
-              <h2 id={`${section.id}-h`}>{section.heading}</h2>
-              {section.blocks.map((block, i) => (
-                <Block block={block} key={i} />
-              ))}
-            </section>
-          ))}
-
-          {page.faq && (
-            <section id="faq" aria-labelledby="faq-h">
-              <h2 id="faq-h">Questions</h2>
-              <dl className="faq">
-                {page.faq.map((item, i) => (
-                  <Fragment key={i}>
-                    <dt>{item.q}</dt>
-                    <dd>{item.a}</dd>
-                  </Fragment>
+          <div className="artGrid">
+            {page.columns.map((column, i) => (
+              <section key={i} className={column.wide && `wide${column.wide}`}>
+                {column.blocks.map((block, j) => (
+                  <Block block={block} faq={page.faq} key={j} />
                 ))}
-              </dl>
-            </section>
-          )}
-
-          <section aria-labelledby="related-h">
-            <h2 id="related-h">Read next</h2>
-            <LinkList links={page.related} />
-          </section>
-        </article>
-      </Shell>
+              </section>
+            ))}
+          </div>
+        </main>
+        <nav className="artWays" aria-label="More">
+          {page.related.map((l) => (
+            <SmartLink href={l.href} key={l.href}>{l.label}</SmartLink>
+          ))}
+          <Link to="/impressum">Impressum</Link>
+          <Link to="/datenschutz">Privacy</Link>
+        </nav>
+      </div>
     </>
   )
 }

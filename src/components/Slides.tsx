@@ -13,7 +13,8 @@ const VIDEO_MS = 7000
 /* The pictures of a work in one frame. They change by themselves while the
    frame is in the middle of the window, with a plain cut. Whoever swipes, taps
    or uses the arrows takes over, then nothing changes by itself any more.
-   Without JS and with reduced motion it is a row to swipe. */
+   Without JS and with reduced motion it is a row to swipe. On wide windows
+   several works stand next to each other, there nothing moves by itself. */
 export function Slides({ media, off, next, back }: { media: Media[]; off: boolean; next: string; back: string }) {
   const row = useRef<HTMLDivElement>(null)
   const [at, setAt] = useState(0)
@@ -31,7 +32,7 @@ export function Slides({ media, off, next, back }: { media: Media[]; off: boolea
 
   useEffect(() => {
     if (off) return
-    setAuto(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    setAuto(!matchMedia('(prefers-reduced-motion: reduce), (min-width: 1024px)').matches)
     // only the band in the middle of the window counts
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' })
     io.observe(row.current!)

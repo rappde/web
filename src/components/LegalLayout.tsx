@@ -25,6 +25,7 @@ export function LegalLayout({ doc, metaTitle }: { doc: LegalDoc; metaTitle: stri
           },
         ]}
       >
+        <div className="docGrid">
         <h1>{doc.title}</h1>
         <p className="meta">{doc.updated}</p>
 
@@ -44,6 +45,7 @@ export function LegalLayout({ doc, metaTitle }: { doc: LegalDoc; metaTitle: stri
             )}
           </section>
         ))}
+        </div>
       </Shell>
     </>
   )

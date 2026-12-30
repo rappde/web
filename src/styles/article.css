@@ -1,0 +1,113 @@
+/* Guides (GeoPage.tsx) and /photo_unit. Frame and the three columns come from
+   n20.css, everything here starts on one of their lines. */
+.km h2{font-size:28px;line-height:34px;margin:0 0 10px;text-wrap:balance}
+.art .kmStage{cursor:auto;touch-action:auto;user-select:auto;-webkit-user-select:auto}
+.art .kmStage > :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* --em is the width of the name in em. Letters like g reach below the line, the
+   text next to it stays on the line. */
+.art .kmBand > div > *{--w:calc((200cqw - var(--pad)) / 3);margin-bottom:var(--drop,0)}
+.art .kmBand h1{font-size:calc(var(--w) / var(--em));padding-top:.12em;margin-bottom:var(--drop,0)}
+.art .kmBand{padding-bottom:calc(var(--pad) + 1.5vw)}
+.artSay p{margin-bottom:14px;font-size:22px;line-height:29px;text-wrap:pretty}
+.kmGo{display:block;padding:12px 16px;font-size:28px;line-height:36px;white-space:nowrap;background:var(--ink);color:var(--paper)!important;text-decoration:none}
+.kmGo:hover{text-decoration:underline;text-underline-offset:.2em}
+
+.artGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--pad) * 2) var(--pad);padding:0 var(--pad) calc(var(--pad) * 2);align-items:start}
+.km .artGrid section{padding:0}
+.artGrid .wide2{grid-column:span 2}
+.artGrid .wide3{grid-column:span 3}
+.artGrid section > h2:first-child{margin-top:-6px} /* capitals level with the picture next to it */
+.artGrid :is(video,img){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.artGrid :is(video,img) + h2{margin-top:14px;margin-bottom:4px}
+.artGrid :is(p,dl,ol,.artTable,.artFaq) + h2{margin-top:32px}
+.artGrid p{text-wrap:pretty}
+.artGrid p + dl{margin-top:14px}
+.artGrid dl + p,.artGrid :is(video,img) + p{margin-top:8px}
+.artGrid .artTable + p{margin-top:14px}
+.km .artGrid dl{margin-top:0}
+.km .artGrid p + dl{margin-top:14px}
+.km .artGrid dl>div{grid-template-columns:7em minmax(0,1fr)}
+.km .artGrid .wide2 dl>div{grid-template-columns:calc((100% - var(--pad)) / 2) minmax(0,1fr);gap:var(--pad)}
+
+.km .artList{list-style:decimal;padding-left:1.4em}
+.artList li + li{margin-top:8px}
+
+.artTable{overflow-x:auto}
+.artTable table{width:100%;border-collapse:collapse;table-layout:fixed}
+.artTable :is(th,td){padding:7px 12px 7px 0;text-align:left;vertical-align:top;font-weight:400;border-top:1px solid var(--ink)}
+.artTable thead :is(th,td){border-top:0;padding-top:0}
+.artTable th:first-child,.artTable thead td:first-child{width:46%}
+/* half columns: the name takes column 1, the fourth cell starts on column 3 */
+@media (min-width:768px){
+  .wide3 .artTable tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--pad);border-top:1px solid var(--ink)}
+  .wide3 .artTable thead tr{border-top:0}
+  .wide3 .artTable :is(th,td){width:auto;border:0;padding-right:0}
+  .wide3 .artTable tr > :first-child{grid-column:span 2;width:auto}
+}
+.wide3 .artTable tbody th{font-size:28px;line-height:34px}
+.wide3 .artTable :is(th,td){padding-block:12px}
+
+.artFaq details{border-top:1px solid var(--ink);padding:9px 0}
+.artFaq details:last-child{border-bottom:1px solid var(--ink)}
+.artFaq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.artFaq summary::-webkit-details-marker{display:none}
+.artFaq summary::after{content:"+"}
+.artFaq details[open] summary::after{content:"–"}
+.artFaq summary:hover{text-decoration:underline}
+.artFaq p{margin-top:6px;padding-right:2em}
+
+.artWays{display:flex;flex-wrap:wrap;gap:4px 24px;padding:0 var(--pad) var(--pad)}
+
+/* /klann-linkage: moving drawing of the leg, sliders on column 3 */
+.artLeg .leg{position:absolute;inset:var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--pad)}
+.leg svg{grid-column:span 2;width:100%;height:100%;min-height:0;overflow:visible}
+.leg path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
+.leg .crank,.leg .way{stroke:#f5220b}
+.leg .way{stroke-width:.35;stroke-dasharray:.1 1.1;stroke-linecap:round}
+.leg circle{fill:var(--stage);stroke:var(--ink);stroke-width:.5}
+.leg .tip{fill:#f5220b;stroke:none}
+.leg .fix{fill:var(--ink);stroke:none}
+.leg text{font-size:2.6px;fill:var(--ink)}
+.legSet{align-self:end}
+.legSet label{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;align-items:center;min-height:40px}
+.legSet input{width:100%;accent-color:#f5220b}
+.legSet p{margin-top:8px}
+.km .legSet button{padding:8px 16px 8px 0;text-decoration:underline}
+
+@media (max-width:1279px) and (min-width:768px){
+  .artGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .artGrid .wide3{grid-column:span 2}
+  .artSay p{font-size:19px;line-height:25px}
+  .legSet label{grid-template-columns:1fr;gap:0}
+}
+@media (max-width:767px){
+  .km h2{font-size:24px;line-height:30px}
+  .art .kmStage{aspect-ratio:4/3}
+  .art .kmBand > div > *{--w:100cqw}
+  .art .kmBand{padding-bottom:20px}
+  .art .kmBand h1{margin-bottom:.12em}
+  .artSay p{font-size:20px;line-height:27px}
+  .kmGo{font-size:22px;line-height:32px}
+  .artGrid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .artGrid :is(.wide2,.wide3){grid-column:auto}
+  .km .artGrid .wide2 dl>div{grid-template-columns:7em minmax(0,1fr);gap:16px}
+  .wide3 .artTable table{min-width:680px}
+  .wide3 .artTable tbody th{font-size:18px;line-height:26px}
+  .artWays a{padding:8px 0}
+  .art .artLeg{aspect-ratio:auto}
+  .artLeg .leg{position:static;display:block;padding:64px var(--pad) 8px}
+  .leg text{font-size:3.4px}
+  .legSet label{grid-template-columns:9.5em minmax(0,1fr);min-height:44px}
+}
+
+/* /photo_unit: one picture per column. On phones the box first, two below it */
+.photo .kmStage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pad);padding:var(--pad) var(--pad) 0;background:var(--paper)}
+.photo .kmStage > img{position:static;min-height:0}
+.photo .artGrid img{aspect-ratio:4/3}
+@media (min-width:768px){ .artSay:has(.kmGet[open]) p{visibility:hidden} } /* the menu opens over the text */
+@media (max-width:767px){
+  .photo .kmStage{aspect-ratio:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo .kmStage > img{aspect-ratio:1}
+  .photo .kmStage > img:first-child{grid-column:1 / -1}
+}

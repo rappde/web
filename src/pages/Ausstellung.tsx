@@ -236,7 +236,6 @@ export default function Ausstellung() {
             </div>
           </div>
         </div>
-      </div>
 
       <section>
         <h2>Die Ausstellung</h2>
@@ -257,6 +256,7 @@ export default function Ausstellung() {
           ))}
         </ul>
       </section>
+      </div>
     </Shell>
   )
 }

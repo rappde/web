@@ -343,7 +343,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
               <li><a href="https://www.instagram.com/rappde_" target="_blank" rel="me noopener">Instagram</a></li>
               <li><a href="mailto:demien.rp@gmail.com">Mail</a></li>
             </ul>
-            <a className="qr" href="/images/demien-portrait.jpg" target="_blank" rel="noopener" aria-label={c.qrLabel}>
+            <a className="qr" href="/images/demien-portrait-glitch.jpg" target="_blank" rel="noopener" aria-label={c.qrLabel}>
               <img src="/images/qr-code.png" alt={c.qrAlt} />
             </a>
           </div>

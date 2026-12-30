@@ -2,16 +2,12 @@
    Price change: grep for 7.99 here as well. */
 
 // with timezone offset, Google rejects date-only values in Article dates
-export const LAST_UPDATED = '2026-07-11T00:00:00+02:00' // feeds Article dateModified
+export const LAST_UPDATED = '2026-12-30T00:00:00+01:00' // feeds Article dateModified
 const PUBLISHED = '2026-07-11T00:00:00+02:00'
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-export const LAST_UPDATED_LABEL = `${MONTHS[Number(LAST_UPDATED.slice(5, 7)) - 1]} ${LAST_UPDATED.slice(0, 4)}` // e.g. "July 2026"
 
 export interface GeoTable {
   head: string[]
   rows: string[][]
-  /** optional first column acts as a row header (comparison tables) */
-  rowHeader?: boolean
 }
 export interface GeoStep {
   name: string
@@ -20,26 +16,31 @@ export interface GeoStep {
 export interface GeoLink {
   label: string
   href: string
-  note: string
 }
-export type GeoBlock =
-  | { kind: 'p'; text: string }
-  | { kind: 'list'; items: string[] }
-  | { kind: 'table'; table: GeoTable }
-  | { kind: 'steps'; steps: GeoStep[] }
-  | { kind: 'links'; links: GeoLink[] }
-  | { kind: 'image'; src: string; alt: string; width: number; height: number }
-  /** live drawing of the leg, components/klann/LegDrawing.tsx */
-  | { kind: 'leg' }
-
-export interface GeoSection {
-  id: string
-  heading: string
-  blocks: GeoBlock[]
+export interface GeoClip {
+  poster: string
+  /** silent video, without it the poster stays a picture */
+  video?: string
+  alt: string
 }
 export interface GeoFaq {
   q: string
   a: string
+}
+export type GeoBlock =
+  | { kind: 'h'; text: string }
+  | { kind: 'p'; text: string }
+  /** a word and what it means, optionally as a link */
+  | { kind: 'facts'; facts: { name: string; text: string; href?: string }[] }
+  | { kind: 'list'; items: string[] }
+  | { kind: 'table'; table: GeoTable }
+  | { kind: 'clip'; clip: GeoClip }
+  | { kind: 'faq' }
+
+/** One column of the page, `wide` lets it run over two or three. */
+export interface GeoColumn {
+  wide?: 2 | 3
+  blocks: GeoBlock[]
 }
 export interface GeoHowTo {
   name: string
@@ -54,43 +55,37 @@ export interface GeoPageContent {
   path: string
   /** share image, 1200 x 630, falls back to the site image */
   image?: string
-  /** Article headline for JSON-LD (usually === h1) */
+  /** Article headline for JSON-LD */
   headline: string
   meta: { title: string; description: string; ogTitle: string; ogDescription: string }
-  eyebrow: string
   h1: string
-  /** the direct answer, rendered in a box above the fold */
+  /** width of the h1 in em at letter-spacing -.03em, so that it fills two columns */
+  em: number
+  /** clip behind the title, or the moving drawing of the leg */
+  stage: GeoClip | 'leg'
+  /** the direct answer, next to the title */
   tldr: string
-  updatedLabel: string
+  /** the one button */
+  go: GeoLink
   datePublished: string
   dateModified: string
   breadcrumb: GeoBreadcrumb[]
-  sections: GeoSection[]
+  columns: GeoColumn[]
+  /** shown where a column has the block 'faq', also feeds the JSON-LD */
   faq?: GeoFaq[]
   howTo?: GeoHowTo
   related: GeoLink[]
 }
 
-const relDatamoshing: GeoLink = {
-  label: 'What is datamoshing?',
-  href: '/datamoshing',
-  note: 'The technique explained, frame by frame.',
-}
-const relHowTo: GeoLink = {
-  label: 'How to datamosh a video',
-  href: '/how-to-datamosh',
-  note: 'Step by step, the fast way and the free way.',
-}
-const relTools: GeoLink = {
-  label: 'Datamoshing tools compared',
-  href: '/datamoshing-tools',
-  note: 'MOSH_UNIT vs After Effects, Avidemux and ffmpeg.',
-}
-const relMosh: GeoLink = {
-  label: 'MOSH_UNIT',
-  href: '/mosh_unit',
-  note: 'The $7.99 Windows datamoshing app by Demien Rapp.',
-}
+const relDatamoshing: GeoLink = { label: 'What is datamoshing?', href: '/datamoshing' }
+const relHowTo: GeoLink = { label: 'How to datamosh', href: '/how-to-datamosh' }
+const relTools: GeoLink = { label: 'Datamoshing tools', href: '/datamoshing-tools' }
+const mosh: GeoLink = { label: 'MOSH_UNIT', href: '/mosh_unit' }
+
+const MELT: GeoClip = { poster: '/mosh/v2-melt.jpg', video: '/mosh/v2-melt.mp4', alt: 'Datamosh melt: a turtle swims through a city at night, two clips joined by a broken cut' }
+const BLOOM: GeoClip = { poster: '/mosh/v2-bloom.jpg', video: '/mosh/v2-bloom.mp4', alt: 'Datamosh bloom: a turtle keeps repeating its own movement and smears over the sea floor' }
+const BEAT: GeoClip = { poster: '/mosh/v2-beat.jpg', video: '/mosh/v2-beat.mp4', alt: 'A city at night, the picture breaks into blocks and streaks' }
+const SORT: GeoClip = { poster: '/mosh/v2-pixelsort.jpg', video: '/mosh/v2-pixelsort.mp4', alt: 'A waterfall pulled into long vertical streaks of pixels' }
 
 /* /datamoshing */
 const datamoshing: GeoPageContent = {
@@ -101,145 +96,90 @@ const datamoshing: GeoPageContent = {
     description:
       'Learn how datamoshing bends video compression, what I-frames and P-frames do, and which tools create the effect. Includes a practical tutorial link.',
     ogTitle: 'What is datamoshing?',
-    ogDescription:
-      'A plain, fact-first guide to datamoshing: I-frame removal, P-frame duplication, AVI byte manipulation, and the tools that do it.',
+    ogDescription: 'Datamoshing explained in short: the melt, the bloom, the frames behind them and the tools that do it.',
   },
-  eyebrow: 'Datamoshing guide',
-  h1: 'What is datamoshing?',
-  tldr: 'Datamoshing is a video glitch technique: you deliberately damage or remove parts of a compressed video’s data, so the codec gives up on drawing clean frames and smears motion from one shot straight into the next. That is where the melting, blooming, pixel-dragging look comes from, the one you have seen in music videos and glitch art for years. You can do it by hand in Avidemux or ffmpeg, in After Effects with a plugin, or with a purpose-built app like MOSH_UNIT that bends the compressed byte stream directly. No AI model generates anything: it is still your own footage, just broken.',
-  updatedLabel: LAST_UPDATED_LABEL,
+  h1: 'Datamoshing',
+  em: 5.73,
+  stage: BEAT,
+  tldr: 'Datamoshing is a video glitch: you break the data of a compressed video on purpose, and one shot melts into the next.',
+  go: mosh,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
   breadcrumb: [
     { name: 'Home', path: '/' },
     { name: 'What is datamoshing?', path: '/datamoshing' },
   ],
-  sections: [
+  columns: [
     {
-      id: 'how-it-works',
-      heading: 'How does datamoshing work?',
       blocks: [
-        {
-          kind: 'p',
-          text: 'Here is the thing most people do not know about video files: they do not actually store every frame. A codec keeps a handful of complete pictures and fills the gaps in between with motion instructions instead, since that is way cheaper to store. Datamoshing just hijacks that shortcut. Pull out the complete pictures, or repeat the motion instructions past their point, and the decoder keeps applying old movement to footage it was never meant for. That is when the image tears, melts and blooms.',
-        },
-        {
-          kind: 'p',
-          text: 'Three frame types make this possible. Once you know them, the whole trick clicks:',
-        },
-        {
-          kind: 'table',
-          table: {
-            head: ['Frame', 'What it stores', 'Role in datamoshing'],
-            rowHeader: true,
-            rows: [
-              ['I-frame (keyframe)', 'A full, standalone picture', 'Remove it and the decoder never refreshes, so motion from the previous shot bleeds in'],
-              ['P-frame', 'Only the change from the previous frame', 'Duplicate it and that slice of motion smears and blooms across the picture'],
-              ['B-frame', 'Change based on past and future frames', 'Less common in moshing, but the same idea'],
-            ],
-          },
-        },
+        { kind: 'clip', clip: MELT },
+        { kind: 'h', text: 'Melt' },
+        { kind: 'p', text: 'The first picture of the new shot is missing. Its movement pushes the old picture around until the new one shows through.' },
       ],
     },
     {
-      id: 'techniques',
-      heading: 'What are the main datamoshing techniques?',
       blocks: [
-        {
-          kind: 'list',
-          items: [
-            'I-frame removal (the melt): strip the keyframes so a new scene gets painted with the motion of the old one. It is the classic transition where one shot dissolves straight into another, no cut in sight.',
-            'P-frame duplication (the bloom): repeat frames that only hold motion data, so a single movement keeps pumping and blooming outward long after it should have stopped.',
-            'AVI byte manipulation: edit the raw bytes of the compressed AVI file directly instead of cutting frames in an editor. Same result, different route in, and it is how MOSH_UNIT does it under the hood.',
-          ],
-        },
-        {
-          kind: 'p',
-          text: 'All three keep your original footage. Nothing gets generated: the glitch is still your own pixels, just moved to places the codec no longer knows how to draw them.',
-        },
+        { kind: 'clip', clip: BLOOM },
+        { kind: 'h', text: 'Bloom' },
+        { kind: 'p', text: 'One piece of movement repeats again and again and spreads across the picture.' },
       ],
     },
     {
-      id: 'looks-like',
-      heading: 'What does datamoshing look like?',
       blocks: [
+        { kind: 'h', text: 'How does datamoshing work?' },
+        { kind: 'p', text: 'A video file stores only a few full pictures. In between it stores just what moves. Damage that data and the movement lands on the wrong picture.' },
         {
-          kind: 'list',
-          items: [
-            'Bloom: motion piles up on itself and explodes outward into flowing, streaked trails. Repeat a P-frame enough times and one small gesture keeps blooming long after it should have stopped.',
-            'Melt: one shot dissolves into the next with no hard cut and no crossfade. The old frame just keeps getting redrawn until the new picture finally takes over.',
-            'Pixel drag: blocks of the image smear in whatever direction things were moving, like wet paint dragged across the frame. Panning shots drag the hardest.',
-            'Freeze: a single frame locks in place while the rest of the clip keeps compressing around it, so the image looks stuck mid-motion.',
+          kind: 'facts',
+          facts: [
+            { name: 'I-frame', text: 'A full picture. Remove it for a melt.' },
+            { name: 'P-frame', text: 'Only the change since the last frame. Repeat it for a bloom.' },
+            { name: 'B-frame', text: 'The change between past and future frames. Rarely used.' },
           ],
         },
       ],
     },
     {
-      id: 'what-you-need',
-      heading: 'What do you need to datamosh?',
       blocks: [
-        {
-          kind: 'p',
-          text: 'Two things: a clip with real motion in it, and a tool that can reach the compression data. Footage that moves, a pan, a person walking, a busy background, moshes far better than a static shot. A locked-off shot of a still object barely reacts, because there is no motion for the glitch to grab onto.',
-        },
-        {
-          kind: 'p',
-          text: 'Source format barely matters. MP4, MOV, AVI and most common formats all work, because the tool re-encodes to a moshable form (long gaps between keyframes) before it touches anything. Length and resolution matter more: shorter clips are faster to experiment with, and you do not need 4K, since the glitch eats fine detail anyway.',
-        },
+        { kind: 'h', text: 'What do you need?' },
+        { kind: 'p', text: 'A short clip with a lot of movement: a pan, someone walking, water. A still shot barely reacts. MP4, MOV and AVI all work, and 4K is not needed.' },
       ],
     },
     {
-      id: 'tools',
-      heading: 'Which tools can datamosh?',
       blocks: [
+        { kind: 'h', text: 'Which tools can datamosh?' },
         {
-          kind: 'p',
-          text: 'Most editors do not have a "datamosh" button, so people end up reaching for one of these instead:',
-        },
-        {
-          kind: 'links',
-          links: [
-            { label: 'MOSH_UNIT', href: '/mosh_unit', note: 'Purpose-built Windows app. Click an effect, export MP4. $7.99, no After Effects.' },
-            { label: 'Avidemux', href: 'https://avidemux.sourceforge.net/', note: 'Free, cross-platform. Delete keyframes by hand. Technical but capable.' },
-            { label: 'ffmpeg', href: 'https://ffmpeg.org/', note: 'Free command-line tool. Total control if you are comfortable scripting.' },
-            { label: 'Adobe After Effects', href: 'https://www.adobe.com/products/aftereffects.html', note: 'Possible with a plugin or manual work, but a paid subscription.' },
+          kind: 'facts',
+          facts: [
+            { name: 'MOSH_UNIT', href: '/mosh_unit', text: 'My Windows app. Click an effect, export an MP4. $7.99.' },
+            { name: 'Avidemux', href: 'https://avidemux.sourceforge.net/', text: 'Free. You delete keyframes by hand.' },
+            { name: 'ffmpeg', href: 'https://ffmpeg.org/', text: 'Free. You type commands.' },
+            { name: 'After Effects', href: 'https://www.adobe.com/products/aftereffects.html', text: 'Subscription, plus a plugin or manual work.' },
           ],
-        },
-        {
-          kind: 'p',
-          text: 'Want a side-by-side on price and ease, or a full step-by-step walkthrough? Both are linked below. I built MOSH_UNIT because doing this byte editing by hand for every single clip got old fast, so if you would rather skip the hex editor, that is the shortcut.',
         },
       ],
     },
+    { blocks: [{ kind: 'h', text: 'Questions' }, { kind: 'faq' }] },
   ],
   faq: [
-    {
-      q: 'Is AVI byte manipulation real datamoshing?',
-      a: 'Yes, and this one comes up a lot. Classic datamoshing removes or duplicates frames so motion bleeds across cuts. Editing the AVI byte stream directly gets you to the exact same place: the compressed data gets altered so the decoder smears motion instead of drawing clean frames. It is a legitimate method, not a shortcut version, and it is how MOSH_UNIT works.',
-    },
-    {
-      q: 'Do I need After Effects to datamosh?',
-      a: 'No. After Effects is one route, but it needs a subscription plus usually a plugin or a lot of manual keyframe work. Avidemux and ffmpeg are free and get you there with no Adobe subscription at all, and a purpose-built app like MOSH_UNIT skips After Effects entirely.',
-    },
-    {
-      q: 'Does datamoshing use AI?',
-      a: 'No, and this trips people up because "glitch" and "AI" get lumped together a lot lately. Datamoshing is a compression trick, not a generative model. Every frame in the output comes from your own footage, just rearranged by the codec. MOSH_UNIT specifically has zero AI in it.',
-    },
-    {
-      q: 'Is datamoshing the same as glitch art?',
-      a: 'Not quite. Datamoshing is one branch of glitch art, specifically the video-and-compression branch. Glitch art is the bigger family, and it also covers things like image databending, pixel sorting and plain signal errors.',
-    },
+    { q: 'Does datamoshing use AI?', a: 'No. Every pixel comes from your own footage, only moved to the wrong place by the video codec.' },
+    { q: 'Do I need After Effects to datamosh?', a: 'No. Avidemux and ffmpeg are free, and MOSH_UNIT runs on its own.' },
+    { q: 'Is AVI byte manipulation real datamoshing?', a: 'Yes. Instead of cutting frames in an editor you change the bytes of the compressed AVI file. The decoder smears the movement in the same way. MOSH_UNIT works like this.' },
+    { q: 'Is datamoshing the same as glitch art?', a: 'It is one part of it, the part about video compression. Glitch art also covers databending of images, pixel sorting and signal errors.' },
   ],
-  related: [relHowTo, relTools, relMosh],
+  related: [relHowTo, relTools, mosh],
 }
 
 /* /how-to-datamosh */
 // used for the page and the HowTo JSON-LD
 const moshSteps: GeoStep[] = [
-  { name: 'Import your clip', text: 'Open MOSH_UNIT and drag a video onto the timeline. It reads MP4, MOV, AVI, MKV, WebM and more through the bundled FFmpeg, so there is nothing to convert first.' },
-  { name: 'Click an effect', text: 'Click one of the 13 effects or 4 ready-made looks, or drag it onto a clip. You see the effects on your own clip before you pick one.' },
-  { name: 'Watch the result', text: 'Add music or melt one clip into the next if you like, then play the result.' },
-  { name: 'Export an MP4', text: 'Export the result as an MP4.' },
+  { name: 'Drag a video onto the timeline', text: 'MP4, MOV, AVI, MKV and WebM work, nothing to convert first.' },
+  { name: 'Click an effect', text: 'There are 13 effects and 4 ready-made looks. You see them on your own clip before you pick one.' },
+  { name: 'Export an MP4', text: 'Add music first if you like, or melt one clip into the next.' },
+]
+const shots: GeoClip[] = [
+  { poster: '/mosh/v2-shot-melt.jpg', alt: 'MOSH_UNIT with several clips on the timeline' },
+  { poster: '/mosh/v2-shot-bloom.jpg', alt: 'MOSH_UNIT with the bloom effect on a clip of a turtle' },
+  { poster: '/mosh/v2-shot-music.jpg', alt: 'MOSH_UNIT with a music track under the clips' },
 ]
 
 const howToDatamosh: GeoPageContent = {
@@ -248,14 +188,15 @@ const howToDatamosh: GeoPageContent = {
   meta: {
     title: 'How to datamosh a video, step by step · Demien Rapp',
     description:
-      'How to datamosh a video: the fast way with MOSH_UNIT (import, draw, export), and the free manual way with Avidemux or ffmpeg. Numbered steps, no jargon.',
+      'How to datamosh a video: the fast way with MOSH_UNIT (import, click, export), and the free manual way with Avidemux or ffmpeg. Numbered steps, no jargon.',
     ogTitle: 'How to datamosh a video',
     ogDescription: 'The fast way with MOSH_UNIT and the free manual route, side by side.',
   },
-  eyebrow: 'Datamoshing guide',
-  h1: 'How to datamosh a video',
-  tldr: 'Fastest way to datamosh: use a tool built for exactly this. Drop in a clip, click an effect, export an MP4, done. MOSH_UNIT does that on Windows for $7.99. If you would rather not spend anything, you can datamosh by hand in Avidemux or ffmpeg by removing keyframes yourself, or in After Effects with a plugin. Both routes are below, pick whichever fits your patience level.',
-  updatedLabel: LAST_UPDATED_LABEL,
+  h1: 'How to datamosh',
+  em: 7.49,
+  stage: BLOOM,
+  tldr: 'The fast way to datamosh a video takes three steps in MOSH_UNIT, for $7.99 on Windows. The free way is by hand in Avidemux.',
+  go: mosh,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
   breadcrumb: [
@@ -265,80 +206,64 @@ const howToDatamosh: GeoPageContent = {
   ],
   howTo: {
     name: 'How to datamosh a video with MOSH_UNIT',
-    description: 'Datamosh any clip on Windows in four steps, with no After Effects and no plugins.',
+    description: 'Datamosh any clip on Windows in three steps, without After Effects and without plugins.',
     steps: moshSteps,
   },
-  sections: [
-    {
-      id: 'fast-way',
-      heading: 'The fast way: MOSH_UNIT (Windows)',
+  columns: [
+    ...moshSteps.map((step, i): GeoColumn => ({
       blocks: [
-        {
-          kind: 'p',
-          text: 'MOSH_UNIT is a standalone app built only for this, nothing else it is trying to be. Runs on 64-bit Windows 10 and 11, works fully offline, and costs $7.99 as a one-time buy. These four steps are genuinely the entire workflow, there is no hidden step five.',
-        },
-        { kind: 'steps', steps: moshSteps },
+        { kind: 'clip', clip: shots[i] },
+        { kind: 'h', text: `${i + 1}. ${step.name}` },
+        { kind: 'p', text: step.text },
       ],
-    },
+    })),
     {
-      id: 'free-way',
-      heading: 'The free way: Avidemux or ffmpeg',
       blocks: [
-        {
-          kind: 'p',
-          text: 'You can do this for free if you do not mind getting your hands into codecs a bit. The idea is always the same: encode to a format with sparse keyframes, then remove or repeat frames by hand.',
-        },
+        { kind: 'h', text: 'Free, with Avidemux' },
         {
           kind: 'list',
           items: [
-            'Re-encode your clip to an interframe codec (Xvid in an AVI works well) so it has long gaps between keyframes.',
-            'In Avidemux, switch to copy mode and delete the I-frames (keyframes) where you want the melt to begin.',
-            'Want a bloom instead? Duplicate P-frames so a single motion repeats and pumps outward.',
-            'Save, then re-encode to MP4 for sharing. Expect trial and error here: some clips mosh beautifully, others barely react at all.',
+            'Convert your clip to Xvid in an AVI, with long gaps between keyframes.',
+            'Switch to copy mode.',
+            'For a melt, delete the I-frames. For a bloom, repeat P-frames.',
+            'Save it, then convert it to MP4.',
           ],
         },
+      ],
+    },
+    {
+      blocks: [
+        { kind: 'h', text: 'If it does not work' },
         {
-          kind: 'p',
-          text: 'One thing trips people up: some codecs quietly re-encode the I-frame back in when you save, which undoes the whole effect. If your export looks clean where it should look broken, that is usually why. Stick to copy mode the whole way through.',
-        },
-        {
-          kind: 'p',
-          text: 'ffmpeg can do all of this from the command line, and it is fully scriptable if you want to batch a whole folder of clips. Downside: zero visual feedback until you actually play the output back.',
+          kind: 'facts',
+          facts: [
+            { name: 'Looks clean', text: 'The codec put the I-frame back in when saving. Stay in copy mode all the way.' },
+            { name: 'Barely reacts', text: 'Take a clip with more movement.' },
+            { name: 'Many clips', text: 'ffmpeg does the same with commands, so you can script a whole folder.' },
+            { name: 'After Effects', text: 'Works with a paid plugin or a lot of manual work.' },
+          ],
         },
       ],
     },
     {
-      id: 'ae-way',
-      heading: 'The After Effects way',
       blocks: [
-        {
-          kind: 'p',
-          text: 'After Effects can get you there too, with a paid plugin or a lot of manual frame work, but it needs an Adobe subscription and a genuine learning curve. If you already live in After Effects daily, sure, it is an option. If you just want the datamosh look and nothing else, it is the slow road.',
-        },
-      ],
-    },
-    {
-      id: 'fast-vs-free',
-      heading: 'Fast vs free, at a glance',
-      blocks: [
+        { kind: 'h', text: 'Fast or free' },
         {
           kind: 'table',
           table: {
-            head: ['', 'MOSH_UNIT (fast)', 'Manual (Avidemux / ffmpeg)'],
-            rowHeader: true,
+            head: ['', 'MOSH_UNIT', 'By hand'],
             rows: [
-              ['Cost', '$7.99, one-time', 'Free'],
-              ['Time to first mosh', 'Minutes', 'An hour or more of setup'],
-              ['Skill needed', 'None, you click it', 'Comfortable with codecs or the command line'],
-              ['Control', '13 effects and 4 looks', 'Full, but entirely manual'],
-              ['Output', 'MP4 with audio, highest quality', 'Depends on your own export settings'],
+              ['Cost', '$7.99, once', 'Free'],
+              ['First result', 'Minutes', 'An hour or more'],
+              ['You need', 'A click', 'Codecs or commands'],
+              ['Control', '13 effects, 4 looks', 'Full'],
             ],
           },
         },
       ],
     },
   ],
-  related: [relDatamoshing, relTools, relMosh],
+  related: [relDatamoshing, relTools, mosh],
 }
 
 /* /datamoshing-tools */
@@ -352,10 +277,11 @@ const datamoshingTools: GeoPageContent = {
     ogTitle: 'Datamoshing tools compared',
     ogDescription: 'MOSH_UNIT vs After Effects, Avidemux and ffmpeg, on price, platform and ease.',
   },
-  eyebrow: 'Datamoshing guide',
-  h1: 'Datamoshing tools compared',
-  tldr: 'Want the datamosh look fast on Windows, no After Effects involved? MOSH_UNIT is the simplest option: click an effect on a clip and export, for $7.99. Want it free and do not mind getting technical? Avidemux and ffmpeg datamosh by hand. After Effects can do it too, just bring a subscription and a plugin. Full comparison below.',
-  updatedLabel: LAST_UPDATED_LABEL,
+  h1: 'Datamoshing tools',
+  em: 8.06,
+  stage: SORT,
+  tldr: 'Four datamoshing tools compared. MOSH_UNIT is the quick one on Windows, Avidemux and ffmpeg are free.',
+  go: mosh,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
   breadcrumb: [
@@ -363,105 +289,48 @@ const datamoshingTools: GeoPageContent = {
     { name: 'What is datamoshing?', path: '/datamoshing' },
     { name: 'Datamoshing tools', path: '/datamoshing-tools' },
   ],
-  sections: [
+  columns: [
     {
-      id: 'at-a-glance',
-      heading: 'Datamoshing tools at a glance',
+      wide: 3,
       blocks: [
         {
           kind: 'table',
           table: {
-            head: ['Tool', 'Price', 'Runs on', 'Ease', 'Effects', 'Needs After Effects?'],
-            rowHeader: true,
+            head: ['', 'Price', 'Runs on', 'How it works', 'Effects'],
             rows: [
-              ['MOSH_UNIT', '$7.99, one-time', 'Windows 10/11', 'Beginner: click an effect', '13 effects, 4 ready-made looks', 'No'],
-              ['After Effects + plugin', 'Subscription', 'Windows, macOS', 'Advanced: layers and keyframes', 'Manual, or via a datamosh plugin', 'Yes'],
-              ['Avidemux', 'Free', 'Windows, macOS, Linux', 'Technical: delete keyframes by hand', 'Classic melt and bloom', 'No'],
-              ['ffmpeg', 'Free', 'Windows, macOS, Linux', 'Expert: scripted commands', 'Anything you can script', 'No'],
+              ['MOSH_UNIT', '$7.99, once', 'Windows 10 and 11', 'Click an effect', '13 effects, 4 looks'],
+              ['Avidemux', 'Free', 'Windows, macOS, Linux', 'Delete keyframes by hand', 'Melt and bloom'],
+              ['ffmpeg', 'Free', 'Windows, macOS, Linux', 'Type commands', 'Anything you can script'],
+              ['After Effects', 'Subscription', 'Windows, macOS', 'Plugin or layers and keyframes', 'Depends on the plugin'],
             ],
           },
         },
       ],
     },
     {
-      id: 'mosh-unit',
-      heading: 'MOSH_UNIT',
+      wide: 2,
       blocks: [
+        { kind: 'h', text: 'Which datamoshing tool should you use?' },
         {
-          kind: 'p',
-          text: 'I built this because doing the byte-level editing by hand in Avidemux got old fast. You drop in a clip, click an effect and export an MP4. It works fully offline. Built for people who want the look quickly without learning After Effects or the command line first. $7.99, one-time, no subscription.',
-        },
-      ],
-    },
-    {
-      id: 'after-effects',
-      heading: 'Adobe After Effects',
-      blocks: [
-        {
-          kind: 'p',
-          text: 'The industry-standard compositor, full stop. It can produce datamosh looks with a paid third-party plugin or careful manual work, and it is genuinely powerful for everything around the effect too, grading, compositing, all of it. The trade-offs: an ongoing subscription and a steep learning curve. Total overkill if datamoshing is literally all you are after.',
-        },
-      ],
-    },
-    {
-      id: 'avidemux',
-      heading: 'Avidemux',
-      blocks: [
-        {
-          kind: 'p',
-          text: 'A free, cross-platform video utility. With the right codec, you delete keyframes by hand to get the classic melts and blooms. It is the traditional free route, and it genuinely works, but it is manual, fiddly, and gives you zero preview until you actually play the file back.',
-        },
-      ],
-    },
-    {
-      id: 'ffmpeg',
-      heading: 'ffmpeg',
-      blocks: [
-        {
-          kind: 'p',
-          text: 'A free command-line powerhouse, re-encodes and manipulates frames however you script it. Maximum control, fully automatable, but there is no interface and no visual feedback at all. Built for people already comfortable living in a terminal.',
-        },
-      ],
-    },
-    {
-      id: 'which',
-      heading: 'Which datamoshing tool should you use?',
-      blocks: [
-        {
-          kind: 'list',
-          items: [
-            'You want the look fast, on Windows, without learning software: MOSH_UNIT.',
-            'You want it free and you know your way around codecs: Avidemux.',
-            'You want to script or batch it: ffmpeg.',
-            'You already work in After Effects daily: an After Effects plugin.',
+          kind: 'facts',
+          facts: [
+            { name: 'MOSH_UNIT', href: '/mosh_unit', text: 'You want the look quickly on Windows. I built it because doing it by hand took too long.' },
+            { name: 'Avidemux', href: 'https://avidemux.sourceforge.net/', text: 'You want it free and do not mind trial and error.' },
+            { name: 'ffmpeg', href: 'https://ffmpeg.org/', text: 'You like the command line or have many clips.' },
+            { name: 'After Effects', href: 'https://www.adobe.com/products/aftereffects.html', text: 'You already work in it every day.' },
           ],
         },
       ],
     },
+    { blocks: [{ kind: 'h', text: 'Questions' }, { kind: 'faq' }] },
   ],
   faq: [
-    {
-      q: 'What is the best datamoshing tool?',
-      a: 'Depends what you are optimizing for. Fastest result on Windows with no After Effects: MOSH_UNIT. Free and you do not mind driving it by hand: Avidemux or ffmpeg. Honestly, there is no single best tool here, just the best fit for your platform, budget and patience level.',
-    },
-    {
-      q: 'Is there a free datamoshing tool?',
-      a: 'Yes. Avidemux and ffmpeg are both free and datamosh fine through manual keyframe removal or scripting. They are more technical than a purpose-built app like MOSH_UNIT, but they do not cost you a cent.',
-    },
-    {
-      q: 'What formats does MOSH_UNIT support?',
-      a: 'MOSH_UNIT reads pretty much every common video format, MP4, MOV, AVI, MKV, WebM and more, through the bundled FFmpeg. It always exports MP4 at the highest quality, and your audio stays intact.',
-    },
-    {
-      q: 'Does MOSH_UNIT run on Mac or Linux?',
-      a: 'No, Windows only right now: 64-bit Windows 10 and 11. No macOS or Linux build exists. FFmpeg comes bundled in, so there is nothing extra to install on top.',
-    },
-    {
-      q: 'How much does MOSH_UNIT cost?',
-      a: '$7.99, one-time. No subscription, ever.',
-    },
+    { q: 'Is there a free datamoshing tool?', a: 'Yes, Avidemux and ffmpeg. Both need more technical work than an app made for it.' },
+    { q: 'What formats does MOSH_UNIT support?', a: 'MP4, MOV, AVI, MKV, WebM and more. It exports MP4 and keeps your audio.' },
+    { q: 'Does MOSH_UNIT run on Mac or Linux?', a: 'No, only on 64-bit Windows 10 and 11.' },
+    { q: 'How much does MOSH_UNIT cost?', a: '$7.99, once. No subscription.' },
   ],
-  related: [relDatamoshing, relHowTo, relMosh],
+  related: [relDatamoshing, relHowTo, mosh],
 }
 
 export const geoPages = {

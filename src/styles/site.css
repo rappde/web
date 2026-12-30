@@ -288,6 +288,15 @@ footer{
 .doc section{margin-top:calc(var(--line) * 3)}
 .doc section > h2:first-child{margin-top:0}
 
+/* Wide window: short sections side by side, every row starts on one line. */
+@media (min-width:1280px){
+  .docGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--line) * 2) var(--gap)}
+  .docGrid > :is(h1,.meta){grid-column:1 / -1}
+  .docGrid > .meta{margin-top:calc(var(--line) * -1.5)}
+  .doc .docGrid section{margin-top:0;font-size:18px}
+}
+@media (min-width:1600px){ .docGrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
 /* Aufzaehlungen mit denselben Blockzeichen wie die Feature-Liste. */
 .doc ul:not(.plain):not(.links){list-style:none;padding:0;margin-top:var(--line)}
 .doc ul:not(.plain):not(.links) li{padding-left:1.2em;position:relative}
@@ -381,6 +390,14 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .moshApp img{display:block;width:100%;height:auto;margin:var(--line) 0}
 .moshApp .actions{justify-content:center}
 .moshApp .hint{margin-left:auto;margin-right:auto}
+@media (min-width:1024px){
+  .moshApp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:var(--gap);margin-top:var(--gap);text-align:left}
+  .moshApp > *{grid-column:3}
+  .moshApp img{grid-column:1 / span 2;grid-row:1 / span 4;margin:0}
+  .moshApp h2{font-size:28px;line-height:36px;margin-bottom:12px}
+  .moshApp .actions{justify-content:flex-start}
+  .moshApp .hint{margin-left:0}
+}
 
 @media (max-width:767px){
   .productHero,.productCols{grid-template-columns:1fr;gap:var(--line)}
@@ -478,7 +495,33 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .slideNav button:last-child{padding-right:0}
 .film:not(.live) article .many + .say{margin-top:4px}
 .film:not(.live) footer{padding-bottom:72px} /* clear of the list button */
-@media (min-width:1024px){ .film:not(.live) article{padding-right:220px} }
+/* wide window: the works on two or three columns, the list keeps the last one.
+   Title, picture and text of neighbours start on the same lines (subgrid). */
+@media (min-width:1024px){
+  .film:not(.live) main{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr)) 196px;column-gap:var(--gap);--cols:2}
+  .film:not(.live) .intro{grid-column:1 / -1}
+  .film:not(.live) article.scene{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;margin-top:calc(var(--line) * 2)}
+  .film:not(.live) article .sceneTitle{font-size:40px;line-height:44px;align-self:end}
+  .film:not(.live) article .workYear{font-size:18px}
+  .film:not(.live) article .shots{max-width:none;margin-top:8px}
+  .film:not(.live) .shots figure{aspect-ratio:4/3;max-height:none}
+  .film:not(.live) .shots :is(img,video){width:100%;height:100%;max-height:none;object-fit:cover}
+  .film:not(.live) .shots img[src*="plakat"]{object-fit:contain;object-position:left} /* posters stay whole */
+  .film:not(.live) article .say,.film:not(.live) article .many + .say{max-width:none;margin-top:8px;font-size:18px;line-height:26px}
+  .film:not(.live) article .say p.big{font-size:18px;line-height:26px}
+  .film:not(.live) article .say p + p{margin-top:8px}
+  .film:not(.live) .slideNav button{padding:4px 14px}
+}
+@media (min-width:1024px) and (max-width:1439px){
+  .film:not(.live) article:nth-of-type(odd){grid-column:1}
+  .film:not(.live) article:nth-of-type(even){grid-column:2}
+}
+@media (min-width:1440px){
+  .film:not(.live) main{--cols:3}
+  .film:not(.live) article:nth-of-type(3n+1){grid-column:1}
+  .film:not(.live) article:nth-of-type(3n+2){grid-column:2}
+  .film:not(.live) article:nth-of-type(3n){grid-column:3}
+}
 @media (max-width:767px),(hover:none){
   /* face and name first, the text below them */
   .film:not(.live) .intro{display:flex;flex-direction:column;min-height:0}
@@ -537,64 +580,6 @@ html:has(.film.live),body:has(.film.live){overflow:hidden;overscroll-behavior:no
   .live .say{max-height:calc(100dvh - 82px - 84px)}
 }
 
-/* PHOTO UNIT page: photos below the text, column width */
-.photoUnit figure{margin-top:var(--line);max-width:70ch}
-.photoUnit img{display:block;width:100%;height:auto}
-
-/* PHOTO UNIT Landingpage (QR-Ziel der Fotobox): eigene Welt wie der Bildschirm der Box,
-   dunkel, Monospace, ohne Taskbar. */
-/* Body-Rand und Hintergrund der Seite übernehmen, sonst bleibt ein heller Rahmen */
-html:has(.pu),body:has(.pu){background:#0e0e0e}
-body:has(.pu){padding:0;-webkit-font-smoothing:auto}
-.pu{--pu-bg:#0e0e0e;--pu-fg:#f2f0ea;--pu-dim:#9a9893;
-  min-height:100vh;background:var(--pu-bg);color:var(--pu-fg);
-  font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:16px;line-height:1.5}
-.pu a{color:inherit}
-.pu main{max-width:720px;margin:0 auto;padding:0 20px}
-.pu h2{font-size:14px;letter-spacing:.15em;text-transform:uppercase;color:var(--pu-dim);font-weight:700;
-  margin:56px 0 16px;padding-bottom:8px;border-bottom:2px solid #333}
-
-.puTicker{background:var(--pu-fg);color:var(--pu-bg);overflow:hidden;white-space:nowrap;font-weight:700;
-  letter-spacing:.12em;font-size:14px;padding:8px 0}
-.puTicker div{display:inline-block;animation:puRun 22s linear infinite}
-.puTicker span{padding-right:32px}
-@keyframes puRun{to{transform:translateX(-50%)}}
-
-.puHero{padding:48px 0 8px;text-align:center}
-.puKicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pu-dim);margin:0}
-.pu h1{font-size:clamp(28px,9.5vw,84px);line-height:1.05;letter-spacing:.02em;margin:16px 0 20px;font-weight:700;white-space:nowrap}
-.pu h1 span{display:inline-block;animation:puWave 2.4s ease-in-out infinite}
-@keyframes puWave{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.15em)}}
-.puLede{font-size:20px;line-height:1.45;margin:0 auto;max-width:34ch}
-.puLater{font-size:13px;color:var(--pu-dim);margin:16px 0 0}
-
-.puCta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-.puBtn{display:inline-flex;align-items:center;gap:.5em;padding:14px 22px;font-weight:700;font-size:17px;
-  letter-spacing:.06em;text-decoration:none;background:var(--pu-fg);color:var(--pu-bg) !important;border:2px solid var(--pu-fg)}
-.puBtn:hover,.puBtn:focus-visible{background:var(--pu-bg);color:var(--pu-fg) !important}
-.puGhost{background:transparent;color:var(--pu-fg) !important}
-.puGhost:hover,.puGhost:focus-visible{background:var(--pu-fg);color:var(--pu-bg) !important}
-
-.puGallery{display:grid;gap:12px;margin-top:48px}
-.puGallery figure{margin:0}
-.puGallery img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.1)}
-
-.puSteps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:20px}
-.puSteps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;column-gap:12px}
-.puSteps li::before{content:counter(s);grid-row:span 2;font-size:40px;line-height:1;font-weight:700}
-.puSteps strong{text-transform:uppercase;letter-spacing:.08em}
-.puSteps span{color:#cfccc5}
-.puGood{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.puGood li::before{content:"♥ ";color:var(--pu-dim)}
-
-.puAgain{text-align:center;margin:72px 0 24px}
-.puFoot{display:block;max-width:720px;margin:0 auto;border:0;padding:40px 20px 48px;font-size:13px;color:var(--pu-dim);text-align:center}
-.puFoot p{margin:4px 0}
-
-@media (prefers-reduced-motion:reduce){
-  .pu h1 span,.puTicker div{animation:none}
-}
-
 /* Ausstellungsseite */
 .exHero{display:grid;grid-template-columns:2fr 3fr;gap:calc(var(--gap) * 2);align-items:start}
 @media (max-width:767px){ .exHero{grid-template-columns:1fr;gap:var(--line)} }
@@ -612,6 +597,11 @@ body:has(.pu){padding:0;-webkit-font-smoothing:auto}
 .exHero .row{grid-template-columns:80px 1fr;gap:0 12px}
 .exHero .row .meta{margin-top:4px}
 .exHero .row p + p{margin-top:0}
+@media (min-width:1280px){
+  .exHero{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+  .exHero .exPoster img{max-height:calc(100svh - 170px);width:auto;max-width:100%}
+  .doc .exHero section{margin-top:0}
+}
 /* Handy: Infos zuerst, Plakat darunter, keine Taskbar (Titel verlinkt zur Startseite) */
 @media (max-width:767px){
   body:has(.exHero) .taskbar{display:none}
@@ -619,20 +609,3 @@ body:has(.pu){padding:0;-webkit-font-smoothing:auto}
 }
 .exArtists{margin-top:var(--line)}
 .exArtists li + li{margin-top:calc(var(--line) / 2)}
-
-/* /klann-linkage: moving drawing of the leg */
-.leg{margin-top:var(--line)}
-.leg svg{display:block;width:100%;max-width:70ch;overflow:visible}
-.leg path{fill:none;stroke:var(--ink);stroke-width:.9;stroke-linejoin:round}
-.leg .crank,.leg .way{stroke:#f5220b}
-.leg .way{stroke-width:.35;stroke-dasharray:.1 1.1;stroke-linecap:round}
-.leg circle{fill:var(--paper);stroke:var(--ink);stroke-width:.5}
-.leg .tip{fill:#f5220b;stroke:none}
-.leg .fix{fill:var(--ink);stroke:none}
-.leg text{font-size:2.6px;fill:var(--ink)}
-.legSet{max-width:70ch;margin-top:var(--line)}
-.legSet label{display:grid;grid-template-columns:12em 1fr;gap:var(--gap);align-items:center;min-height:44px}
-.legSet input{width:100%;accent-color:#f5220b}
-.legSet p{margin-top:calc(var(--line) / 2)}
-.legSet button{font:inherit;color:var(--link);background:none;border:0;padding:10px 10px 10px 0;text-decoration:underline;cursor:pointer}
-@media (max-width:767px){ .leg text{font-size:3.4px} .legSet label{grid-template-columns:1fr;gap:0} }
