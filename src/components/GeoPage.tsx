@@ -94,6 +94,7 @@ function Block({ block, faq }: { block: GeoBlock; faq?: GeoFaq[] }) {
 }
 
 export function GeoPage({ page }: { page: GeoPageContent }) {
+  const de = page.lang === 'de'
   const root = useRef<HTMLDivElement>(null)
   useTurns(root)
 
@@ -104,8 +105,8 @@ export function GeoPage({ page }: { page: GeoPageContent }) {
         <main>
           <div className="kmFirst">
             <div className={page.stage === 'leg' ? 'kmStage artLeg' : 'kmStage'}>
-              {page.stage === 'leg' ? <LegDrawing /> : <Clip clip={page.stage} />}
-              <Link className="kmHome" to="/">Works</Link>
+              {page.stage === 'leg' ? <LegDrawing lang={page.lang} /> : <Clip clip={page.stage} />}
+              <Link className="kmHome" to={de ? '/de' : '/'}>{de ? 'Arbeiten' : 'Works'}</Link>
             </div>
             <div className="kmBand"><div>
               <h1 style={{ '--em': page.em } as CSSProperties}>{page.h1}</h1>
@@ -126,12 +127,12 @@ export function GeoPage({ page }: { page: GeoPageContent }) {
             ))}
           </div>
         </main>
-        <nav className="artWays" aria-label="More">
+        <nav className="artWays" aria-label={de ? 'Mehr' : 'More'}>
           {page.related.map((l) => (
             <SmartLink href={l.href} key={l.href}>{l.label}</SmartLink>
           ))}
           <Link to="/impressum">Impressum</Link>
-          <Link to="/datenschutz">Privacy</Link>
+          <Link to="/datenschutz">{de ? 'Datenschutz' : 'Privacy'}</Link>
         </nav>
       </div>
     </>

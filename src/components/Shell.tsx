@@ -29,13 +29,24 @@ function baseGroups(lang: Lang): NavGroup[] {
 }
 
 /* MOSH_UNIT und die Datamoshing-Artikel stehen im Footer, nicht in der Taskbar. */
-const MORE = [
-  { href: '/n20_mini', label: 'N20 Mini' },
-  { href: '/klann-linkage', label: 'Klann linkage' },
-  { href: '/datamoshing', label: 'What is datamoshing?' },
-  { href: '/how-to-datamosh', label: 'How to datamosh' },
-  { href: '/datamoshing-tools', label: 'Datamoshing tools' },
-]
+const MORE = {
+  en: [
+    { href: '/n20_mini', label: 'N20 Mini' },
+    { href: '/n20-motor', label: 'N20 motor' },
+    { href: '/klann-linkage', label: 'Klann linkage' },
+    { href: '/datamoshing', label: 'What is datamoshing?' },
+    { href: '/how-to-datamosh', label: 'How to datamosh' },
+    { href: '/ffmpeg-datamosh', label: 'FFmpeg datamosh' },
+    { href: '/datamoshing-tools', label: 'Datamoshing tools' },
+  ],
+  de: [
+    { href: '/de/n20_mini', label: 'N20 Mini' },
+    { href: '/de/n20-motor', label: 'N20-Motor' },
+    { href: '/de/klann-linkage', label: 'Klann-Mechanismus' },
+    { href: '/de/datamoshing', label: 'Was ist Datamoshing?' },
+    { href: '/de/how-to-datamosh', label: 'Datamoshing Anleitung' },
+  ],
+}
 
 /** Interne Pfade als Router-Link, Sprungmarken als Anker im selben Tab,
     alles andere oeffnet einen neuen Tab. */
@@ -95,7 +106,7 @@ export function SiteFooter({ lang = 'en', children }: { lang?: Lang; children?: 
   const links = [
     { href: '/tools', label: 'Tools', mobileOnly: true },
     { href: lang === 'de' ? '/de/mosh_unit' : '/mosh_unit', label: 'MOSH_UNIT' },
-    ...MORE,
+    ...MORE[lang],
   ]
   return (
     <footer>

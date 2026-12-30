@@ -421,8 +421,8 @@ export const moshUnit: Record<MoshLang, MoshUnitContent> = {
     learn: {
       label: 'Neu bei Datamoshing?',
       links: [
-        { label: 'Was ist Datamoshing?', href: '/datamoshing' },
-        { label: 'How to datamosh', href: '/how-to-datamosh' },
+        { label: 'Was ist Datamoshing?', href: '/de/datamoshing' },
+        { label: 'Anleitung', href: '/de/how-to-datamosh' },
         { label: 'Tools im Vergleich', href: '/datamoshing-tools' },
       ],
     },

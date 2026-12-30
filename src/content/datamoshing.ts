@@ -1,5 +1,7 @@
-/* Datamoshing articles, English only.
+/* Datamoshing articles in English, German in datamoshing.de.ts.
    Price change: grep for 7.99 here as well. */
+
+import type { Lang } from './types'
 
 // with timezone offset, Google rejects date-only values in Article dates
 export const LAST_UPDATED = '2026-12-30T00:00:00+01:00' // feeds Article dateModified
@@ -54,7 +56,11 @@ export interface GeoBreadcrumb {
   path: string
 }
 export interface GeoPageContent {
+  /** English if missing */
+  lang?: Lang
   path: string
+  /** both addresses if the page exists in both languages, feeds hreflang */
+  paths?: Record<Lang, string>
   /** share image, 1200 x 630, falls back to the site image */
   image?: string
   /** Article headline for JSON-LD */
@@ -82,21 +88,23 @@ export interface GeoPageContent {
 const relDatamoshing: GeoLink = { label: 'What is datamoshing?', href: '/datamoshing' }
 const relHowTo: GeoLink = { label: 'How to datamosh', href: '/how-to-datamosh' }
 const relTools: GeoLink = { label: 'Datamoshing tools', href: '/datamoshing-tools' }
+const relFfmpeg: GeoLink = { label: 'FFmpeg datamosh', href: '/ffmpeg-datamosh' }
 const mosh: GeoLink = { label: 'MOSH_UNIT', href: '/mosh_unit' }
 
-const MELT: GeoClip = { poster: '/mosh/v2-melt.jpg', video: '/mosh/v2-melt.mp4', alt: 'Datamosh melt: a turtle swims through a city at night, two clips joined by a broken cut' }
-const BLOOM: GeoClip = { poster: '/mosh/v2-bloom.jpg', video: '/mosh/v2-bloom.mp4', alt: 'Datamosh bloom: a turtle keeps repeating its own movement and smears over the sea floor' }
-const BEAT: GeoClip = { poster: '/mosh/v2-beat.jpg', video: '/mosh/v2-beat.mp4', alt: 'A city at night, the picture breaks into blocks and streaks' }
+export const MELT: GeoClip = { poster: '/mosh/v2-melt.jpg', video: '/mosh/v2-melt.mp4', alt: 'Datamosh melt: a turtle swims through a city at night, two clips joined by a broken cut' }
+export const BLOOM: GeoClip = { poster: '/mosh/v2-bloom.jpg', video: '/mosh/v2-bloom.mp4', alt: 'Datamosh bloom: a turtle keeps repeating its own movement and smears over the sea floor' }
+export const BEAT: GeoClip = { poster: '/mosh/v2-beat.jpg', video: '/mosh/v2-beat.mp4', alt: 'A city at night, the picture breaks into blocks and streaks' }
 const SORT: GeoClip = { poster: '/mosh/v2-pixelsort.jpg', video: '/mosh/v2-pixelsort.mp4', alt: 'A waterfall pulled into long vertical streaks of pixels' }
 
 /* /datamoshing */
 const datamoshing: GeoPageContent = {
   path: '/datamoshing',
+  paths: { en: '/datamoshing', de: '/de/datamoshing' },
   headline: 'What is datamoshing?',
   meta: {
-    title: 'What is datamoshing? Effects, frames and tools',
+    title: 'Datamoshing: what the effect is and how to make it, free too',
     description:
-      'Learn how datamoshing bends video compression, what I-frames and P-frames do, and which tools create the effect. Includes a practical tutorial link.',
+      'What datamoshing is, shown on moving clips: the melt, the bloom and the frames behind them. Plus the free and paid tools that make the datamosh effect.',
     ogTitle: 'What is datamoshing?',
     ogDescription: 'Datamoshing explained in short: the melt, the bloom, the frames behind them and the tools that do it.',
   },
@@ -104,7 +112,7 @@ const datamoshing: GeoPageContent = {
   em: 5.73,
   stage: BEAT,
   tldr: 'Datamoshing is a video glitch: you break the data of a compressed video on purpose, and one shot melts into the next.',
-  go: mosh,
+  go: { label: 'How to do it', href: '/how-to-datamosh' },
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
   breadcrumb: [
@@ -154,7 +162,8 @@ const datamoshing: GeoPageContent = {
           facts: [
             { name: 'MOSH_UNIT', href: '/mosh_unit', text: 'My Windows app. Click an effect, export an MP4. $7.99.' },
             { name: 'Avidemux', href: 'https://avidemux.sourceforge.net/', text: 'Free. You delete keyframes by hand.' },
-            { name: 'ffmpeg', href: 'https://ffmpeg.org/', text: 'Free. You type commands.' },
+            { name: 'FFmpeg', href: '/ffmpeg-datamosh', text: 'Free. Commands to copy, for melt and bloom.' },
+            { name: 'Supermosh', href: 'https://supermosh.github.io/', text: 'Free, runs in the browser.' },
             { name: 'After Effects', href: 'https://www.adobe.com/products/aftereffects.html', text: 'Subscription, plus a plugin or manual work.' },
           ],
         },
@@ -164,11 +173,12 @@ const datamoshing: GeoPageContent = {
   ],
   faq: [
     { q: 'Does datamoshing use AI?', a: 'No. Every pixel comes from your own footage, only moved to the wrong place by the video codec.' },
-    { q: 'Do I need After Effects to datamosh?', a: 'No. Avidemux and ffmpeg are free, and MOSH_UNIT runs on its own.' },
+    { q: 'Do I need After Effects to datamosh?', a: 'No. Avidemux, FFmpeg and Supermosh are free, and MOSH_UNIT runs on its own.' },
+    { q: 'Is it datamoshing or data moshing?', a: 'Both are used and mean the same. Datamoshing in one word is more common.' },
     { q: 'Is AVI byte manipulation real datamoshing?', a: 'Yes. Instead of cutting frames in an editor you change the bytes of the compressed AVI file. The decoder smears the movement in the same way. MOSH_UNIT works like this.' },
     { q: 'Is datamoshing the same as glitch art?', a: 'It is one part of it, the part about video compression. Glitch art also covers databending of images, pixel sorting and signal errors.' },
   ],
-  related: [relHowTo, relTools, mosh],
+  related: [relHowTo, relFfmpeg, relTools, mosh],
 }
 
 /* /how-to-datamosh */
@@ -178,7 +188,7 @@ const moshSteps: GeoStep[] = [
   { name: 'Click an effect', text: 'There are 13 effects and 4 ready-made looks. You see them on your own clip before you pick one.' },
   { name: 'Export an MP4', text: 'Add music first if you like, or melt one clip into the next.' },
 ]
-const shots: GeoClip[] = [
+export const SHOTS: GeoClip[] = [
   { poster: '/mosh/v2-shot-melt.jpg', alt: 'MOSH_UNIT with several clips on the timeline' },
   { poster: '/mosh/v2-shot-bloom.jpg', alt: 'MOSH_UNIT with the bloom effect on a clip of a turtle' },
   { poster: '/mosh/v2-shot-music.jpg', alt: 'MOSH_UNIT with a music track under the clips' },
@@ -186,9 +196,10 @@ const shots: GeoClip[] = [
 
 const howToDatamosh: GeoPageContent = {
   path: '/how-to-datamosh',
+  paths: { en: '/how-to-datamosh', de: '/de/how-to-datamosh' },
   headline: 'How to datamosh a video',
   meta: {
-    title: 'How to datamosh a video, step by step · Demien Rapp',
+    title: 'How to datamosh a video, step by step, free or with one click',
     description:
       'How to datamosh a video: the fast way with MOSH_UNIT (import, click, export), and the free manual way with Avidemux or ffmpeg. Numbered steps, no jargon.',
     ogTitle: 'How to datamosh a video',
@@ -214,7 +225,7 @@ const howToDatamosh: GeoPageContent = {
   columns: [
     ...moshSteps.map((step, i): GeoColumn => ({
       blocks: [
-        { kind: 'clip', clip: shots[i] },
+        { kind: 'clip', clip: SHOTS[i] },
         { kind: 'h', text: `${i + 1}. ${step.name}` },
         { kind: 'p', text: step.text },
       ],
@@ -258,6 +269,7 @@ const howToDatamosh: GeoPageContent = {
           facts: [
             { name: 'Looks clean', text: 'The codec put the I-frame back in when saving. Stay in copy mode all the way.' },
             { name: 'Barely reacts', text: 'Take a clip with more movement.' },
+            { name: 'Bloom', href: '/ffmpeg-datamosh', text: 'The commands for it are on the FFmpeg page.' },
             { name: 'Many clips', text: 'Put the FFmpeg commands in a script and run it on a whole folder.' },
             { name: 'After Effects', text: 'Works with a paid plugin or a lot of manual work.' },
           ],
@@ -283,7 +295,7 @@ const howToDatamosh: GeoPageContent = {
       ],
     },
   ],
-  related: [relDatamoshing, relTools, mosh],
+  related: [relDatamoshing, relFfmpeg, relTools, mosh],
 }
 
 /* /datamoshing-tools */
@@ -291,16 +303,16 @@ const datamoshingTools: GeoPageContent = {
   path: '/datamoshing-tools',
   headline: 'Datamoshing tools compared',
   meta: {
-    title: 'The best datamoshing tools compared (2026) · Demien Rapp',
+    title: 'Datamoshing tools compared: free and paid software (2026)',
     description:
-      'Datamoshing tools compared: MOSH_UNIT, After Effects, Avidemux and ffmpeg across price, platform, ease, effects and whether you need After Effects.',
+      'Six datamoshing tools side by side: Avidemux, FFmpeg, FFglitch and Supermosh for free, MOSH_UNIT and After Effects for money. Price, system, how they work.',
     ogTitle: 'Datamoshing tools compared',
-    ogDescription: 'MOSH_UNIT vs After Effects, Avidemux and ffmpeg, on price, platform and ease.',
+    ogDescription: 'Four free ones, two paid ones, on price, system and how they work.',
   },
   h1: 'Datamoshing tools',
   em: 8.06,
   stage: SORT,
-  tldr: 'Four datamoshing tools compared. MOSH_UNIT is the quick one on Windows, Avidemux and ffmpeg are free.',
+  tldr: 'Six datamoshing tools compared. Four are free. MOSH_UNIT is mine, the quick one on Windows.',
   go: mosh,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
@@ -320,7 +332,9 @@ const datamoshingTools: GeoPageContent = {
             rows: [
               ['MOSH_UNIT', '$7.99, once', 'Windows 10 and 11', 'Click an effect', '13 effects, 4 looks'],
               ['Avidemux', 'Free', 'Windows, macOS, Linux', 'Delete keyframes by hand', 'Melt and bloom'],
-              ['ffmpeg', 'Free', 'Windows, macOS, Linux', 'Type commands', 'Anything you can script'],
+              ['FFmpeg', 'Free', 'Windows, macOS, Linux', 'Type commands', 'Melt and bloom'],
+              ['Supermosh', 'Free', 'Browser', 'Edit in the web page', 'Reorders frames'],
+              ['FFglitch', 'Free', 'Windows, macOS, Linux', 'Commands and scripts', 'Anything you can script'],
               ['After Effects', 'Subscription', 'Windows, macOS', 'Plugin or layers and keyframes', 'Depends on the plugin'],
             ],
           },
@@ -336,7 +350,9 @@ const datamoshingTools: GeoPageContent = {
           facts: [
             { name: 'MOSH_UNIT', href: '/mosh_unit', text: 'You want the look quickly on Windows. I built it because doing it by hand took too long.' },
             { name: 'Avidemux', href: 'https://avidemux.sourceforge.net/', text: 'You want it free and do not mind trial and error.' },
-            { name: 'ffmpeg', href: 'https://ffmpeg.org/', text: 'You like the command line or have many clips.' },
+            { name: 'FFmpeg', href: '/ffmpeg-datamosh', text: 'You like the command line or have many clips.' },
+            { name: 'Supermosh', href: 'https://supermosh.github.io/', text: 'You do not want to install anything.' },
+            { name: 'FFglitch', href: 'https://ffglitch.org/', text: 'You can write scripts and want to change the video data itself.' },
             { name: 'After Effects', href: 'https://www.adobe.com/products/aftereffects.html', text: 'You already work in it every day.' },
           ],
         },
@@ -345,12 +361,12 @@ const datamoshingTools: GeoPageContent = {
     { blocks: [{ kind: 'h', text: 'Questions' }, { kind: 'faq' }] },
   ],
   faq: [
-    { q: 'Is there a free datamoshing tool?', a: 'Yes, Avidemux and ffmpeg. Both need more technical work than an app made for it.' },
+    { q: 'Is there a free datamosh app for Windows?', a: 'Yes. Avidemux, FFmpeg and FFglitch are free on Windows, and Supermosh runs free in the browser. The first three need more technical work than an app made for it.' },
     { q: 'What formats does MOSH_UNIT support?', a: 'MP4, MOV, AVI, MKV, WebM and more. It exports MP4 and keeps your audio.' },
     { q: 'Does MOSH_UNIT run on Mac or Linux?', a: 'No, only on 64-bit Windows 10 and 11.' },
     { q: 'How much does MOSH_UNIT cost?', a: '$7.99, once. No subscription.' },
   ],
-  related: [relDatamoshing, relHowTo, mosh],
+  related: [relDatamoshing, relHowTo, relFfmpeg, mosh],
 }
 
 export const geoPages = {

@@ -1,11 +1,14 @@
 import { Head } from 'vite-react-ssg'
 import type { GeoPageContent } from '@/content/datamoshing'
+import type { Lang } from '@/content/types'
 import { SITE_URL, personRef } from './Seo'
 
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
 
-/** Head for the article pages (EN only, no German version). */
+/** Head for the article pages. hreflang only names a language that exists. */
 export function GeoSeo({ content }: { content: GeoPageContent }) {
+  const lang = content.lang ?? 'en'
+  const paths: Partial<Record<Lang, string>> = content.paths ?? { [lang]: content.path }
   const url = `${SITE_URL}${content.path}`
   const OG_IMAGE = content.image ? `${SITE_URL}${content.image}` : DEFAULT_IMAGE
 
@@ -14,7 +17,7 @@ export function GeoSeo({ content }: { content: GeoPageContent }) {
     '@type': 'Article',
     headline: content.headline,
     description: content.meta.description,
-    inLanguage: 'en',
+    inLanguage: lang,
     datePublished: content.datePublished,
     dateModified: content.dateModified,
     author: personRef,
@@ -60,16 +63,17 @@ export function GeoSeo({ content }: { content: GeoPageContent }) {
 
   return (
     <Head>
-      <html lang="en" />
+      <html lang={lang} />
       <title>{content.meta.title}</title>
       <meta name="description" content={content.meta.description} />
       <link rel="canonical" href={url} />
-      <link rel="alternate" hrefLang="en" href={url} />
-      <link rel="alternate" hrefLang="x-default" href={url} />
+      {paths.en && <link rel="alternate" hrefLang="en" href={`${SITE_URL}${paths.en}`} />}
+      {paths.de && <link rel="alternate" hrefLang="de" href={`${SITE_URL}${paths.de}`} />}
+      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${paths.en ?? content.path}`} />
 
       <meta property="og:type" content="article" />
       <meta property="og:site_name" content="Demien Rapp" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
       <meta property="og:title" content={content.meta.ogTitle} />
       <meta property="og:description" content={content.meta.ogDescription} />
       <meta property="og:url" content={url} />

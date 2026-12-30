@@ -133,7 +133,8 @@ export default function N20Mini({ lang }: { lang: Lang }) {
             <div>
               <Still name="drawing-%" alt={t.drawingAlt} width={1600} height={1350} />
               <p>
-                <Link to="/klann-linkage">{t.legLink}</Link>. {t.credit} {t.licence}{' '}
+                <Link to={de ? '/de/klann-linkage' : '/klann-linkage'}>{t.legLink}</Link>.{' '}
+                <Link to={de ? '/de/n20-motor' : '/n20-motor'}>{t.motorLink}</Link>. {t.credit} {t.licence}{' '}
                 <a href={LICENSE} target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>
               </p>
               <p className="kmWays"><Link to="/impressum">Impressum</Link> <Link to="/datenschutz">{t.privacy}</Link></p>
