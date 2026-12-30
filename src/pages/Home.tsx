@@ -8,12 +8,9 @@ import { SiteFooter } from '@/components/Shell'
 import { Slides, type Media } from '@/components/Slides'
 
 /* Startseite, EN unter "/" und DE unter "/de". Inhalte in content/home.ts.
-   One film that fills the window: a click or tap anywhere brings the next
-   work with title and text. Its pictures wait in a strip at the bottom: once
-   one is picked, the same click goes through them and ends back at the text.
-   Phones and tablets get a calm page to scroll instead: portrait, text, then
-   every work with its pictures in one frame (Slides.tsx). So does everyone without JS or
-   WebGL or with reduced motion. */
+   A page to scroll on every device: portrait, text, then every work with its
+   pictures in one frame (Slides.tsx), side by side on wide windows.
+   The full-window film (moshFilm.ts) is switched off, see FILM below. */
 
 /** [Wort](https://…) im Text wird zum Link in einem neuen Tab. */
 export function Rich({ text }: { text: string }) {
@@ -62,8 +59,9 @@ function shotsOf(w: HomeWork): Shot[] {
   ]
 }
 
-/* Where the film runs; site.css and the portrait below follow the same split. */
-const FILM = '(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no-preference)'
+/* The film is off (2026-12-30): everyone scrolls down the works. To bring it back:
+   '(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no-preference)' */
+const FILM = 'not all'
 const CALM = '(max-width:767px),(hover:none)'
 const WHEEL_REST = 500 // ms, one turn of the wheel is one step on every device
 
