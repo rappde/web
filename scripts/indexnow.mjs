@@ -20,7 +20,9 @@ if (!urls.length) {
   process.exit(0)
 }
 
-const res = await fetch('https://api.indexnow.org/indexnow', {
+let status
+try {
+  const res = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
   body: JSON.stringify({
@@ -30,7 +32,12 @@ const res = await fetch('https://api.indexnow.org/indexnow', {
     urlList: urls,
   }),
 })
+  status = res.status
+} catch (e) {
+  status = e.message
+}
 
-console.log(`IndexNow: ${urls.length} URL(s), HTTP ${res.status}`)
+console.log(`IndexNow: ${urls.length} URL(s), HTTP ${status}`)
 urls.forEach((u) => console.log('  ' + u))
-// 200/202 = angenommen. Alles andere nur melden, den Deploy nicht rot machen.
+// 200/202 = angenommen. Alles andere als Warnung im Actions-Lauf zeigen, den Deploy nicht rot machen.
+if (status !== 200 && status !== 202) console.log(`::warning title=IndexNow::not accepted: ${status}`)

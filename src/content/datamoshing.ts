@@ -33,6 +33,8 @@ export type GeoBlock =
   /** a word and what it means, optionally as a link */
   | { kind: 'facts'; facts: { name: string; text: string; href?: string }[] }
   | { kind: 'list'; items: string[] }
+  /** shell commands, each with a line on what it does */
+  | { kind: 'commands'; commands: { text: string; code: string }[] }
   | { kind: 'table'; table: GeoTable }
   | { kind: 'clip'; clip: GeoClip }
   | { kind: 'faq' }
@@ -195,7 +197,7 @@ const howToDatamosh: GeoPageContent = {
   h1: 'How to datamosh',
   em: 7.49,
   stage: BLOOM,
-  tldr: 'The fast way to datamosh a video takes three steps in MOSH_UNIT, for $7.99 on Windows. The free way is by hand in Avidemux.',
+  tldr: 'The fast way to datamosh a video takes three steps in MOSH_UNIT, for $7.99 on Windows. The free way is by hand, with FFmpeg or Avidemux.',
   go: mosh,
   datePublished: PUBLISHED,
   dateModified: LAST_UPDATED,
@@ -218,6 +220,23 @@ const howToDatamosh: GeoPageContent = {
       ],
     })),
     {
+      wide: 2,
+      blocks: [
+        { kind: 'h', text: 'Free, with FFmpeg' },
+        { kind: 'p', text: 'Take a video with a hard cut in it and call it clip.mp4. These three commands melt the shots together. The result has no sound.' },
+        {
+          // tested 2026-12-30 with ffmpeg 8.1.2 (gyan.dev full build) on four cuts, in bash, PowerShell and cmd
+          kind: 'commands',
+          commands: [
+            { text: 'Convert to Xvid. It puts a keyframe at every cut.', code: 'ffmpeg -i clip.mp4 -an -c:v libxvid -q:v 3 -g 600 clip.avi' },
+            { text: 'Drop every keyframe except the first.', code: `ffmpeg -i clip.avi -c copy -bsf:v "noise=drop='key*gt(n,0)'" melt.avi` },
+            { text: 'Save the damage as a normal MP4.', code: 'ffmpeg -i melt.avi -c:v libx264 -pix_fmt yuv420p melt.mp4' },
+          ],
+        },
+        { kind: 'p', text: 'Tested with FFmpeg 8.1 on Windows, full build from gyan.dev. If it says "Unknown encoder", your build comes without Xvid.' },
+      ],
+    },
+    {
       blocks: [
         { kind: 'h', text: 'Free, with Avidemux' },
         {
@@ -239,13 +258,14 @@ const howToDatamosh: GeoPageContent = {
           facts: [
             { name: 'Looks clean', text: 'The codec put the I-frame back in when saving. Stay in copy mode all the way.' },
             { name: 'Barely reacts', text: 'Take a clip with more movement.' },
-            { name: 'Many clips', text: 'ffmpeg does the same with commands, so you can script a whole folder.' },
+            { name: 'Many clips', text: 'Put the FFmpeg commands in a script and run it on a whole folder.' },
             { name: 'After Effects', text: 'Works with a paid plugin or a lot of manual work.' },
           ],
         },
       ],
     },
     {
+      wide: 2,
       blocks: [
         { kind: 'h', text: 'Fast or free' },
         {
@@ -254,7 +274,7 @@ const howToDatamosh: GeoPageContent = {
             head: ['', 'MOSH_UNIT', 'By hand'],
             rows: [
               ['Cost', '$7.99, once', 'Free'],
-              ['First result', 'Minutes', 'An hour or more'],
+              ['First result', 'Minutes', 'Minutes with FFmpeg, longer in Avidemux'],
               ['You need', 'A click', 'Codecs or commands'],
               ['Control', '13 effects, 4 looks', 'Full'],
             ],

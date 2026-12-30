@@ -34,6 +34,10 @@
     <script>
       ;(function () {
         try {
+          // /index.html and /tools.html are real files, but the router only knows / and /tools
+          if (/\.html$/.test(location.pathname)) {
+            history.replaceState(null, '', (location.pathname.replace(/(\/index)?\.html$/, '') || '/') + location.search + location.hash)
+          }
           var p = location.pathname.replace(/\/+$/, '') || '/'
           if (!/^(\/|\/mosh_unit|\/n20_mini)$/.test(p)) return
           var langs = navigator.languages || [navigator.language || '']

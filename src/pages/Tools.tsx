@@ -14,6 +14,7 @@ const OG_IMAGE = `${SITE_URL}/og-image.jpg`
 interface BrowserTool {
   id: string
   name: string
+  what: string
   url: string
   source: string
   camera: boolean
@@ -23,6 +24,7 @@ const BROWSER_TOOLS: BrowserTool[] = [
   {
     id: 'compression-unit',
     name: 'Compression Unit',
+    what: 'Wrecks pictures, video or your camera with JPEG compression.',
     url: 'https://rappde.github.io/compression_unit/',
     source: 'https://github.com/rappde/compression_unit',
     camera: true,
@@ -30,6 +32,7 @@ const BROWSER_TOOLS: BrowserTool[] = [
   {
     id: 'displacement-unit',
     name: 'Displacement Unit',
+    what: 'Pushes pixels around by how bright they are.',
     url: 'https://rappde.github.io/displacement_unit/',
     source: 'https://github.com/rappde/displacement_unit',
     camera: true,
@@ -37,6 +40,7 @@ const BROWSER_TOOLS: BrowserTool[] = [
   {
     id: 'paint-unit',
     name: 'Paint Unit',
+    what: 'Smears, slides and stamps the pixels of a picture.',
     url: 'https://rappde.github.io/paint_unit/',
     source: 'https://github.com/rappde/paint_unit',
     camera: false,
@@ -108,8 +112,8 @@ function MoshDemo() {
 }
 
 const ALL = [
-  ...BROWSER_TOOLS.map(({ id, name }) => ({ id, name, what: 'Browser' })),
-  { id: 'mosh-unit', name: 'MOSH_UNIT', what: 'Windows' },
+  ...BROWSER_TOOLS.map(({ id, name, what, url }) => ({ id, name, what, href: url })),
+  { id: 'mosh-unit', name: 'MOSH_UNIT', what: 'Datamoshes your videos, on Windows.', href: '/mosh_unit' },
 ]
 
 export default function Tools() {
@@ -161,7 +165,15 @@ export default function Tools() {
         <ul className="toolStart">
           {ALL.map((t) => (
             <li key={t.id}>
-              <a href={`#${t.id}`}>
+              {/* a real link for crawlers and new tabs, a plain click opens the tool in here */}
+              <a
+                href={t.href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                  e.preventDefault()
+                  location.hash = t.id
+                }}
+              >
                 {t.name} <span>{t.what}</span>
               </a>
             </li>

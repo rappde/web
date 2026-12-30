@@ -114,7 +114,12 @@ export default function MoshUnit({ lang }: { lang: Lang }) {
         <section className="moshApp" aria-labelledby="app-title">
           <h2 id="app-title">{c.demo.title}</h2>
           <img src={shot.image} alt={shot.alt} width={1600} height={900} loading="lazy" />
-          <p>{c.demo.ctaLine}</p>
+          <p>{c.meta.description}</p>
+          <ol>
+            {c.workflow.steps.map((s) => (
+              <li key={s.name}>{s.body}</li>
+            ))}
+          </ol>
           <div className="actions">
             <Buy>{c.pricing.cta}</Buy>
           </div>

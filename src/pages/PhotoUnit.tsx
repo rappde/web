@@ -20,7 +20,7 @@ const TEXT = {
     description:
       'A photo booth built into a wine crate: press the button, get a dithered photo on thermal paper. Get it for your party, birthday, wedding or event in and around Düsseldorf.',
     head: 'LIKE THIS BOX?',
-    lede: 'Get it for your party, birthday, wedding or event. Your guests press the button and take a print home.',
+    lede: 'PHOTO UNIT is a photo booth in a wine crate. Get it for your party, wedding or event in and around Düsseldorf. Your guests press the button and take a print home.',
     write: 'Write me',
     home: 'Works',
     facts: [
@@ -40,7 +40,7 @@ const TEXT = {
     description:
       'Eine Fotobox in einer Weinkiste: Knopf drücken, gedithertes Foto auf Thermopapier. Für deine Party, deinen Geburtstag, deine Hochzeit oder dein Event in und um Düsseldorf.',
     head: 'LIKE THIS BOX?',
-    lede: 'Hol sie dir für deine Party, deinen Geburtstag, deine Hochzeit oder dein Event. Deine Gäste drücken den Knopf und nehmen ihr Foto mit nach Hause.',
+    lede: 'PHOTO UNIT ist eine Fotobox in einer Weinkiste. Hol sie dir für deine Party, deine Hochzeit oder dein Event in und um Düsseldorf. Deine Gäste drücken den Knopf und nehmen ihr Foto mit nach Hause.',
     write: 'Schreib mir',
     home: 'Arbeiten',
     facts: [

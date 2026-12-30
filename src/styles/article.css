@@ -32,6 +32,8 @@
 
 .km .artList{list-style:decimal;padding-left:1.4em}
 .artList li + li{margin-top:8px}
+.artCode{margin:4px 0 14px;font:15px/22px ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto}
+.artGrid p + .artList{margin-top:14px}
 
 .artTable{overflow-x:auto}
 .artTable table{width:100%;border-collapse:collapse;table-layout:fixed}

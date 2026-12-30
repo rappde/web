@@ -189,7 +189,7 @@ export const home: Record<Lang, HomeContent> = {
         page: { href: '/photo_unit', label: 'More on PHOTO UNIT' },
         desc: [
           P('I built a photo booth into a wine crate. Press the button, and a few seconds later your photo comes out of a label printer on thermal paper.'),
-          P('Inside is a ThinkPad, plus a few 3D-printed parts. You can switch between different looks, and a QR code lets you download your photo straight to your phone. One label roll lasts for around 300 photos, so a whole evening.'),
+          P('Inside is a ThinkPad, plus a few 3D-printed parts. You can switch between different looks. One label roll lasts for around 300 photos, so a whole evening.'),
           P('I kept everything as simple as possible: plug it in and it runs.'),
           P('At Nachtyard in Düsseldorf in November 2026 it printed around 300 photos in one evening.'),
           { big: true, text: 'Want PHOTO UNIT at your event? I am very happy to lend it out. [Write me](mailto:demien.rp@gmail.com).' },
@@ -479,7 +479,7 @@ export const home: Record<Lang, HomeContent> = {
         page: { href: '/de/photo_unit', label: 'Mehr zur PHOTO UNIT' },
         desc: [
           P('Ich habe eine Fotobox in eine Weinkiste gebaut. Du drückst den Knopf, und ein paar Sekunden später kommt dein Foto auf Thermopapier aus dem Etikettendrucker.'),
-          P('Drin steckt ein ThinkPad, dazu ein paar 3D-gedruckte Teile. Du kannst zwischen verschiedenen Looks wählen, und über einen QR-Code lädst du dein Foto direkt aufs Handy. Eine Etikettenrolle reicht für rund 300 Fotos, also für einen ganzen Abend.'),
+          P('Drin steckt ein ThinkPad, dazu ein paar 3D-gedruckte Teile. Du kannst zwischen verschiedenen Looks wählen. Eine Etikettenrolle reicht für rund 300 Fotos, also für einen ganzen Abend.'),
           P('Alles ist so einfach wie möglich gebaut: einstecken, läuft.'),
           P('Beim Nachtyard in Düsseldorf im November 2026 hat sie an einem Abend rund 300 Fotos gedruckt.'),
           { big: true, text: 'Du willst die PHOTO UNIT auf deinem Event? Ich verleihe sie sehr gerne. [Schreib mir](mailto:demien.rp@gmail.com).' },

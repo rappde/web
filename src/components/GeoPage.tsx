@@ -46,6 +46,17 @@ function Block({ block, faq }: { block: GeoBlock; faq?: GeoFaq[] }) {
           ))}
         </ol>
       )
+    case 'commands':
+      return (
+        <ol className="artList">
+          {block.commands.map((c) => (
+            <li key={c.code}>
+              {c.text}
+              <pre className="artCode"><code>{c.code}</code></pre>
+            </li>
+          ))}
+        </ol>
+      )
     case 'faq':
       return (
         <div className="artFaq">

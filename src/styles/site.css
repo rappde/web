@@ -219,12 +219,12 @@ footer{
 .toolStart{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;overflow:auto}
 .toolStart li{flex:1;min-height:80px;display:flex;border-bottom:3px solid var(--ink)}
 .toolStart a{
-  flex:1;display:flex;align-items:center;justify-content:space-between;gap:var(--gap);
+  flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;
   padding:0 var(--gap);
-  font-size:min(10.4vw,17dvh);line-height:1;white-space:nowrap;
+  font-size:min(10.4vw,15dvh);line-height:1;white-space:nowrap;
   color:var(--ink);text-decoration:none;
 }
-.toolStart span{font-size:20px;line-height:var(--line)}
+.toolStart span{font-size:20px;line-height:var(--line);white-space:normal}
 .toolStart a:hover,.toolStart a:focus-visible,.toolStart a:active{background:var(--ink);color:var(--paper)}
 .tools:has(.toolPanel:target) .toolStart{display:none}
 /* the embedded tools are always white and have no margin of their own */
@@ -258,7 +258,7 @@ footer{
 .toolEffects button:is(:hover,:focus-visible,[aria-pressed="true"]){background:var(--ink);color:var(--paper)}
 @media (max-width:767px){
   .toolBar .wideOnly{display:none}
-  .toolStart span{display:none}
+  .toolStart span{font-size:16px;line-height:22px;margin-top:6px}
   .toolPanel:not(.toolMosh){padding:0 10px}
   /* clip on top, buttons, then the text */
   .toolMosh{overflow:auto;background:var(--paper)}
@@ -388,12 +388,13 @@ pre{font:inherit;white-space:pre-wrap;margin:0}
 .moshPitch .actions{margin-top:var(--line)}
 .moshApp{margin-top:calc(var(--line) * 3);text-align:center}
 .moshApp img{display:block;width:100%;height:auto;margin:var(--line) 0}
+.moshApp ol{margin:calc(var(--line) / 2) 0 var(--line);padding-left:1.4em;text-align:left}
 .moshApp .actions{justify-content:center}
 .moshApp .hint{margin-left:auto;margin-right:auto}
 @media (min-width:1024px){
-  .moshApp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto 1fr;column-gap:var(--gap);margin-top:var(--gap);text-align:left}
+  .moshApp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto) 1fr;column-gap:var(--gap);margin-top:var(--gap);text-align:left}
   .moshApp > *{grid-column:3}
-  .moshApp img{grid-column:1 / span 2;grid-row:1 / span 4;margin:0}
+  .moshApp img{grid-column:1 / span 2;grid-row:1 / span 5;margin:0}
   .moshApp h2{font-size:28px;line-height:36px;margin-bottom:12px}
   .moshApp .actions{justify-content:flex-start}
   .moshApp .hint{margin-left:0}
