@@ -38,6 +38,7 @@ const jobs = [
   ['uncut-2026_buehne.jpg', 'uncut-2026', 1600],
   ['uncut-2026_installation.jpg', 'uncut-2026-installation', 1600],
   ['x_block-2.jpg', 'x-block-2', 1600],
+  ['fragmente-titel.jpg', 'fragmente-titel', 2000], // title picture on the home page
   ['portrait_glitch.webp', 'demien-portrait-glitch', 2000], // opening picture on phones
 ]
 

@@ -65,7 +65,7 @@ export interface HomeContent {
 /** Title picture per work in the film, same in both languages. */
 export const STAGE: Record<string, string> = {
   'open-ground': '/images/open-ground-objekte.jpg',
-  fragmente: '/images/fragmente-plakat.jpg',
+  fragmente: '/images/fragmente-titel.jpg',
   mine: '/images/mine.jpg',
   'n20-mini': '/images/klann-mini.jpg',
   'photo-unit': '/images/photo-unit.jpg',
@@ -81,6 +81,9 @@ export const STAGE: Record<string, string> = {
   x: '/images/x-block-2.jpg',
   'uncut-2026': '/images/uncut-2026-installation.jpg',
 }
+
+/** Works whose title picture already has the title in it, the film adds none. */
+export const STAGE_LETTERED = ['fragmente']
 
 /** Work whose picture opens the film. */
 export const STAGE_START = 'mine'
@@ -139,6 +142,7 @@ export const home: Record<Lang, HomeContent> = {
           P('19 and 20 December 2026 at 3KOMMA1 in Düsseldorf.'),
         ],
         gallery: [
+          { src: '/images/fragmente-titel.jpg', alt: 'Torn close-ups of mushroom gills and bracket fungi in green, grey and violet on white, with FRAGMENTE in large black letters below.' },
           { src: '/images/fragmente-plakat.jpg', alt: 'Poster of the exhibition FRAGMENTE: photos of mushrooms and bracket fungi in white, grey and violet, torn and smeared like a glitch. Names Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
         ],
         page: { href: '/ausstellung', label: 'More on the exhibition (German)' },
@@ -428,6 +432,7 @@ export const home: Record<Lang, HomeContent> = {
           P('19. und 20. Dezember 2026 im 3KOMMA1 in Düsseldorf.'),
         ],
         gallery: [
+          { src: '/images/fragmente-titel.jpg', alt: 'Zerrissene Nahaufnahmen von Pilzlamellen und Baumpilzen in Grün, Grau und Violett auf Weiß, darunter groß und schwarz FRAGMENTE.' },
           { src: '/images/fragmente-plakat.jpg', alt: 'Plakat der Ausstellung FRAGMENTE: Aufnahmen von Pilzen und Baumpilzen in Weiß, Grau und Violett, glitchartig zerrissen und verschmiert. Namen Laura Maréchal, Demien Rapp, Christina Witthaus. FRAGMENTE, 3KOMMA1, Schinkelstraße 43, 40211 Düsseldorf, 19.12.–20.12.2026, 12–20 Uhr.' },
         ],
         page: { href: '/ausstellung', label: 'Mehr zur Ausstellung' },

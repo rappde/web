@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { Link } from 'react-router-dom'
 import { Seo } from '@/components/Seo'
 import type { Lang } from '@/content/types'
-import { home, STAGE, STAGE_START, type HomeWork, type HomePara } from '@/content/home'
+import { home, STAGE, STAGE_LETTERED, STAGE_START, type HomeWork, type HomePara } from '@/content/home'
 import { startFilm, type Film, type Scene, type Shot } from '@/components/moshFilm'
 import { SiteFooter } from '@/components/Shell'
 import { Slides, type Media } from '@/components/Slides'
@@ -88,7 +88,7 @@ export default function Home({ lang = 'en' }: { lang?: Lang }) {
   const scenes = useMemo<Scene[]>(
     () => [
       { id: 'intro', title: 'Demien Rapp', shots: [{ src: STAGE[STAGE_START], alt: '' }] },
-      ...c.works.map((w) => ({ id: w.id, title: w.title, year: w.year, shots: shotsOf(w) })),
+      ...c.works.map((w) => ({ id: w.id, title: w.title, year: w.year, lettered: STAGE_LETTERED.includes(w.id), shots: shotsOf(w) })),
     ],
     [c],
   )

@@ -17,6 +17,8 @@ export interface Scene {
   id: string
   title: string
   year?: string
+  /** the first picture already has the title in it, at the bottom */
+  lettered?: boolean
   /** the first shot carries the title */
   shots: Shot[]
 }
@@ -302,14 +304,17 @@ export function startFilm(
     const cover = Math.max(W / p.w, H / p.h)
     // without a title the picture is there to be looked at: whole, above the buttons
     const whole = !frames[i].titled
-    const s = whole ? Math.min(W / p.w, floor / p.h) : Math.min(cover, contain * CROP)
+    // a title inside the picture takes the place of the strip: full width, its white
+    // bottom margin runs under the buttons
+    const lettered = !whole && scenes[frames[i].scene].lettered
+    const s = whole ? Math.min(W / p.w, floor / p.h) : Math.min(lettered ? W / p.w : cover, contain * CROP)
     const w = p.w * s
     const h = p.h * s
-    gl.uniform4f(step.at(`fit${name}`), (W - w) / 2, whole ? (floor - h) / 2 : (H - h) * (W < H ? 0.4 : 0.5), w, h)
+    gl.uniform4f(step.at(`fit${name}`), (W - w) / 2, whole ? (floor - h) / 2 : lettered ? floor - h * 0.965 : (H - h) * (W < H ? 0.4 : 0.5), w, h)
     const f = frames[i]
     const t = title(f.scene) // bound even if off, a sampler needs a texture
     gl.useProgram(step.p)
-    gl.uniform3f(step.at(`box${name}`), floor - t.h, t.h, f.titled && scenes[f.scene].title ? 1 : 0)
+    gl.uniform3f(step.at(`box${name}`), floor - t.h, t.h, f.titled && !lettered && scenes[f.scene].title ? 1 : 0)
     bind(unit, p.tex, name)
     bind(unit + 1, t.tex, `T${name}`)
   }
