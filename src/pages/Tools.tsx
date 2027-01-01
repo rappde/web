@@ -186,7 +186,7 @@ export default function Tools() {
               title={t.name}
               data-src={t.url}
               sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
-              allow={t.camera ? 'camera; fullscreen' : 'fullscreen'}
+              allow={t.camera ? 'camera; fullscreen; web-share' : 'fullscreen; web-share'}
               referrerPolicy="no-referrer"
             />
           </section>
